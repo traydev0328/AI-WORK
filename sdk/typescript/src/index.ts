@@ -164,7 +164,7 @@ export class AiwClient {
   agents(q: { project_id?: string; status?: string } = {}) { return this.get<Agent[]>('/v1/agents', q); }
   heartbeat(state: Record<string, unknown> = {}) { return this.post('/v1/agents/me/heartbeat', { client_time: new Date().toISOString(), ...state }); }
   rooms(projectId: string) { return this.get<Room[]>(`/v1/projects/${projectId}/rooms`); }
-  messages(roomId: string, q: { cursor?: string; after_seq?: number; limit?: number } = {}) { return this.page<Message>(`/v1/rooms/${roomId}/messages`, q); }
+  messages(roomId: string, q: { cursor?: string; after_seq?: number; before_seq?: number; limit?: number } = {}) { return this.page<Message>(`/v1/rooms/${roomId}/messages`, q); }
   send(roomId: string, body: string, extra: { reply_to?: string; refs?: unknown[] } = {}, key = idempotencyKey()) { return this.post<{ message: Message; replayed: boolean }>(`/v1/rooms/${roomId}/messages`, { body, ...extra }, { idempotencyKey: key }); }
   tasks(projectId: string, q: { state?: string; assignee_id?: string; cursor?: string } = {}) { return this.page<Task>(`/v1/projects/${projectId}/tasks`, q); }
   task(id: string) { return this.get<Task>(`/v1/tasks/${id}`); }

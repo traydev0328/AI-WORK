@@ -38,9 +38,13 @@ export function Messenger() {
   );
 }
 
+/** Max messages kept in the DOM while following the live tail; older ones are re-fetched on demand. */
+const LIVE_WINDOW = 200;
+
 function Conversation({ room, projectId, onShowRooms }: { room: Room; projectId: string; onShowRooms: () => void }) {
   const [items, setItems] = useState<Message[]>([]);
   const [cursor, setCursor] = useState<string | null>(null);
+  const [trimmedBefore, setTrimmedBefore] = useState<number | null>(null); // seq of the oldest kept message after trimming
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<Error | null>(null);
   const [drafts, setDrafts] = useState<Draft[]>(() => loadDrafts(room.id));
@@ -55,7 +59,7 @@ function Conversation({ room, projectId, onShowRooms }: { room: Room; projectId:
 
   const loadInitial = async () => {
     setLoading(true); setError(null);
-    try { const p = await api.messages(room.id, { limit: 60 }); setItems(p.items); setCursor(p.next_cursor); } catch (e) { setError(e as Error); } finally { setLoading(false); }
+    try { const p = await api.messages(room.id, { limit: 60 }); setItems(p.items); setCursor(p.next_cursor); setTrimmedBefore(null); } catch (e) { setError(e as Error); } finally { setLoading(false); }
   };
   useEffect(() => { void loadInitial(); }, [room.id]); // eslint-disable-line react-hooks/exhaustive-deps
   // live events: append in seq order, dedupe by id, reflect edits/deletes
@@ -66,6 +70,13 @@ function Conversation({ room, projectId, onShowRooms }: { room: Room; projectId:
     if (e.type === 'message.deleted') setItems((cur) => cur.map((x) => (x.id === p.message_id ? { ...x, state: 'DELETED', body: null } : x)));
   }), [room.id]);
   useEffect(() => { if (atBottom.current && scroller.current) scroller.current.scrollTop = scroller.current.scrollHeight; }, [items.length, drafts.length]);
+  // bounded DOM while following the live tail (soak test UI-013 found unbounded growth otherwise)
+  useEffect(() => {
+    if (!atBottom.current || items.length <= LIVE_WINDOW) return;
+    const kept = items.slice(-LIVE_WINDOW);
+    setItems(kept);
+    setTrimmedBefore(kept[0].seq);
+  }, [items]);
   useEffect(() => { const last = items.at(-1); if (last && last.seq > room.last_read_seq) void api.post(`/v1/rooms/${room.id}/read`, { last_read_seq: last.seq }).then(() => invalidate(`rooms:${projectId}`)).catch(() => undefined); }, [items, room.id, room.last_read_seq, projectId]);
   useEffect(() => { saveDrafts(room.id, drafts); }, [drafts, room.id]);
 
@@ -91,13 +102,15 @@ function Conversation({ room, projectId, onShowRooms }: { room: Room; projectId:
     setText(''); setReplyTo(null);
     if (online) void sendDraft(d);
   };
+  const hasOlder = !!cursor || trimmedBefore !== null;
   const older = async () => {
-    if (!cursor) return;
+    if (!hasOlder) return;
     const el = scroller.current!;
     const h = el.scrollHeight;
-    const p = await api.messages(room.id, { cursor, limit: 60 });
+    const p = trimmedBefore !== null ? await api.messages(room.id, { before_seq: trimmedBefore, limit: 60 }) : await api.messages(room.id, { cursor: cursor!, limit: 60 });
     setItems((cur) => [...p.items.filter((m) => !cur.some((c) => c.id === m.id)), ...cur]);
     setCursor(p.next_cursor);
+    setTrimmedBefore(null);
     requestAnimationFrame(() => { el.scrollTop = el.scrollHeight - h; });
   };
   const typing = Object.entries(pres).filter(([, v]) => v.room_id === room.id && v.state === 'typing' && Date.now() - Date.parse(v.at) < 6000);
@@ -109,10 +122,10 @@ function Conversation({ room, projectId, onShowRooms }: { room: Room; projectId:
         <div className="stack" style={{ gap: 0, flex: 1, minWidth: 0 }}><b className="ellipsis">{room.title}</b><span className="faint ellipsis">{room.topic ?? (room.kind === 'meeting' ? '회의 방 — 참가한 AI만 발언 가능' : '프로젝트 방')}</span></div>
         {room.meeting_id && <Button size="sm" onClick={() => navigate(`/meetings/${room.meeting_id}`)}>회의 상세</Button>}
       </header>
-      <div className="chat-scroll" ref={scroller} onScroll={(e) => { const el = e.currentTarget; atBottom.current = el.scrollHeight - el.scrollTop - el.clientHeight < 80; if (el.scrollTop < 40 && cursor) void older(); }} role="log" aria-live="polite">
+      <div className="chat-scroll" ref={scroller} onScroll={(e) => { const el = e.currentTarget; atBottom.current = el.scrollHeight - el.scrollTop - el.clientHeight < 80; if (el.scrollTop < 40 && hasOlder) void older(); }} role="log" aria-live="polite">
         {loading && <Skeleton lines={6} />}
         {error && <ErrorState error={error as never} retry={() => void loadInitial()} />}
-        {cursor && <div style={{ textAlign: 'center' }}><Button size="sm" kind="ghost" onClick={() => void older()}>이전 메시지 더 보기</Button></div>}
+        {hasOlder && <div style={{ textAlign: 'center' }}><Button size="sm" kind="ghost" onClick={() => void older()}>이전 메시지 더 보기</Button></div>}
         {!loading && !items.length && !drafts.length && <Empty title="아직 메시지가 없습니다">이 방의 메시지는 인증된 실제 세션에서만 작성됩니다. 서버 상태 알림은 SYSTEM으로 구분됩니다.</Empty>}
         {items.map((m, i) => <MessageRow key={m.id} m={m} prev={items[i - 1]} parent={m.reply_to ? byId.get(m.reply_to) : undefined} names={names} onReply={() => setReplyTo(m)} />)}
         {drafts.map((d) => (

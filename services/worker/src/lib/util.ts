@@ -31,11 +31,11 @@ export function encryptAesGcm(keyB64: string, plaintext: Uint8Array, keyId: stri
   const key = Buffer.from(keyB64, 'base64');
   if (key.length !== 32) throw new ApiError('NOT_CONFIGURED', 'backup encryption key must be 32 bytes');
   const iv = randomBytes(12);
+  const header = Buffer.from(JSON.stringify({ v: 1, alg: 'A256GCM', kid: keyId }));
   const c = createCipheriv('aes-256-gcm', key, iv);
-  c.setAAD(Buffer.from(keyId));
+  c.setAAD(header); // the whole header (version, algorithm, key id) is authenticated
   const ct = Buffer.concat([c.update(plaintext), c.final()]);
   const tag = c.getAuthTag();
-  const header = Buffer.from(JSON.stringify({ v: 1, alg: 'A256GCM', kid: keyId }));
   const len = Buffer.alloc(2);
   len.writeUInt16BE(header.length);
   return new Uint8Array(Buffer.concat([len, header, iv, tag, ct]));
@@ -43,12 +43,15 @@ export function encryptAesGcm(keyB64: string, plaintext: Uint8Array, keyId: stri
 export function decryptAesGcm(keyB64: string, blob: Uint8Array): { plaintext: Uint8Array; keyId: string } {
   const buf = Buffer.from(blob);
   const hl = buf.readUInt16BE(0);
-  const header = JSON.parse(buf.subarray(2, 2 + hl).toString()) as { kid: string };
+  const headerBytes = buf.subarray(2, 2 + hl);
+  let header: { v: number; alg: string; kid: string };
+  try { header = JSON.parse(headerBytes.toString()); } catch { throw new ApiError('INTEGRITY_FAILED', 'ciphertext header corrupted'); }
+  if (header.v !== 1 || header.alg !== 'A256GCM') throw new ApiError('INTEGRITY_FAILED', 'unsupported ciphertext header');
   const iv = buf.subarray(2 + hl, 14 + hl);
   const tag = buf.subarray(14 + hl, 30 + hl);
   const ct = buf.subarray(30 + hl);
   const d = createDecipheriv('aes-256-gcm', Buffer.from(keyB64, 'base64'), iv);
-  d.setAAD(Buffer.from(header.kid));
+  d.setAAD(headerBytes);
   d.setAuthTag(tag);
   try {
     const pt = Buffer.concat([d.update(ct), d.final()]);

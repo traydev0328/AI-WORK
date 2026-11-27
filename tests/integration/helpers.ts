@@ -4,7 +4,8 @@ import { createHash, createHmac, randomBytes } from 'node:crypto';
 
 export const BASE = process.env.AIW_BASE ?? 'http://127.0.0.1:8799';
 export const STATE_DIR = process.env.AIW_IT_STATE ?? '';
-export const SHARED = join(process.cwd(), 'evidence/reports/.it-shared.json');
+// phase A → phase B hand-over (contains the throwaway local owner key, so it lives in the ignored state dir, never in evidence/)
+export const SHARED = join(process.env.AIW_IT_STATE ?? join(process.cwd(), '.wrangler-it-state'), 'it-shared.json');
 
 export interface Res<T = any> { status: number; json: any; data: T; headers: Headers; code?: string }
 export async function call<T = any>(method: string, path: string, o: { body?: unknown; token?: string | null; headers?: Record<string, string>; raw?: BodyInit; contentType?: string; retry429?: boolean } = {}): Promise<Res<T>> {

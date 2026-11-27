@@ -1,0 +1,79 @@
+{
+ "report": "desktop-build",
+ "generated_at": "2026-11-27T09:58:44.893853+00:00",
+ "environment": {
+  "host": "linux x86_64 cloud container",
+  "rust": "1.97.0",
+  "tauri": "2.12.5",
+  "linux_deps": "libwebkit2gtk-4.1-dev, libgtk-3-dev, libayatana-appindicator3-dev, librsvg2-dev, libxdo-dev (apt)",
+  "cross": "cargo-xwin 0.24.2 (downloads MSVC CRT + Windows SDK), makensis (apt nsis)"
+ },
+ "steps": [
+  {
+   "command": "cargo check (apps/desktop/src-tauri)",
+   "outcome": "PASSED"
+  },
+  {
+   "command": "cargo test --lib",
+   "outcome": "PASSED",
+   "tests": [
+    "server_url_validation",
+    "routes_are_in_app_only",
+    "window_restore_respects_existing_monitors",
+    "stop_script_uses_server_api_with_csrf"
+   ]
+  },
+  {
+   "command": "cargo build --release (linux)",
+   "outcome": "PASSED",
+   "artifact": "ELF x86-64 AIWorkstationDesktop (not a release deliverable)"
+  },
+  {
+   "command": "xvfb run 15s + screenshots (setup page; server origin http://127.0.0.1:8791)",
+   "outcome": "PASSED",
+   "notes": "no crash; setup page rendered; server origin loaded; window-state.json written; tray warns without D-Bus (headless limitation)"
+  },
+  {
+   "command": "cargo xwin build --release --target x86_64-pc-windows-msvc",
+   "outcome": "PASSED",
+   "notes": "LNK4099 missing-PDB warnings only"
+  },
+  {
+   "command": "npx @tauri-apps/cli@2.12.5 build --runner cargo-xwin --target x86_64-pc-windows-msvc --bundles nsis",
+   "outcome": "PASSED",
+   "notes": "installer signing skipped (non-Windows host, no certificate)"
+  }
+ ],
+ "artifacts": [
+  {
+   "name": "AIWorkstationDesktop.exe",
+   "format": "PE32+ executable (GUI) x86-64",
+   "size": 5039104,
+   "sha256": "9fc57df5dbcbfbd4cc3cfe8712e5475bc605fdceda5d10c65cba14b1a78de501",
+   "signing": "UNSIGNED",
+   "location": "scratchpad only (cross-build verification artifact, not committed)"
+  },
+  {
+   "name": "AIWorkstationDesktopSetup.exe",
+   "source_name": "AI Workstation_0.1.0_x64-setup.exe",
+   "format": "PE32 Nullsoft installer",
+   "size": 1808627,
+   "sha256": "88625e83683c5327e1c2c2afe725eeb9dfa0d7641842278d1f42549391cc0a66",
+   "signing": "UNSIGNED",
+   "location": "scratchpad only"
+  }
+ ],
+ "acceptance_mapping": {
+  "RELEASE-002": "IMPLEMENTED + cross-build verified; real Windows install/run/multi-window/uninstall NOT VERIFIED (needs Windows 11 PC)",
+  "UI-006": "window-geometry restore logic unit-tested; real 3440x1440 multi-monitor NOT VERIFIED"
+ },
+ "not_verified": [
+  "Windows install/uninstall, first login, tray, notifications, global shortcuts, WebView2 bootstrapper on a real Windows 11 machine",
+  "MSI bundle",
+  "Code signing (no certificate)",
+  "Portable ZIP produced by build-desktop.ps1 (PowerShell script not executed — no Windows host)"
+ ],
+ "notes": [
+  "Bundled frontendDist (apps/web/dist) contents at build time were whatever existed then; production UI is loaded from the configured server origin. Pickle must rebuild on Windows with scripts/build-desktop.ps1."
+ ]
+}

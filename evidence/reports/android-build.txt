@@ -1,0 +1,71 @@
+# Android build evidence — PROJECT AI WORKSTATION (apps/android)
+generated_at: 2026-11-27T09:51:30Z
+environment: Linux container (no device/emulator), JDK version "21.0.13.1", Android SDK platform 36, build-tools 36.0.0
+toolchain: Gradle 8.14.3 (wrapper), AGP 8.13.2, Kotlin 2.2.21, KSP 2.2.21-2.0.5, Compose BOM 2026.06.01, Room 2.8.4, OkHttp 4.12.0
+
+## commands (all exit 0)
+./gradlew --version                         -> PASS
+./gradlew :app:testDebugUnitTest            -> PASS (23 tests, 0 failures)
+   dev.tray.aiworkstation.ApiClientTest tests=5 failures=0 errors=0
+   dev.tray.aiworkstation.ApiParsingTest tests=6 failures=0 errors=0
+   dev.tray.aiworkstation.RealtimeProtocolTest tests=8 failures=0 errors=0
+   dev.tray.aiworkstation.TokenStoreTest tests=4 failures=0 errors=0
+./gradlew :app:lintDebug                    -> PASS (abortOnError=true; 0 errors, 24 warnings)
+         2 id="AndroidGradlePluginVersion"
+         9 id="GradleDependency"
+         2 id="ModifierParameter"
+         6 id="NewerVersionAvailable"
+         1 id="ObsoleteSdkInt"
+         1 id="UnusedResources"
+         3 id="UseKtx"
+./gradlew :app:assembleDebug                -> PASS
+./gradlew :app:assembleRelease              -> PASS (UNSIGNED: AIW_KEYSTORE_PATH not set; R8 minify+shrink on)
+
+## artifacts
+app-debug.apk  size=19896695  sha256=2bd1b574ade17fcc8d867c73ef606599292917ccdc58cf1af27abdf54b095f36
+app-release-unsigned.apk  size=1789533  sha256=fdb3945a228620df6f89982fbea409f8401003efd11b5dc849f7f64b26af4baa
+copied: evidence/artifacts/AIWorkstationMobile-debug.apk (debug-signed, NOT a release)
+
+## apksigner verify --print-certs (debug APK)
+Verifies
+Verified using v1 scheme (JAR signing): false
+Verified using v2 scheme (APK Signature Scheme v2): true
+Verified using v3 scheme (APK Signature Scheme v3): false
+Verified using v3.1 scheme (APK Signature Scheme v3.1): false
+Verified using v4 scheme (APK Signature Scheme v4): false
+Verified for SourceStamp: false
+Number of signers: 1
+Signer #1 certificate DN: C=US, O=Android, CN=Android Debug
+Signer #1 certificate SHA-256 digest: 54d30375ba8a7b881c2423a6a8cb49c4db7b6de37007ca5ae6c76799dfab2207
+Signer #1 certificate SHA-1 digest: 7badbbedbd648540036dcd8dd265a24c73113220
+Signer #1 certificate MD5 digest: 3625e6ba5ba7ee7516a4ea2970e6e5b7
+Signer #1 key algorithm: RSA
+Signer #1 key size (bits): 2048
+Signer #1 public key SHA-256 digest: 6e45b52ed730391f461a18f7eb809bc53e4c01326d600fbdfabe528d4275b364
+Signer #1 public key SHA-1 digest: a33251bc5b0b74218d24f6b181793ad4a26eed92
+Signer #1 public key MD5 digest: ac478fa6514e8fe69a45754378c56ddb
+
+## apksigner verify (release APK — expected: unsigned)
+DOES NOT VERIFY
+
+## aapt dump badging (debug)
+package: name='dev.tray.aiworkstation.debug' versionCode='1' versionName='0.1.0-debug' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+sdkVersion:'26'
+targetSdkVersion:'36'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='dev.tray.aiworkstation.debug.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+application-label:'AI Workstation'
+launchable-activity: name='dev.tray.aiworkstation.MainActivity'  label='' icon=''
+native-code: 'arm64-v8a' 'armeabi-v7a' 'x86' 'x86_64'
+
+## aapt dump badging (release unsigned)
+package: name='dev.tray.aiworkstation' versionCode='1' versionName='0.1.0' platformBuildVersionName='16' platformBuildVersionCode='36' compileSdkVersion='36' compileSdkVersionCodename='16'
+sdkVersion:'26'
+targetSdkVersion:'36'
+uses-permission: name='android.permission.INTERNET'
+uses-permission: name='dev.tray.aiworkstation.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION'
+
+## acceptance status
+RELEASE-004 Android APK release build+signature: PARTIAL — release build compiles UNSIGNED; release signing requires user keystore (Pickle). Debug APK verified with debug key only.
+RELEASE-005 Android real device: BLOCKED — no device/emulator in this environment; nothing was installed or run.
+UNVERIFIED: runtime UI behaviour, WebSocket against a live server, Keystore on hardware, S23 Ultra / Android 16 install.

@@ -1,7 +1,7 @@
 {
-  "finished": "2026-11-27T10:21:35.806Z",
+  "finished": "2026-11-27T10:42:53.918Z",
   "environment": "Playwright Chromium (headless) + wrangler dev --local (workerd); seeded via real API",
-  "source_commit": "308450578d9af5afadc1935fa46a03fa46a3c3c7",
+  "source_commit": "8be9728061cbd1432741ea81798d81607baf0bdb",
   "passed": 24,
   "total": 24,
   "results": [
@@ -164,7 +164,7 @@
       "name": "10,000줄 로그 가상화 (렌더된 DOM 행 25개)",
       "ok": true,
       "dom_rows": 25,
-      "js_heap_bytes": 29400000
+      "js_heap_bytes": 31200000
     },
     {
       "id": "UI-007",
@@ -349,9 +349,9 @@
     },
     {
       "id": "UI-012",
-      "name": "헤드리스 측정 LCP 260ms · CLS 0.000 (로컬, 운영 측정 아님)",
+      "name": "헤드리스 측정 LCP 216ms · CLS 0.000 (로컬, 운영 측정 아님)",
       "ok": true,
-      "lcp_ms": 260,
+      "lcp_ms": 216,
       "cls": 0,
       "environment": "headless chromium, localhost, no network throttling"
     },

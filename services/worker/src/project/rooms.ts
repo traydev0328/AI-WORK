@@ -120,9 +120,10 @@ export const roomHandlers: Record<string, Handler> = {
     const limit = clampInt(a.query.limit, 1, 200, 50);
     const c = decodeCursor<{ before?: number; after?: number }>(a.query.cursor);
     const after = a.query.after_seq ? clampInt(a.query.after_seq, 0, Number.MAX_SAFE_INTEGER, 0) : c?.after;
+    const before = a.query.before_seq ? clampInt(a.query.before_seq, 1, Number.MAX_SAFE_INTEGER, Number.MAX_SAFE_INTEGER) : c?.before;
     let rows: MessageRow[];
     if (after !== undefined) rows = p.sql.all<MessageRow>('SELECT * FROM messages WHERE room_id=? AND seq > ? ORDER BY seq ASC LIMIT ?', a.params.room_id, after, limit + 1);
-    else rows = p.sql.all<MessageRow>('SELECT * FROM messages WHERE room_id=? AND seq < ? ORDER BY seq DESC LIMIT ?', a.params.room_id, c?.before ?? Number.MAX_SAFE_INTEGER, limit + 1).reverse();
+    else rows = p.sql.all<MessageRow>('SELECT * FROM messages WHERE room_id=? AND seq < ? ORDER BY seq DESC LIMIT ?', a.params.room_id, before ?? Number.MAX_SAFE_INTEGER, limit + 1).reverse();
     const more = rows.length > limit;
     const items = after !== undefined ? rows.slice(0, limit) : rows.slice(more ? 1 : 0);
     const next = more ? (after !== undefined ? encodeCursor({ after: items[items.length - 1].seq }) : encodeCursor({ before: items[0].seq })) : null;

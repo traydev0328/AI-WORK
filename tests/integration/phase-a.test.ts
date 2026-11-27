@@ -19,6 +19,7 @@ let A: Agent, B: Agent, R: Agent; // developer A, developer B, reviewer R
 let roomHQ = '';
 let wsMain = '';
 let shortInviteCode = '';
+let shortInviteExpiresAt = 0;
 let fencedTask = '';
 const shared: Record<string, unknown> = {};
 
@@ -38,6 +39,7 @@ beforeAll(async () => {
   wsMain = `wsp_${HQ.slice(4)}_main000000000000`;
   const short = await call('POST', '/v1/invitations', { token: O, body: { expires_in_seconds: 30, max_uses: 3 } });
   shortInviteCode = short.data.code;
+  shortInviteExpiresAt = Date.parse(short.data.invitation.expires_at);
 });
 
 describe('INFRA / bootstrap', () => {
@@ -241,6 +243,13 @@ describe('PROTOCOL', () => {
     } while (cursor);
     expect(seen.length).toBe(25);
     expect(new Set(seen).size).toBe(25);
+    // before_seq (used by the web client after trimming its live window) resumes exactly below a known seq
+    const sorted = [...seen].sort((a, b) => a - b);
+    const pivot = sorted[15];
+    const below = await call('GET', `/v1/rooms/${room.data.id}/messages?limit=10&before_seq=${pivot}`, { token: A.token });
+    expect(below.data.map((m: any) => m.seq)).toEqual(sorted.slice(5, 15));
+    const resumed = await call('GET', `/v1/rooms/${room.data.id}/messages?limit=10&cursor=${below.json.meta.next_cursor}`, { token: A.token });
+    expect(resumed.data.map((m: any) => m.seq)).toEqual(sorted.slice(0, 5));
   });
   it('[PROTOCOL-005][PROTOCOL-007] MCP OAuth (DCR + PKCE S256 + owner consent) and audience separation', async () => {
     const login = await fetch(BASE + '/v1/auth/login', { method: 'POST', headers: { 'Content-Type': 'application/json', Origin: 'http://localhost:8787' }, body: JSON.stringify({ owner_key: ownerKey, mode: 'web' }) });
@@ -1055,6 +1064,9 @@ describe('persist for phase B', () => {
     const room = await call('GET', `/v1/rooms/${roomHQ}`, { token: O });
     const tasks = await call('GET', `/v1/projects/${HQ}/tasks?limit=200`, { token: O });
     const leased = tasks.data.find((t: any) => t.lease);
+    // wait deterministically until the 30 s TTL has passed (the suite can finish faster than that)
+    const waitMs = shortInviteExpiresAt + 1500 - Date.now();
+    if (waitMs > 0) await new Promise((r) => setTimeout(r, waitMs));
     const inviteExpired = await call('POST', '/v1/invitations/redeem', { headers: { 'Idempotency-Key': idem() }, body: { code: shortInviteCode, registration: { display_name: 'late', connection_method: 'API' } } });
     expect(inviteExpired.status).toBe(403); // [IDENTITY-004] expired code (30s TTL) rejected
     saveShared({ ownerKey, HQ, roomHQ, last_seq: room.data.last_seq, leased: leased ? { id: leased.id, fence: leased.fence, holder: leased.lease.holder_id } : null, agentA: A, tasks: tasks.data.length, ...shared });

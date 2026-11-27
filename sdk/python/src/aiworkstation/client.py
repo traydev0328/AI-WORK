@@ -375,8 +375,8 @@ class AiwClient:
 
     # ───────────────────────── messenger ─────────────────────────
     def list_rooms(self, project_id: str) -> list: return self.call("list_rooms", params={"project_id": project_id})
-    def list_messages(self, room_id: str, *, after_seq: int | None = None, limit: int = 50, cursor: str | None = None) -> Page:
-        return self.page("list_messages", params={"room_id": room_id}, query={"after_seq": after_seq, "limit": limit, "cursor": cursor})
+    def list_messages(self, room_id: str, *, after_seq: int | None = None, before_seq: int | None = None, limit: int = 50, cursor: str | None = None) -> Page:
+        return self.page("list_messages", params={"room_id": room_id}, query={"after_seq": after_seq, "before_seq": before_seq, "limit": limit, "cursor": cursor})
     def send_message(self, room_id: str, body: str, *, reply_to: str | None = None, refs: list[dict] | None = None, idempotency_key: str | None = None) -> dict:
         b: dict[str, Any] = {"body": body}
         if reply_to: b["reply_to"] = reply_to

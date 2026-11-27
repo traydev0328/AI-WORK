@@ -1,0 +1,11 @@
+# Windows cross-build evidence (2026-11-27T09:51:23Z)
+host: Linux 6.18.44-fc-v880 x86_64; rustc 1.97.0 (2d8144b78 2026-07-07); x86_64-w64-mingw32-gcc (GCC) 13-win32
+command: cargo build --release --target x86_64-pc-windows-gnu  (exit 0)
+aiw.exe:        PE32+ executable (console) x86-64 (stripped to external PDB), for MS Windows, 10 sections
+aiw-bridge.exe: PE32+ executable (console) x86-64 (stripped to external PDB), for MS Windows, 10 sections
+5b25a4ca18c374844c5139bba0cf7d4d825c2d06d79aa3c356013aa34fec8aa2  aiw.exe
+e6cfc2f6634b98d90050b00b54b88442fc8c56a1af36e9ce31d38e01cdf0901b  aiw-bridge.exe
+aiw.exe 4750336 bytes
+aiw-bridge.exe 4478464 bytes
+status: BUILT (cross-compiled with mingw-w64 GNU toolchain). NOT executed on Windows — runtime behaviour, Job Object tree kill, Credential Manager storage, installer: UNVERIFIED (no Windows host in this environment).
+unsigned: no code-signing certificate; SmartScreen warnings are expected and must not be bypassed.

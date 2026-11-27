@@ -1,0 +1,50 @@
+{
+  "test": "UI-002",
+  "ok": true,
+  "environment": "headless Chromium + wrangler dev --local",
+  "agents_from_api": 0,
+  "page_errors": [],
+  "checks": [
+    {
+      "route": "api:messages",
+      "expect": "only SYSTEM messages",
+      "found": true,
+      "agent_avatars": 0,
+      "ok": true,
+      "sample": [
+        {
+          "seq": 1,
+          "author_kind": "system"
+        }
+      ]
+    },
+    {
+      "route": "messenger",
+      "expect": "AI 발언이 아닙니다",
+      "found": true,
+      "agent_avatars": 0,
+      "ok": true
+    },
+    {
+      "route": "connections",
+      "expect": "AI가 없습니다",
+      "found": true,
+      "agent_avatars": 0,
+      "ok": true
+    },
+    {
+      "route": "office",
+      "expect": "온라인 AI가 없어 사무실이 비어 있습니다",
+      "found": true,
+      "agent_avatars": 0,
+      "ok": true
+    },
+    {
+      "route": "live",
+      "expect": "활성 AI 없음",
+      "found": true,
+      "agent_avatars": 0,
+      "ok": true
+    }
+  ]
+}

@@ -1,22 +1,22 @@
 {
-  "started": "2026-11-27T06:03:45.868Z",
-  "finished": "2026-11-27T06:04:43.968Z",
+  "started": "2026-11-27T10:41:12.168Z",
+  "finished": "2026-11-27T10:41:54.542Z",
   "environment": {
     "runtime": "wrangler dev --local (workerd)",
     "node": "v22.23.5",
     "platform": "linux-x64"
   },
-  "source_commit": "9dbc522744401694b2297ea49180c735a4fd7e79",
+  "source_commit": "8be9728061cbd1432741ea81798d81607baf0bdb",
   "steps": [
     {
       "cmd": "npx wrangler d1 migrations apply aiw-db --local --persist-to /home/user/AI-WORK/.wrangler-it-state",
       "cwd": "/home/user/AI-WORK/services/worker",
-      "ms": 4174,
+      "ms": 2162,
       "exit": 0
     },
     {
       "cmd": "vitest tests/integration/phase-a.test.ts",
-      "ms": 42047,
+      "ms": 32722,
       "exit": 0
     },
     {
@@ -25,7 +25,7 @@
     },
     {
       "cmd": "vitest tests/integration/phase-b.test.ts",
-      "ms": 2258,
+      "ms": 1029,
       "exit": 0
     }
   ],

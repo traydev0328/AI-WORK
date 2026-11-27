@@ -21,3 +21,7 @@ __pycache__/
 .venv/
 .wrangler-it-state/
 .wrangler-ui-state/
+evidence/artifacts/
+.wrangler-soak-state/
+.wrangler-empty-state/
+evidence/reports/.it-shared.json
