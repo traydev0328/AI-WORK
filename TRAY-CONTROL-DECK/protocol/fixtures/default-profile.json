@@ -1,0 +1,2514 @@
+{
+  "schemaVersion": 1,
+  "profileId": "default",
+  "revision": 0,
+  "name": "기본 조작대",
+  "homePageId": "main",
+  "loopPages": false,
+  "pages": [
+    {
+      "pageId": "main",
+      "name": "MAIN",
+      "order": 0,
+      "grid": {
+        "columns": 5,
+        "rows": 3
+      },
+      "themeId": "classic",
+      "tiles": [
+        {
+          "tileId": "t-browser",
+          "kind": "action",
+          "row": 0,
+          "col": 0,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "브라우저",
+          "iconRef": "builtin:globe",
+          "style": {
+            "accent": "#4878E0",
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "open-browser"
+            }
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "t-explorer",
+          "kind": "action",
+          "row": 0,
+          "col": 1,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "파일 탐색기",
+          "iconRef": "builtin:folder",
+          "style": {
+            "accent": "#E0A83C",
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "open-explorer"
+            }
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "t-taskmgr",
+          "kind": "action",
+          "row": 0,
+          "col": 2,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "작업 관리자",
+          "iconRef": "builtin:activity",
+          "style": {
+            "accent": "#3CCB7F",
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "open-taskmgr"
+            }
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "t-settings",
+          "kind": "action",
+          "row": 0,
+          "col": 3,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "설정",
+          "iconRef": "builtin:settings",
+          "style": {
+            "accent": "#8A95AD",
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "open-settings"
+            }
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "t-terminal",
+          "kind": "action",
+          "row": 0,
+          "col": 4,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "터미널",
+          "iconRef": "builtin:terminal",
+          "style": {
+            "accent": "#6B7CFF",
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "open-terminal"
+            }
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "t-volume",
+          "kind": "slider",
+          "row": 1,
+          "col": 0,
+          "rowSpan": 2,
+          "colSpan": 1,
+          "label": "볼륨",
+          "iconRef": "builtin:volume",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {},
+          "control": {
+            "target": "audio.master",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "sensitivity": 1,
+            "deadZone": 0.15,
+            "vertical": true
+          },
+          "debounceMs": 250,
+          "stateKey": "audio.master.volume"
+        },
+        {
+          "tileId": "t-mute",
+          "kind": "action",
+          "row": 1,
+          "col": 1,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "음소거",
+          "iconRef": "builtin:mute",
+          "style": {
+            "accent": "#F2545B",
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "vol-mute"
+            }
+          },
+          "debounceMs": 250,
+          "stateKey": "audio.master.mute"
+        },
+        {
+          "tileId": "t-mic",
+          "kind": "action",
+          "row": 1,
+          "col": 2,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "마이크",
+          "iconRef": "builtin:mic",
+          "style": {
+            "accent": "#F5B23C",
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "mic-mute"
+            }
+          },
+          "debounceMs": 250,
+          "stateKey": "audio.mic.mute"
+        },
+        {
+          "tileId": "t-play",
+          "kind": "action",
+          "row": 1,
+          "col": 3,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "재생/정지",
+          "iconRef": "builtin:play",
+          "style": {
+            "accent": "#4F7EFF",
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "media-toggle"
+            }
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "t-next",
+          "kind": "action",
+          "row": 1,
+          "col": 4,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "다음",
+          "iconRef": "builtin:next",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "media-next"
+            }
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "t-copy",
+          "kind": "action",
+          "row": 2,
+          "col": 1,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "복사",
+          "iconRef": "builtin:copy",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "copy"
+            }
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "t-paste",
+          "kind": "action",
+          "row": 2,
+          "col": 2,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "붙여넣기",
+          "iconRef": "builtin:paste",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "paste"
+            }
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "t-cpu",
+          "kind": "sensor",
+          "row": 2,
+          "col": 3,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "CPU",
+          "iconRef": "builtin:chip",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {},
+          "sensor": {
+            "sensorIds": [
+              "cpu.usage.total"
+            ],
+            "display": "gauge",
+            "min": 0,
+            "max": 100,
+            "warn": 90,
+            "decimals": 0,
+            "windowSec": 60
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "t-gosys",
+          "kind": "action",
+          "row": 2,
+          "col": 4,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "시스템",
+          "iconRef": "builtin:chip",
+          "style": {
+            "accent": "#39CED9",
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "go-system"
+            }
+          },
+          "debounceMs": 250
+        }
+      ]
+    },
+    {
+      "pageId": "system",
+      "name": "SYSTEM",
+      "order": 1,
+      "grid": {
+        "columns": 5,
+        "rows": 3
+      },
+      "themeId": "futuristic",
+      "tiles": [
+        {
+          "tileId": "s-cpu",
+          "kind": "sensor",
+          "row": 0,
+          "col": 0,
+          "rowSpan": 1,
+          "colSpan": 2,
+          "label": "CPU 사용률",
+          "iconRef": "builtin:chip",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {},
+          "sensor": {
+            "sensorIds": [
+              "cpu.usage.total"
+            ],
+            "display": "line",
+            "min": 0,
+            "max": 100,
+            "warn": 90,
+            "decimals": 0,
+            "windowSec": 60
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "s-gpu",
+          "kind": "sensor",
+          "row": 0,
+          "col": 2,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "GPU 부하",
+          "iconRef": "builtin:chip",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {},
+          "sensor": {
+            "sensorIds": [
+              "gpu.nv.0.load"
+            ],
+            "display": "gauge",
+            "min": 0,
+            "max": 100,
+            "decimals": 0,
+            "windowSec": 60
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "s-gputemp",
+          "kind": "sensor",
+          "row": 0,
+          "col": 3,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "GPU 온도",
+          "iconRef": "builtin:chip",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {},
+          "sensor": {
+            "sensorIds": [
+              "gpu.nv.0.temp"
+            ],
+            "display": "number",
+            "min": 20,
+            "max": 95,
+            "warn": 83,
+            "decimals": 0,
+            "windowSec": 60
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "s-cputemp",
+          "kind": "sensor",
+          "row": 0,
+          "col": 4,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "CPU 온도",
+          "iconRef": "builtin:chip",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {},
+          "sensor": {
+            "sensorIds": [
+              "cpu.temp.package"
+            ],
+            "display": "number",
+            "min": 20,
+            "max": 100,
+            "warn": 90,
+            "decimals": 0,
+            "windowSec": 60
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "s-ram",
+          "kind": "sensor",
+          "row": 1,
+          "col": 0,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "RAM",
+          "iconRef": "builtin:chip",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {},
+          "sensor": {
+            "sensorIds": [
+              "mem.load"
+            ],
+            "display": "semigauge",
+            "min": 0,
+            "max": 100,
+            "decimals": 0,
+            "windowSec": 60
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "s-ramused",
+          "kind": "sensor",
+          "row": 1,
+          "col": 1,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "RAM 사용량",
+          "iconRef": "builtin:chip",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {},
+          "sensor": {
+            "sensorIds": [
+              "mem.used"
+            ],
+            "display": "number",
+            "decimals": 1,
+            "windowSec": 60
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "s-vram",
+          "kind": "sensor",
+          "row": 1,
+          "col": 2,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "VRAM",
+          "iconRef": "builtin:chip",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {},
+          "sensor": {
+            "sensorIds": [
+              "gpu.nv.0.memUsed",
+              "gpu.nv.0.memTotal"
+            ],
+            "display": "bar",
+            "decimals": 1,
+            "windowSec": 60
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "s-gpupower",
+          "kind": "sensor",
+          "row": 1,
+          "col": 3,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "GPU 전력",
+          "iconRef": "builtin:chip",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {},
+          "sensor": {
+            "sensorIds": [
+              "gpu.nv.0.power"
+            ],
+            "display": "number",
+            "decimals": 0,
+            "windowSec": 60
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "s-fps",
+          "kind": "sensor",
+          "row": 1,
+          "col": 4,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "FPS",
+          "iconRef": "builtin:chip",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {},
+          "sensor": {
+            "sensorIds": [
+              "game.fps",
+              "game.low1"
+            ],
+            "display": "fps",
+            "decimals": 0,
+            "windowSec": 60
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "s-net",
+          "kind": "sensor",
+          "row": 2,
+          "col": 0,
+          "rowSpan": 1,
+          "colSpan": 2,
+          "label": "네트워크",
+          "iconRef": "builtin:chip",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {},
+          "sensor": {
+            "sensorIds": [
+              "net.total.rx",
+              "net.total.tx"
+            ],
+            "display": "netdual",
+            "decimals": 0,
+            "windowSec": 60
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "s-disk",
+          "kind": "sensor",
+          "row": 2,
+          "col": 2,
+          "rowSpan": 1,
+          "colSpan": 2,
+          "label": "디스크 IO",
+          "iconRef": "builtin:chip",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {},
+          "sensor": {
+            "sensorIds": [
+              "disk.total.read",
+              "disk.total.write"
+            ],
+            "display": "netdual",
+            "decimals": 0,
+            "windowSec": 60
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "s-top",
+          "kind": "sensor",
+          "row": 2,
+          "col": 4,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "Top 프로세스",
+          "iconRef": "builtin:chip",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {},
+          "sensor": {
+            "sensorIds": [
+              "proc.top"
+            ],
+            "display": "topProcesses",
+            "decimals": 0,
+            "windowSec": 60
+          },
+          "debounceMs": 250
+        }
+      ]
+    },
+    {
+      "pageId": "media",
+      "name": "MEDIA",
+      "order": 2,
+      "grid": {
+        "columns": 5,
+        "rows": 3
+      },
+      "themeId": "rgb",
+      "tiles": [
+        {
+          "tileId": "m-now",
+          "kind": "nowPlaying",
+          "row": 0,
+          "col": 0,
+          "rowSpan": 2,
+          "colSpan": 2,
+          "label": "현재 재생",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {},
+          "debounceMs": 250
+        },
+        {
+          "tileId": "m-prev",
+          "kind": "action",
+          "row": 0,
+          "col": 2,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "이전",
+          "iconRef": "builtin:prev",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "media-prev"
+            }
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "m-play",
+          "kind": "action",
+          "row": 0,
+          "col": 3,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "재생/정지",
+          "iconRef": "builtin:play",
+          "style": {
+            "accent": "#B15CFF",
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "media-toggle"
+            }
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "m-next",
+          "kind": "action",
+          "row": 0,
+          "col": 4,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "다음",
+          "iconRef": "builtin:next",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "media-next"
+            }
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "m-back",
+          "kind": "action",
+          "row": 1,
+          "col": 2,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "-10초",
+          "iconRef": "builtin:rewind",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "media-back"
+            }
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "m-seek",
+          "kind": "slider",
+          "row": 1,
+          "col": 3,
+          "rowSpan": 1,
+          "colSpan": 2,
+          "label": "재생 위치",
+          "iconRef": "builtin:clock",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {},
+          "control": {
+            "target": "media.seek",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "sensitivity": 1,
+            "deadZone": 0.15,
+            "vertical": false
+          },
+          "debounceMs": 250,
+          "stateKey": "media.position"
+        },
+        {
+          "tileId": "m-viz",
+          "kind": "visualizer",
+          "row": 2,
+          "col": 0,
+          "rowSpan": 1,
+          "colSpan": 2,
+          "label": "PC 오디오",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {},
+          "debounceMs": 250
+        },
+        {
+          "tileId": "m-yt",
+          "kind": "action",
+          "row": 2,
+          "col": 2,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "YouTube",
+          "iconRef": "builtin:youtube",
+          "style": {
+            "accent": "#FF3B3B",
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "open-youtube"
+            }
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "m-sp",
+          "kind": "action",
+          "row": 2,
+          "col": 3,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "Spotify",
+          "iconRef": "builtin:music",
+          "style": {
+            "accent": "#1ED760",
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "open-spotify"
+            }
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "m-vol",
+          "kind": "dial",
+          "row": 2,
+          "col": 4,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "볼륨",
+          "iconRef": "builtin:volume",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {},
+          "control": {
+            "target": "audio.master",
+            "min": 0,
+            "max": 100,
+            "step": 2,
+            "sensitivity": 1,
+            "deadZone": 0.15,
+            "vertical": false
+          },
+          "debounceMs": 250,
+          "stateKey": "audio.master.volume"
+        }
+      ]
+    },
+    {
+      "pageId": "dev",
+      "name": "DEV",
+      "order": 3,
+      "grid": {
+        "columns": 5,
+        "rows": 3
+      },
+      "themeId": "classic",
+      "tiles": [
+        {
+          "tileId": "d-code",
+          "kind": "action",
+          "row": 0,
+          "col": 0,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "VS Code",
+          "iconRef": "builtin:code",
+          "style": {
+            "accent": "#2F80ED",
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "open-vscode"
+            }
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "d-term",
+          "kind": "action",
+          "row": 0,
+          "col": 1,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "터미널",
+          "iconRef": "builtin:terminal",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "open-terminal"
+            }
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "d-folder",
+          "kind": "action",
+          "row": 0,
+          "col": 2,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "프로젝트 폴더",
+          "iconRef": "builtin:folder",
+          "style": {
+            "accent": "#E0A83C",
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "dev-folder"
+            }
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "d-build",
+          "kind": "action",
+          "row": 0,
+          "col": 3,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "빌드",
+          "iconRef": "builtin:hammer",
+          "style": {
+            "accent": "#F5B23C",
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "dev-build"
+            }
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "d-test",
+          "kind": "action",
+          "row": 0,
+          "col": 4,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "테스트",
+          "iconRef": "builtin:check",
+          "style": {
+            "accent": "#3CCB7F",
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "dev-test"
+            }
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "d-pad",
+          "kind": "touchpad",
+          "row": 1,
+          "col": 0,
+          "rowSpan": 2,
+          "colSpan": 3,
+          "label": "터치패드",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {},
+          "control": {
+            "target": "mouse",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "sensitivity": 1.6,
+            "deadZone": 0.15,
+            "vertical": false
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "d-cpu",
+          "kind": "sensor",
+          "row": 1,
+          "col": 3,
+          "rowSpan": 1,
+          "colSpan": 2,
+          "label": "CPU",
+          "iconRef": "builtin:chip",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {},
+          "sensor": {
+            "sensorIds": [
+              "cpu.usage.total"
+            ],
+            "display": "line",
+            "min": 0,
+            "max": 100,
+            "decimals": 0,
+            "windowSec": 60
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "d-copy",
+          "kind": "action",
+          "row": 2,
+          "col": 3,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "복사",
+          "iconRef": "builtin:copy",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "copy"
+            }
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "d-paste",
+          "kind": "action",
+          "row": 2,
+          "col": 4,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "붙여넣기",
+          "iconRef": "builtin:paste",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "paste"
+            }
+          },
+          "debounceMs": 250
+        }
+      ]
+    },
+    {
+      "pageId": "gaming",
+      "name": "GAMING",
+      "order": 4,
+      "grid": {
+        "columns": 5,
+        "rows": 3
+      },
+      "themeId": "rgb",
+      "tiles": [
+        {
+          "tileId": "g-fps",
+          "kind": "sensor",
+          "row": 0,
+          "col": 0,
+          "rowSpan": 1,
+          "colSpan": 2,
+          "label": "FPS",
+          "iconRef": "builtin:chip",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {},
+          "sensor": {
+            "sensorIds": [
+              "game.fps",
+              "game.low1"
+            ],
+            "display": "fps",
+            "decimals": 0,
+            "windowSec": 60
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "g-ft",
+          "kind": "sensor",
+          "row": 0,
+          "col": 2,
+          "rowSpan": 1,
+          "colSpan": 2,
+          "label": "프레임타임",
+          "iconRef": "builtin:chip",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {},
+          "sensor": {
+            "sensorIds": [
+              "game.frametime"
+            ],
+            "display": "line",
+            "min": 0,
+            "max": 50,
+            "decimals": 1,
+            "windowSec": 60
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "g-bar",
+          "kind": "action",
+          "row": 0,
+          "col": 4,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "Game Bar",
+          "iconRef": "builtin:gamepad",
+          "style": {
+            "accent": "#3CCB7F",
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "game-bar"
+            }
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "g-gpu",
+          "kind": "sensor",
+          "row": 1,
+          "col": 0,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "GPU",
+          "iconRef": "builtin:chip",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {},
+          "sensor": {
+            "sensorIds": [
+              "gpu.nv.0.load"
+            ],
+            "display": "gauge",
+            "min": 0,
+            "max": 100,
+            "decimals": 0,
+            "windowSec": 60
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "g-gtemp",
+          "kind": "sensor",
+          "row": 1,
+          "col": 1,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "GPU 온도",
+          "iconRef": "builtin:chip",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {},
+          "sensor": {
+            "sensorIds": [
+              "gpu.nv.0.temp"
+            ],
+            "display": "number",
+            "warn": 83,
+            "decimals": 0,
+            "windowSec": 60
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "g-vram",
+          "kind": "sensor",
+          "row": 1,
+          "col": 2,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "VRAM",
+          "iconRef": "builtin:chip",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {},
+          "sensor": {
+            "sensorIds": [
+              "gpu.nv.0.memUsed",
+              "gpu.nv.0.memTotal"
+            ],
+            "display": "bar",
+            "decimals": 1,
+            "windowSec": 60
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "g-rec",
+          "kind": "action",
+          "row": 1,
+          "col": 3,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "OBS 녹화",
+          "iconRef": "builtin:record",
+          "style": {
+            "accent": "#F2545B",
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "obs-record"
+            }
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "g-scene",
+          "kind": "action",
+          "row": 1,
+          "col": 4,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "OBS 장면",
+          "iconRef": "builtin:video",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "obs-scene"
+            }
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "g-shot",
+          "kind": "action",
+          "row": 2,
+          "col": 0,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "화면 캡처",
+          "iconRef": "builtin:camera",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "screenshot"
+            }
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "g-joy",
+          "kind": "joystick",
+          "row": 2,
+          "col": 1,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "방향키",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {},
+          "control": {
+            "target": "arrows",
+            "min": 0,
+            "max": 100,
+            "step": 1,
+            "sensitivity": 1,
+            "deadZone": 0.3,
+            "vertical": false
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "g-cpu",
+          "kind": "sensor",
+          "row": 2,
+          "col": 2,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "CPU",
+          "iconRef": "builtin:chip",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {},
+          "sensor": {
+            "sensorIds": [
+              "cpu.usage.total"
+            ],
+            "display": "gauge",
+            "min": 0,
+            "max": 100,
+            "decimals": 0,
+            "windowSec": 60
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "g-mute",
+          "kind": "action",
+          "row": 2,
+          "col": 3,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "음소거",
+          "iconRef": "builtin:mute",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "vol-mute"
+            }
+          },
+          "debounceMs": 250,
+          "stateKey": "audio.master.mute"
+        },
+        {
+          "tileId": "g-mic",
+          "kind": "action",
+          "row": 2,
+          "col": 4,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "마이크",
+          "iconRef": "builtin:mic",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "mic-mute"
+            }
+          },
+          "debounceMs": 250,
+          "stateKey": "audio.mic.mute"
+        }
+      ]
+    },
+    {
+      "pageId": "power",
+      "name": "POWER",
+      "order": 5,
+      "grid": {
+        "columns": 5,
+        "rows": 3
+      },
+      "themeId": "white",
+      "tiles": [
+        {
+          "tileId": "p-lock",
+          "kind": "action",
+          "row": 0,
+          "col": 0,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "PC 잠금",
+          "iconRef": "builtin:lock",
+          "style": {
+            "accent": "#4276E5",
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "pc-lock"
+            }
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "p-sleep",
+          "kind": "action",
+          "row": 0,
+          "col": 1,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "절전",
+          "iconRef": "builtin:moon",
+          "style": {
+            "accent": "#7A5CFF",
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "pc-sleep"
+            }
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "p-restart",
+          "kind": "action",
+          "row": 0,
+          "col": 2,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "재부팅",
+          "iconRef": "builtin:refresh",
+          "style": {
+            "accent": "#F5B23C",
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "pc-restart"
+            }
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "p-shutdown",
+          "kind": "action",
+          "row": 0,
+          "col": 3,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "종료",
+          "iconRef": "builtin:power",
+          "style": {
+            "accent": "#D93A42",
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "pc-shutdown"
+            }
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "p-abort",
+          "kind": "action",
+          "row": 0,
+          "col": 4,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "종료 취소",
+          "iconRef": "builtin:x",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "pc-abort"
+            }
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "p-wake",
+          "kind": "action",
+          "row": 1,
+          "col": 0,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "PC 켜기",
+          "iconRef": "builtin:zap",
+          "style": {
+            "accent": "#1FA463",
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "pc-wake"
+            }
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "p-display",
+          "kind": "action",
+          "row": 1,
+          "col": 1,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "모니터 끄기",
+          "iconRef": "builtin:monitor",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "display-off"
+            }
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "p-bup",
+          "kind": "action",
+          "row": 1,
+          "col": 2,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "밝기 +",
+          "iconRef": "builtin:sun",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "bright-up"
+            }
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "p-bdown",
+          "kind": "action",
+          "row": 1,
+          "col": 3,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "밝기 -",
+          "iconRef": "builtin:sun-dim",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "bright-down"
+            }
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "p-ambient",
+          "kind": "action",
+          "row": 1,
+          "col": 4,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "대기 화면",
+          "iconRef": "builtin:clock",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "ambient-now"
+            }
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "p-clock",
+          "kind": "clock",
+          "row": 2,
+          "col": 0,
+          "rowSpan": 1,
+          "colSpan": 2,
+          "label": "시계",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {},
+          "debounceMs": 250
+        },
+        {
+          "tileId": "p-uptime",
+          "kind": "sensor",
+          "row": 2,
+          "col": 2,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "업타임",
+          "iconRef": "builtin:chip",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {},
+          "sensor": {
+            "sensorIds": [
+              "sys.uptime"
+            ],
+            "display": "number",
+            "decimals": 0,
+            "windowSec": 60
+          },
+          "debounceMs": 250
+        },
+        {
+          "tileId": "p-home",
+          "kind": "action",
+          "row": 2,
+          "col": 4,
+          "rowSpan": 1,
+          "colSpan": 1,
+          "label": "홈",
+          "iconRef": "builtin:home",
+          "style": {
+            "imageMode": "icon",
+            "imageOpacity": 1,
+            "fontScale": 1,
+            "animation": "default",
+            "showLabel": true
+          },
+          "bindings": {
+            "tap": {
+              "actionId": "go-home"
+            }
+          },
+          "debounceMs": 250
+        }
+      ]
+    }
+  ],
+  "actions": [
+    {
+      "actionId": "open-browser",
+      "type": "url.open",
+      "name": "브라우저",
+      "args": {
+        "url": "https://www.google.com/"
+      },
+      "enabled": true,
+      "riskClass": "low",
+      "confirm": false,
+      "countdownSec": 0
+    },
+    {
+      "actionId": "open-explorer",
+      "type": "app.launch",
+      "name": "파일 탐색기",
+      "args": {
+        "path": "explorer.exe"
+      },
+      "enabled": true,
+      "riskClass": "low",
+      "confirm": false,
+      "countdownSec": 0
+    },
+    {
+      "actionId": "open-taskmgr",
+      "type": "app.launch",
+      "name": "작업 관리자",
+      "args": {
+        "path": "taskmgr.exe"
+      },
+      "enabled": true,
+      "riskClass": "low",
+      "confirm": false,
+      "countdownSec": 0
+    },
+    {
+      "actionId": "open-settings",
+      "type": "url.open",
+      "name": "Windows 설정",
+      "args": {
+        "url": "ms-settings:"
+      },
+      "enabled": true,
+      "riskClass": "low",
+      "confirm": false,
+      "countdownSec": 0
+    },
+    {
+      "actionId": "open-terminal",
+      "type": "app.launch",
+      "name": "터미널",
+      "args": {
+        "path": "wt.exe",
+        "fallback": "cmd.exe"
+      },
+      "enabled": true,
+      "riskClass": "low",
+      "confirm": false,
+      "countdownSec": 0
+    },
+    {
+      "actionId": "vol-mute",
+      "type": "audio.master.mute",
+      "name": "음소거",
+      "args": {
+        "mode": "toggle"
+      },
+      "enabled": true,
+      "riskClass": "low",
+      "confirm": false,
+      "countdownSec": 0
+    },
+    {
+      "actionId": "vol-up",
+      "type": "audio.master.step",
+      "name": "볼륨 +",
+      "args": {
+        "delta": 5
+      },
+      "enabled": true,
+      "riskClass": "low",
+      "confirm": false,
+      "countdownSec": 0
+    },
+    {
+      "actionId": "vol-down",
+      "type": "audio.master.step",
+      "name": "볼륨 -",
+      "args": {
+        "delta": -5
+      },
+      "enabled": true,
+      "riskClass": "low",
+      "confirm": false,
+      "countdownSec": 0
+    },
+    {
+      "actionId": "mic-mute",
+      "type": "audio.mic.mute",
+      "name": "마이크",
+      "args": {
+        "mode": "toggle"
+      },
+      "enabled": true,
+      "riskClass": "low",
+      "confirm": false,
+      "countdownSec": 0
+    },
+    {
+      "actionId": "media-toggle",
+      "type": "media.toggle",
+      "name": "재생/정지",
+      "args": {},
+      "enabled": true,
+      "riskClass": "low",
+      "confirm": false,
+      "countdownSec": 0
+    },
+    {
+      "actionId": "media-next",
+      "type": "media.next",
+      "name": "다음",
+      "args": {},
+      "enabled": true,
+      "riskClass": "low",
+      "confirm": false,
+      "countdownSec": 0
+    },
+    {
+      "actionId": "media-prev",
+      "type": "media.previous",
+      "name": "이전",
+      "args": {},
+      "enabled": true,
+      "riskClass": "low",
+      "confirm": false,
+      "countdownSec": 0
+    },
+    {
+      "actionId": "media-fwd",
+      "type": "media.seek",
+      "name": "+10초",
+      "args": {
+        "offsetSec": 10
+      },
+      "enabled": true,
+      "riskClass": "low",
+      "confirm": false,
+      "countdownSec": 0
+    },
+    {
+      "actionId": "media-back",
+      "type": "media.seek",
+      "name": "-10초",
+      "args": {
+        "offsetSec": -10
+      },
+      "enabled": true,
+      "riskClass": "low",
+      "confirm": false,
+      "countdownSec": 0
+    },
+    {
+      "actionId": "open-youtube",
+      "type": "url.open",
+      "name": "YouTube",
+      "args": {
+        "url": "https://www.youtube.com/"
+      },
+      "enabled": true,
+      "riskClass": "low",
+      "confirm": false,
+      "countdownSec": 0
+    },
+    {
+      "actionId": "open-spotify",
+      "type": "url.open",
+      "name": "Spotify",
+      "args": {
+        "url": "spotify:",
+        "fallbackUrl": "https://open.spotify.com/"
+      },
+      "enabled": true,
+      "riskClass": "low",
+      "confirm": false,
+      "countdownSec": 0
+    },
+    {
+      "actionId": "open-vscode",
+      "type": "app.launch",
+      "name": "VS Code",
+      "args": {
+        "path": "code",
+        "shell": true
+      },
+      "enabled": true,
+      "riskClass": "low",
+      "confirm": false,
+      "countdownSec": 0
+    },
+    {
+      "actionId": "dev-build",
+      "type": "script.run",
+      "name": "빌드 (설정 필요)",
+      "args": {
+        "exe": "",
+        "argv": [],
+        "workingDir": "",
+        "timeoutSec": 600
+      },
+      "enabled": false,
+      "riskClass": "high",
+      "confirm": false,
+      "countdownSec": 0
+    },
+    {
+      "actionId": "dev-test",
+      "type": "script.run",
+      "name": "테스트 (설정 필요)",
+      "args": {
+        "exe": "",
+        "argv": [],
+        "workingDir": "",
+        "timeoutSec": 600
+      },
+      "enabled": false,
+      "riskClass": "high",
+      "confirm": false,
+      "countdownSec": 0
+    },
+    {
+      "actionId": "dev-folder",
+      "type": "folder.open",
+      "name": "프로젝트 폴더 (설정 필요)",
+      "args": {
+        "path": ""
+      },
+      "enabled": false,
+      "riskClass": "low",
+      "confirm": false,
+      "countdownSec": 0
+    },
+    {
+      "actionId": "copy",
+      "type": "keyboard.hotkey",
+      "name": "복사",
+      "args": {
+        "keys": [
+          "CTRL",
+          "C"
+        ]
+      },
+      "enabled": true,
+      "riskClass": "low",
+      "confirm": false,
+      "countdownSec": 0
+    },
+    {
+      "actionId": "paste",
+      "type": "keyboard.hotkey",
+      "name": "붙여넣기",
+      "args": {
+        "keys": [
+          "CTRL",
+          "V"
+        ]
+      },
+      "enabled": true,
+      "riskClass": "low",
+      "confirm": false,
+      "countdownSec": 0
+    },
+    {
+      "actionId": "screenshot",
+      "type": "system.screenshot",
+      "name": "화면 캡처",
+      "args": {
+        "folder": ""
+      },
+      "enabled": true,
+      "riskClass": "low",
+      "confirm": false,
+      "countdownSec": 0
+    },
+    {
+      "actionId": "game-bar",
+      "type": "keyboard.hotkey",
+      "name": "Game Bar",
+      "args": {
+        "keys": [
+          "WIN",
+          "G"
+        ]
+      },
+      "enabled": true,
+      "riskClass": "low",
+      "confirm": false,
+      "countdownSec": 0
+    },
+    {
+      "actionId": "obs-record",
+      "type": "obs.record",
+      "name": "OBS 녹화",
+      "args": {
+        "mode": "toggle"
+      },
+      "enabled": false,
+      "riskClass": "medium",
+      "confirm": false,
+      "countdownSec": 0
+    },
+    {
+      "actionId": "obs-scene",
+      "type": "obs.scene",
+      "name": "OBS 장면 (설정 필요)",
+      "args": {
+        "scene": ""
+      },
+      "enabled": false,
+      "riskClass": "low",
+      "confirm": false,
+      "countdownSec": 0
+    },
+    {
+      "actionId": "pc-lock",
+      "type": "pc.lock",
+      "name": "PC 잠금",
+      "args": {},
+      "enabled": true,
+      "riskClass": "medium",
+      "confirm": true,
+      "countdownSec": 0
+    },
+    {
+      "actionId": "pc-sleep",
+      "type": "pc.sleep",
+      "name": "절전",
+      "args": {},
+      "enabled": true,
+      "riskClass": "high",
+      "confirm": true,
+      "countdownSec": 0
+    },
+    {
+      "actionId": "pc-restart",
+      "type": "pc.restart",
+      "name": "재부팅",
+      "args": {
+        "countdownSec": 10
+      },
+      "enabled": true,
+      "riskClass": "high",
+      "confirm": true,
+      "countdownSec": 10
+    },
+    {
+      "actionId": "pc-shutdown",
+      "type": "pc.shutdown",
+      "name": "종료",
+      "args": {
+        "countdownSec": 10
+      },
+      "enabled": true,
+      "riskClass": "high",
+      "confirm": true,
+      "countdownSec": 10
+    },
+    {
+      "actionId": "pc-abort",
+      "type": "pc.abort",
+      "name": "종료 취소",
+      "args": {},
+      "enabled": true,
+      "riskClass": "low",
+      "confirm": false,
+      "countdownSec": 0
+    },
+    {
+      "actionId": "pc-wake",
+      "type": "pc.wake",
+      "name": "PC 켜기 (WOL)",
+      "args": {},
+      "enabled": true,
+      "riskClass": "medium",
+      "confirm": true,
+      "countdownSec": 0
+    },
+    {
+      "actionId": "display-off",
+      "type": "display.off",
+      "name": "모니터 끄기",
+      "args": {},
+      "enabled": true,
+      "riskClass": "medium",
+      "confirm": true,
+      "countdownSec": 0
+    },
+    {
+      "actionId": "bright-up",
+      "type": "display.brightness",
+      "name": "밝기 +",
+      "args": {
+        "monitor": "all",
+        "delta": 10
+      },
+      "enabled": true,
+      "riskClass": "low",
+      "confirm": false,
+      "countdownSec": 0
+    },
+    {
+      "actionId": "bright-down",
+      "type": "display.brightness",
+      "name": "밝기 -",
+      "args": {
+        "monitor": "all",
+        "delta": -10
+      },
+      "enabled": true,
+      "riskClass": "low",
+      "confirm": false,
+      "countdownSec": 0
+    },
+    {
+      "actionId": "go-home",
+      "type": "deck.page",
+      "name": "홈",
+      "args": {
+        "pageId": "home"
+      },
+      "enabled": true,
+      "riskClass": "low",
+      "confirm": false,
+      "countdownSec": 0
+    },
+    {
+      "actionId": "go-media",
+      "type": "deck.page",
+      "name": "미디어",
+      "args": {
+        "pageId": "media"
+      },
+      "enabled": true,
+      "riskClass": "low",
+      "confirm": false,
+      "countdownSec": 0
+    },
+    {
+      "actionId": "go-system",
+      "type": "deck.page",
+      "name": "시스템",
+      "args": {
+        "pageId": "system"
+      },
+      "enabled": true,
+      "riskClass": "low",
+      "confirm": false,
+      "countdownSec": 0
+    },
+    {
+      "actionId": "ambient-now",
+      "type": "deck.ambient",
+      "name": "대기 화면",
+      "args": {},
+      "enabled": true,
+      "riskClass": "low",
+      "confirm": false,
+      "countdownSec": 0
+    }
+  ],
+  "macros": [],
+  "rules": [],
+  "alerts": [
+    {
+      "alertId": "cpu-hot",
+      "enabled": true,
+      "sensorId": "cpu.temp.package",
+      "op": "gt",
+      "threshold": 85,
+      "durationSec": 10,
+      "recover": 80,
+      "recoverSec": 20,
+      "cooldownSec": 120,
+      "message": "CPU 온도가 높습니다"
+    },
+    {
+      "alertId": "gpu-hot",
+      "enabled": true,
+      "sensorId": "gpu.nv.0.temp",
+      "op": "gt",
+      "threshold": 83,
+      "durationSec": 10,
+      "recover": 78,
+      "recoverSec": 20,
+      "cooldownSec": 120,
+      "message": "GPU 온도가 높습니다"
+    }
+  ],
+  "themes": [
+    {
+      "themeId": "classic",
+      "name": "CLASSIC DARK",
+      "tokens": {
+        "background": "#11151F",
+        "surface": "#1A2030",
+        "surfaceAlt": "#232B3E",
+        "text": "#F2F5FA",
+        "textDim": "#98A3B8",
+        "accent": "#4F7EFF",
+        "success": "#3CCB7F",
+        "warning": "#F5B23C",
+        "danger": "#F2545B",
+        "radius": 18,
+        "spacing": 10,
+        "shadow": 2,
+        "glow": false,
+        "rgb": false,
+        "outline": false,
+        "fontScale": 1,
+        "light": false
+      },
+      "motion": {
+        "pageTransition": "slide",
+        "durationMs": 220,
+        "pressScale": 0.96
+      }
+    },
+    {
+      "themeId": "white",
+      "name": "PREMIUM WHITE",
+      "tokens": {
+        "background": "#F4F6FA",
+        "surface": "#FFFFFF",
+        "surfaceAlt": "#EBEEF5",
+        "text": "#141A26",
+        "textDim": "#5E6A80",
+        "accent": "#4276E5",
+        "success": "#1FA463",
+        "warning": "#D98A00",
+        "danger": "#D93A42",
+        "radius": 22,
+        "spacing": 10,
+        "shadow": 3,
+        "glow": false,
+        "rgb": false,
+        "outline": false,
+        "fontScale": 1,
+        "light": true
+      },
+      "motion": {
+        "pageTransition": "spring",
+        "durationMs": 240,
+        "pressScale": 0.97
+      }
+    },
+    {
+      "themeId": "rgb",
+      "name": "EXTREME RGB",
+      "tokens": {
+        "background": "#160F28",
+        "surface": "#21173A",
+        "surfaceAlt": "#2C1F4D",
+        "text": "#F7F2FF",
+        "textDim": "#B5A6D6",
+        "accent": "#B15CFF",
+        "success": "#3CCB7F",
+        "warning": "#F5B23C",
+        "danger": "#F2545B",
+        "radius": 16,
+        "spacing": 10,
+        "shadow": 1,
+        "glow": true,
+        "rgb": true,
+        "outline": true,
+        "fontScale": 1,
+        "light": false
+      },
+      "motion": {
+        "pageTransition": "parallax",
+        "durationMs": 260,
+        "pressScale": 0.95
+      }
+    },
+    {
+      "themeId": "futuristic",
+      "name": "FUTURISTIC",
+      "tokens": {
+        "background": "#071C28",
+        "surface": "#0B2636",
+        "surfaceAlt": "#0F3245",
+        "text": "#E2FBFF",
+        "textDim": "#7FB4C2",
+        "accent": "#39CED9",
+        "success": "#3CCB7F",
+        "warning": "#F5B23C",
+        "danger": "#F2545B",
+        "radius": 6,
+        "spacing": 10,
+        "shadow": 0,
+        "glow": true,
+        "rgb": false,
+        "outline": true,
+        "fontScale": 1,
+        "light": false
+      },
+      "motion": {
+        "pageTransition": "fade",
+        "durationMs": 200,
+        "pressScale": 0.97
+      }
+    }
+  ],
+  "ambient": {
+    "enabled": true,
+    "timeoutSec": 300,
+    "mode": "clock",
+    "clockStyle": "digital",
+    "sensorIds": [
+      "cpu.usage.total",
+      "mem.load",
+      "gpu.nv.0.load",
+      "gpu.nv.0.temp"
+    ],
+    "photoHashes": [],
+    "slideSec": 10,
+    "nightStart": "23:00",
+    "nightEnd": "07:00",
+    "nightBrightness": 0.15,
+    "brightness": 0.6,
+    "keepOnWhileCharging": true,
+    "burnInShift": true,
+    "lowBatteryPercent": 20,
+    "themeId": "futuristic"
+  },
+  "settings": {
+    "animationLevel": "standard",
+    "showStatusBar": true,
+    "autoHideStatusBar": false,
+    "showRtt": true,
+    "longPressMs": 500,
+    "doubleTapMs": 280,
+    "haptics": true,
+    "reduceMotion": false
+  }
+}

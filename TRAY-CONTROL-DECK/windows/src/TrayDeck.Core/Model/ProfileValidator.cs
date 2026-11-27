@@ -1,0 +1,161 @@
+using System.Text.RegularExpressions;
+
+namespace TrayDeck.Core.Model;
+
+public sealed record ValidationIssue(string Severity, string Path, string Message);
+
+public static partial class ProfileValidator
+{
+    public const int MaxPages = 500, MaxTilesPerPage = 200, MaxTilesTotal = 10_000, MaxActions = 20_000, MaxGrid = 12;
+
+    [GeneratedRegex("^[A-Za-z0-9._-]{1,64}$")] private static partial Regex IdRx();
+    [GeneratedRegex("^[0-9a-f]{64}$")] public static partial Regex HashRx();
+    [GeneratedRegex("^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$")] private static partial Regex ColorRx();
+
+    public static List<ValidationIssue> Validate(Profile p, Func<string, bool>? assetExists = null)
+    {
+        var issues = new List<ValidationIssue>();
+        void E(string path, string msg) => issues.Add(new("error", path, msg));
+        void W(string path, string msg) => issues.Add(new("warning", path, msg));
+
+        if (p.SchemaVersion != 1) E("schemaVersion", "지원하지 않는 스키마 버전");
+        if (!IdRx().IsMatch(p.ProfileId)) E("profileId", "잘못된 ID");
+        if (p.Pages.Count == 0) E("pages", "페이지가 최소 1개 필요합니다");
+        if (p.Pages.Count > MaxPages) E("pages", $"페이지 수 상한 {MaxPages} 초과");
+        if (p.Pages.Sum(x => x.Tiles.Count) > MaxTilesTotal) E("pages", $"전체 타일 상한 {MaxTilesTotal} 초과");
+        if (p.Actions.Count > MaxActions) E("actions", "액션 수 상한 초과");
+
+        var actionIds = new HashSet<string>();
+        foreach (var a in p.Actions)
+        {
+            if (!IdRx().IsMatch(a.ActionId)) E($"actions[{a.ActionId}]", "잘못된 액션 ID");
+            if (!actionIds.Add(a.ActionId)) E($"actions[{a.ActionId}]", "중복 액션 ID");
+            if (ActionCatalog.Get(a.Type) is null) E($"actions[{a.ActionId}].type", $"알 수 없는 액션 종류 {a.Type}");
+        }
+        var macroIds = p.Macros.Select(m => m.MacroId).ToHashSet();
+        var pageIds = new HashSet<string>();
+        var tileIds = new HashSet<string>();
+        foreach (var pg in p.Pages)
+        {
+            var pp = $"pages[{pg.PageId}]";
+            if (!IdRx().IsMatch(pg.PageId)) E(pp, "잘못된 페이지 ID");
+            if (!pageIds.Add(pg.PageId)) E(pp, "중복 페이지 ID");
+            if (pg.Grid.Columns is < 1 or > MaxGrid || pg.Grid.Rows is < 1 or > MaxGrid) E(pp + ".grid", $"격자는 1~{MaxGrid}");
+            if (pg.Tiles.Count > MaxTilesPerPage) E(pp, "페이지 타일 상한 초과");
+            if (!BuiltinThemes.Ids.Contains(pg.ThemeId) && p.Themes.All(t => t.ThemeId != pg.ThemeId)) E(pp + ".themeId", "존재하지 않는 테마");
+            if (pg.Background?.AssetHash is { } bh) CheckAsset(pp + ".background", bh);
+            var occ = new string?[Math.Max(1, pg.Grid.Rows), Math.Max(1, pg.Grid.Columns)];
+            foreach (var t in pg.Tiles)
+            {
+                var tp = $"{pp}.tiles[{t.TileId}]";
+                if (!IdRx().IsMatch(t.TileId)) E(tp, "잘못된 타일 ID");
+                if (!tileIds.Add(t.TileId)) E(tp, "중복 타일 ID (프로필 전체에서 고유해야 함)");
+                if (!TileKinds.All.Contains(t.Kind)) E(tp, $"알 수 없는 타일 종류 {t.Kind}");
+                if (t.Label.Length > 80) E(tp, "라벨이 너무 깁니다");
+                if (t.RowSpan < 1 || t.ColSpan < 1 || t.Row < 0 || t.Col < 0 || t.Row + t.RowSpan > pg.Grid.Rows || t.Col + t.ColSpan > pg.Grid.Columns)
+                { E(tp, "격자 범위를 벗어났습니다"); continue; }
+                for (int r = t.Row; r < t.Row + t.RowSpan; r++)
+                    for (int c = t.Col; c < t.Col + t.ColSpan; c++)
+                    {
+                        if (occ[r, c] is { } other) E(tp, $"타일 겹침: {other}");
+                        occ[r, c] = t.TileId;
+                    }
+                foreach (var (g, b) in t.Bindings)
+                {
+                    if (g is not ("tap" or "longPress" or "doubleTap")) E(tp, $"지원하지 않는 제스처 {g}");
+                    if (!actionIds.Contains(b.ActionId)) E($"{tp}.bindings.{g}", $"존재하지 않는 액션 {b.ActionId}");
+                }
+                if (TileKinds.Controls.Contains(t.Kind) && t.Control is null) E(tp, "컨트롤 설정이 필요합니다");
+                if (t.Control is { } cc && (cc.Max <= cc.Min || cc.Step < 0 || !double.IsFinite(cc.Min) || !double.IsFinite(cc.Max))) E(tp + ".control", "범위가 잘못되었습니다");
+                if (t.Kind == TileKinds.Sensor && (t.Sensor is null || t.Sensor.SensorIds.Count == 0)) E(tp, "센서를 선택해 주세요");
+                if (t.Kind == TileKinds.Video && t.Media?.AssetHash is null) E(tp, "영상 파일이 필요합니다");
+                if (t.Media?.AssetHash is { } mh) CheckAsset(tp + ".media", mh);
+                if (t.Media?.PosterHash is { } ph) CheckAsset(tp + ".media.poster", ph);
+                if (t.Style.ImageHash is { } ih) CheckAsset(tp + ".style.image", ih);
+                if (t.IconRef is { } ir && ir.StartsWith("asset:")) CheckAsset(tp + ".iconRef", ir[6..]);
+                foreach (var col in new[] { t.Style.Accent, t.Style.Background, t.Style.Foreground })
+                    if (col != null && !ColorRx().IsMatch(col)) E(tp + ".style", $"잘못된 색상 {col}");
+            }
+        }
+        if (!pageIds.Contains(p.HomePageId)) E("homePageId", "홈 페이지가 존재하지 않습니다");
+        foreach (var a in p.Actions.Where(a => a.Type == "deck.page"))
+        {
+            var target = a.Args["pageId"]?.ToString();
+            if (target is not (null or "home" or "next" or "prev") && !pageIds.Contains(target)) W($"actions[{a.ActionId}]", $"이동할 페이지 {target} 없음");
+        }
+        foreach (var a in p.Actions.Where(a => a.Type is "macro.run" or "macro.cancel"))
+            if (a.Args["macroId"]?.ToString() is { } mid && !macroIds.Contains(mid)) E($"actions[{a.ActionId}]", $"존재하지 않는 매크로 {mid}");
+        foreach (var m in p.Macros)
+            if (MacroGraph.FindCycle(p, m.MacroId) is { } cyc) E($"macros[{m.MacroId}]", "매크로 순환 참조: " + string.Join(" → ", cyc));
+        foreach (var r in p.Rules)
+            foreach (var ra in r.Actions)
+            {
+                if (ra.Type == "deck.page.select" && (ra.PageId is null || !pageIds.Contains(ra.PageId))) E($"rules[{r.RuleId}]", "규칙의 페이지가 없습니다");
+                if (ra.Type == "action.run" && (ra.ActionId is null || !actionIds.Contains(ra.ActionId))) E($"rules[{r.RuleId}]", "규칙의 액션이 없습니다");
+                if (ra.Type == "macro.run" && (ra.MacroId is null || !macroIds.Contains(ra.MacroId))) E($"rules[{r.RuleId}]", "규칙의 매크로가 없습니다");
+            }
+        foreach (var h in p.Ambient.PhotoHashes) CheckAsset("ambient.photos", h);
+        if (p.Ambient.VideoHash is { } vh) CheckAsset("ambient.video", vh);
+        return issues;
+
+        void CheckAsset(string path, string hash)
+        {
+            if (!HashRx().IsMatch(hash)) E(path, "잘못된 자산 해시");
+            else if (assetExists != null && !assetExists(hash)) E(path, "자산 파일이 저장소에 없습니다");
+        }
+    }
+
+    public static HashSet<string> CollectAssetHashes(Profile p)
+    {
+        var s = new HashSet<string>();
+        void Add(string? h) { if (h != null && HashRx().IsMatch(h)) s.Add(h); }
+        foreach (var pg in p.Pages)
+        {
+            Add(pg.Background?.AssetHash);
+            foreach (var t in pg.Tiles)
+            {
+                Add(t.Media?.AssetHash); Add(t.Media?.PosterHash); Add(t.Style.ImageHash);
+                if (t.IconRef?.StartsWith("asset:") == true) Add(t.IconRef[6..]);
+                if (t.Style.States != null) foreach (var st in t.Style.States.Values) if (st.IconRef?.StartsWith("asset:") == true) Add(st.IconRef[6..]);
+            }
+        }
+        foreach (var h in p.Ambient.PhotoHashes) Add(h);
+        Add(p.Ambient.VideoHash);
+        return s;
+    }
+}
+
+public static class MacroGraph
+{
+    /// <summary>Returns a cycle path if macro (transitively) calls itself via macro steps or macro.run actions.</summary>
+    public static List<string>? FindCycle(Profile p, string start)
+    {
+        var byId = p.Macros.ToDictionary(m => m.MacroId);
+        var actions = p.Actions.ToDictionary(a => a.ActionId);
+        var stack = new List<string>();
+        var done = new HashSet<string>();
+        List<string>? Dfs(string id)
+        {
+            if (stack.Contains(id)) return [.. stack.SkipWhile(x => x != id), id];
+            if (done.Contains(id) || !byId.TryGetValue(id, out var m)) return null;
+            stack.Add(id);
+            foreach (var callee in Callees(m.Steps))
+                if (Dfs(callee) is { } c) return c;
+            stack.RemoveAt(stack.Count - 1);
+            done.Add(id);
+            return null;
+        }
+        IEnumerable<string> Callees(IEnumerable<MacroStep>? steps)
+        {
+            if (steps is null) yield break;
+            foreach (var s in steps)
+            {
+                if (s.Kind == StepKinds.Macro && s.MacroId != null) yield return s.MacroId;
+                var act = s.Inline ?? (s.ActionId != null && actions.TryGetValue(s.ActionId, out var a) ? a : null);
+                if (act?.Type == "macro.run" && act.Args["macroId"]?.ToString() is { } mid) yield return mid;
+                foreach (var x in Callees(s.Then).Concat(Callees(s.Else)).Concat(Callees(s.Body))) yield return x;
+            }
+        }
+        return Dfs(start);
+    }
+}

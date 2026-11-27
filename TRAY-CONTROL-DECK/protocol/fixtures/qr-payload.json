@@ -1,0 +1,13 @@
+{
+ "v": 1,
+ "hostId": "1f0e4c7a-1111-4222-8333-944445555666",
+ "hostName": "TRAY-PC",
+ "addresses": [
+  "192.168.1.10"
+ ],
+ "port": 43728,
+ "spkiSha256": "47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=",
+ "pairingId": "2a0e4c7a-1111-4222-8333-944445555666",
+ "nonce": "q8m1Jr0b9p3d7n2k5x4c6v8b1n3m5k7j9h2g4f6d8s0",
+ "expiresAt": "2026-11-27T14:02:00Z"
+}
