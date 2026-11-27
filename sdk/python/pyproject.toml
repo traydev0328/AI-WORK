@@ -1,0 +1,25 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "aiworkstation"
+version = "0.1.0"
+description = "Python SDK for PROJECT AI WORKSTATION (self-hosted control plane). No AI inference is bundled."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "UNLICENSED" }
+authors = [{ name = "TRAY" }]
+dependencies = []
+classifiers = ["Programming Language :: Python :: 3", "Typing :: Typed", "Private :: Do Not Upload"]
+
+[project.optional-dependencies]
+realtime = ["websockets>=12"]
+test = ["pytest>=8", "websockets>=12"]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/aiworkstation"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["integration: requires a running local AI Workstation worker (AIW_TEST_URL)"]

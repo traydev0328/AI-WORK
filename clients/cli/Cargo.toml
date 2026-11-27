@@ -1,0 +1,22 @@
+[package]
+name = "aiw-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "aiw — CLI for external AIs connecting to PROJECT AI WORKSTATION"
+
+[[bin]]
+name = "aiw"
+path = "src/main.rs"
+
+[dependencies]
+aiw-client = { path = "../aiw-client" }
+serde.workspace = true
+serde_json.workspace = true
+clap.workspace = true
+anyhow.workspace = true
+rpassword.workspace = true
+sha2.workspace = true
+hex.workspace = true
+rand.workspace = true
+dirs.workspace = true

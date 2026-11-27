@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Original geometric mark (no provider logos). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#818CF8" android:pathData="M54,26 L78,40 L78,68 L54,82 L30,68 L30,40 Z" />
+    <path android:fillColor="#22D3EE" android:pathData="M54,38 L68,46 L68,62 L54,70 L40,62 L40,46 Z" />
+    <path android:fillColor="#151C2A" android:pathData="M54,48 L60,51.5 L60,58.5 L54,62 L48,58.5 L48,51.5 Z" />
+</vector>

@@ -1,0 +1,33 @@
+[workspace]
+resolver = "2"
+members = ["aiw-client", "cli", "bridge"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "UNLICENSED"
+rust-version = "1.80"
+
+[workspace.dependencies]
+ureq = { version = "2.12.1", default-features = false, features = ["tls", "json", "gzip", "proxy-from-env"] }
+serde = { version = "1.0.219", features = ["derive"] }
+serde_json = "1.0.140"
+clap = { version = "4.5.40", features = ["derive", "env"] }
+keyring = { version = "3.6.2", default-features = false }
+sysinfo = { version = "0.32.1", default-features = false, features = ["system", "disk"] }
+sha2 = "0.10.9"
+hex = "0.4.3"
+base64 = "0.22.1"
+rand = "0.8.5"
+anyhow = "1.0.98"
+ctrlc = "3.4.7"
+libc = "0.2.172"
+dirs = "5.0.1"
+rpassword = "7.3.1"
+regex = "1.11.1"
+tempfile = "3.20.0"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "symbols"

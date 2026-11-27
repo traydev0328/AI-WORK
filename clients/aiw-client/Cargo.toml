@@ -1,0 +1,27 @@
+[package]
+name = "aiw-client"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Shared HTTP client, credential storage and safety helpers for AI Workstation clients"
+
+[dependencies]
+ureq.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sha2.workspace = true
+hex.workspace = true
+rand.workspace = true
+dirs.workspace = true
+regex.workspace = true
+anyhow.workspace = true
+
+[target.'cfg(target_os = "linux")'.dependencies]
+keyring = { workspace = true, features = ["linux-native"] }
+[target.'cfg(target_os = "windows")'.dependencies]
+keyring = { workspace = true, features = ["windows-native"] }
+[target.'cfg(target_os = "macos")'.dependencies]
+keyring = { workspace = true, features = ["apple-native"] }
+
+[dev-dependencies]
+tempfile.workspace = true

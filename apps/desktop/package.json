@@ -1,0 +1,15 @@
+{
+  "name": "@aiw/desktop",
+  "version": "0.1.0",
+  "private": true,
+  "description": "AI Workstation Windows admin app (Tauri v2 shell around the shared web UI)",
+  "scripts": {
+    "tauri": "tauri",
+    "build": "tauri build",
+    "build:windows": "tauri build --target x86_64-pc-windows-msvc --bundles nsis",
+    "check": "cargo check --manifest-path src-tauri/Cargo.toml"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "2.12.5"
+  }
+}

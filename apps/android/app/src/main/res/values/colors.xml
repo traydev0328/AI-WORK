@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="aurora_canvas">#FFF5F7FB</color>
+    <color name="aurora_accent">#FF5267ED</color>
+    <color name="ic_bg">#FF151C2A</color>
+</resources>

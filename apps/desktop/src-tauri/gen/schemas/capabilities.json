@@ -1,0 +1,1 @@
+{"local-shell":{"identifier":"local-shell","description":"Bundled/local pages only: read app info. No shell, no filesystem, no process execution. The remote server origin receives its own capability at runtime (src/lib.rs::grant_server_capability) scoped to exactly the configured origin.","local":true,"windows":["main","w-*"],"permissions":["core:default","allow-app-info"]}}
