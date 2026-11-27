@@ -1,0 +1,72 @@
+{
+  "test": "RELEASE-010 handoff integrity",
+  "ok": true,
+  "zip": "AI_WORKSTATION_SOURCE_AND_EVIDENCE.zip",
+  "zip_sha256": "712833c4f1683dba6f30742a97c8e2a21137877c1025637f94120a3b50193d40",
+  "zip_bytes": 56943118,
+  "source_commit": "7b11010db0eaf3a0caac2b9f935b268b60c0247a",
+  "files_checked": 380,
+  "mismatches": [],
+  "unlisted": [],
+  "secret_findings": 0,
+  "artifacts": [
+    {
+      "path": "TEST_BUILDS/android/AIWorkstationMobile-debug.apk",
+      "sha256": "2bd1b574ade17fcc8d867c73ef606599292917ccdc58cf1af27abdf54b095f36",
+      "signing": "debug key (development only)"
+    },
+    {
+      "path": "TEST_BUILDS/android/AIWorkstationMobile-release-unsigned.apk",
+      "sha256": "fdb3945a228620df6f89982fbea409f8401003efd11b5dc849f7f64b26af4baa",
+      "signing": "UNSIGNED"
+    },
+    {
+      "path": "TEST_BUILDS/windows/aiw.exe",
+      "sha256": "5b25a4ca18c374844c5139bba0cf7d4d825c2d06d79aa3c356013aa34fec8aa2",
+      "signing": "UNSIGNED"
+    },
+    {
+      "path": "TEST_BUILDS/windows/aiw-bridge.exe",
+      "sha256": "e6cfc2f6634b98d90050b00b54b88442fc8c56a1af36e9ce31d38e01cdf0901b",
+      "signing": "UNSIGNED"
+    },
+    {
+      "path": "TEST_BUILDS/windows/AIWorkstationDesktop.exe",
+      "sha256": "9fc57df5dbcbfbd4cc3cfe8712e5475bc605fdceda5d10c65cba14b1a78de501",
+      "signing": "UNSIGNED"
+    },
+    {
+      "path": "TEST_BUILDS/windows/AIWorkstationDesktopSetup.exe",
+      "sha256": "88625e83683c5327e1c2c2afe725eeb9dfa0d7641842278d1f42549391cc0a66",
+      "signing": "UNSIGNED"
+    },
+    {
+      "path": "TEST_BUILDS/linux/aiw",
+      "sha256": "f7740e610181e2f78ecbcb89675b43c926968c5bdb93e6a68452806ade00448c",
+      "signing": "n/a"
+    },
+    {
+      "path": "TEST_BUILDS/linux/aiw-bridge",
+      "sha256": "0c21b121d138b312bc26bdfdc67ee7125807c9d86f47e52ee4e2eae53cfab81e",
+      "signing": "n/a"
+    },
+    {
+      "path": "TEST_BUILDS/sdk/aiworkstation-0.1.0-py3-none-any.whl",
+      "sha256": "c9d2b40fb9542362885abd6f5a612271a953b3c39f2d69543f1b8d94e2b5827a",
+      "signing": "n/a"
+    },
+    {
+      "path": "TEST_BUILDS/sdk/aiworkstation-0.1.0.tar.gz",
+      "sha256": "f76b5c9a226af43110a4782ad8150f7365d7dc1b3ec781b58497cb75acf31b00",
+      "signing": "n/a"
+    },
+    {
+      "path": "TEST_BUILDS/sdk/aiw-sdk-0.1.0.tgz",
+      "sha256": "fea550cb821c40c836da114c0deb6850b64ccee7502a24751ed9861551c8d32a",
+      "signing": "n/a"
+    }
+  ],
+  "artifacts_not_included": [],
+  "note": "This report describes the ZIP produced by the run that wrote it. The copy inside a ZIP is from the previous packaging run.",
+  "generated_at": "2026-11-27T14:56:55.526Z"
+}
