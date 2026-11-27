@@ -1,0 +1,99 @@
+{
+ "product": "TRAY Control Deck",
+ "version": "1.0.0",
+ "generated": "2026-11-27",
+ "environment": "Linux build container (no Windows PC, no tablet, no emulator)",
+ "artifacts": {
+  "TRAY_Control_Deck_Setup.exe": {
+   "bytes": 65617087,
+   "sha256": "b224e731d7731b96b2d991b180da5c419859997e8e4f4536d678ec5b351aaa45",
+   "codeSigned": false,
+   "installer": "NSIS 3 (32-bit stub, installs x64)",
+   "files": 638,
+   "uncompressedBytes": 242259956
+  },
+  "TRAY_Control_Deck.apk": {
+   "bytes": 6018423,
+   "sha256": "b2e512f55a49a1c9b8c7637c7f3d0119752ce87152f6779b963285e60743b861",
+   "package": "com.tray.controldeck",
+   "versionCode": 1,
+   "minSdk": 29,
+   "targetSdk": 36,
+   "signature": "APK Signature Scheme v2, developer release key RSA-4096 (not debug)"
+  }
+ },
+ "automatedTests": {
+  "dotnet": {
+   "passed": 57,
+   "total": 57
+  },
+  "androidJvm": {
+   "passed": 10,
+   "total": 10
+  },
+  "interopKotlinVsDotnet": {
+   "passed": 1,
+   "total": 1
+  },
+  "androidLintErrors": 0
+ },
+ "capabilities": {
+  "implementedAndAutoTested": [
+   "QR pairing (nonce 256-bit, 120s, single use, approval)",
+   "manual pairing (short code + SPKI fingerprint)",
+   "TLS SPKI pinning",
+   "device revoke",
+   "protocol version negotiation",
+   "command ledger idempotency",
+   "UNKNOWN_OUTCOME after crash",
+   "revision sync with hash verification",
+   "asset transfer with Range",
+   "malformed message limits",
+   "macro engine",
+   "rule engine",
+   "alerts hysteresis",
+   "telemetry history/CSV",
+   "backup/restore",
+   "traydeck import/export safety",
+   "continuous control coalescing/watchdog",
+   "log redaction"
+  ],
+  "implementedCompileOnly_WindowsRuntimeUnverified": [
+   "SendInput keyboard/mouse/Unicode",
+   "Core Audio master/mic/app sessions",
+   "WASAPI loopback spectrum",
+   "GSMTC media",
+   "PDH CPU/RAM/disk/GPU engine sensors",
+   "NVML",
+   "LibreHardwareMonitor (+elevated helper)",
+   "PresentMon frame capture",
+   "DDC/CI + WMI brightness",
+   "power lock/sleep/hibernate/shutdown/abort",
+   "app catalog + icon extraction",
+   "DPAPI",
+   "DNS-SD advertise",
+   "tray + pairing approval",
+   "WPF Studio (13 screens)",
+   "NSIS install/uninstall"
+  ],
+  "implementedAndroidRuntimeUnverified": [
+   "Compose deck pager + 12 tile kinds",
+   "gesture classifier",
+   "slider/dial/joystick/touchpad",
+   "Media3 video tiles",
+   "CameraX QR scan",
+   "NSD discovery",
+   "Keystore token storage",
+   "ambient screen",
+   "WOL magic packet",
+   "diagnostics"
+  ],
+  "notImplemented": [
+   "Wi-Fi Direct (not exposed)",
+   "Wi-Fi signal strength sensor",
+   "image crop editor",
+   "video thumbnail generation"
+  ]
+ },
+ "realDeviceTests": "none performed (see evidence/TEST_REPORT.md)"
+}

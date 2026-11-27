@@ -28,6 +28,12 @@ public interface ISensorProvider : IAsyncDisposable
     ProviderHealth Health();
 }
 
+/// <summary>Providers that are expensive (e.g. frame capture) run only while some client subscribes to their sensors.</summary>
+public interface IDemandAware
+{
+    void SetDemand(IReadOnlyCollection<string> subscribedSensorIds);
+}
+
 public sealed class RingBuffer<T>(int capacity)
 {
     private readonly T[] _buf = new T[capacity];

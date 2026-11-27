@@ -1,0 +1,26 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows10.0.19041.0</TargetFramework>
+    <SupportedOSPlatformVersion>10.0.19041.0</SupportedOSPlatformVersion>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AssemblyName>TrayControlDeck.Studio</AssemblyName>
+    <RootNamespace>TrayDeck.Studio</RootNamespace>
+    <ApplicationIcon>..\..\..\assets\icons\traydeck.ico</ApplicationIcon>
+    <Version>1.0.0</Version>
+    <Product>TRAY Control Deck Studio</Product>
+    <Company>TRAY</Company>
+    <NoWarn>$(NoWarn);CA1416</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\TrayDeck.Core\TrayDeck.Core.csproj" />
+    <PackageReference Include="QRCoder" Version="1.6.0" />
+    <Resource Include="..\..\..\assets\icons\traydeck-256.png" Link="traydeck-256.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Using Remove="System.Windows.Forms" />
+  </ItemGroup>
+</Project>

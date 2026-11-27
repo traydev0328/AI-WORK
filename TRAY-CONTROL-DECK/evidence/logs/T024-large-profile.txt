@@ -1,0 +1,1 @@
+pages=100 tiles=2000 jsonBytes=524744 validate+serialize+parse=35ms

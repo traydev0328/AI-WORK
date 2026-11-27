@@ -72,9 +72,13 @@ fun AmbientScreen(p: Profile, client: DeckClient, online: Boolean, onExit: () ->
                 "sensor" -> SensorAmbient(cfg.sensorIds, client, t, now)
                 "media" -> MediaAmbient(client, t, now, heavyAllowed)
                 "slideshow" -> Slideshow(cfg.photoHashes, cfg.slideSec, client, t, now)
+                "video" -> {}
                 else -> ClockAmbient(cfg.clockStyle, t, now, night)
             }
-            cfg.videoHash?.let { h -> client.assetUrl(h)?.let { if (heavyAllowed && cfg.mode == "video") BackgroundVideo(it, true) } }
+            if (cfg.mode == "video") {
+                val path = cfg.videoHash?.let { client.assetUrl(it) }
+                if (path != null && heavyAllowed) BackgroundVideo(path, true) else ClockAmbient(cfg.clockStyle, t, now, night) // static fallback
+            }
         }
         val status = if (online) "PC 연결됨" else "PC 오프라인 · 마지막 값 표시"
         Text(status + (if (hot) " · 기기 과열로 효과 축소" else "") + (if (lowBattery) " · 저전력" else ""), Modifier.align(Alignment.BottomCenter).padding(12.dp), color = t.textDim.copy(alpha = 0.7f), fontSize = 12.sp)

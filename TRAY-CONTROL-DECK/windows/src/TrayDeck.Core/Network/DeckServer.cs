@@ -133,9 +133,11 @@ public sealed class ClientSession
             {
                 using var t = new CancellationTokenSource(2000);
                 if (Ws.State == WebSocketState.Open) await Ws.CloseOutputAsync(status, reason, t.Token);
+                // let buffered TLS output (e.g. a final error frame) reach the peer before tearing down
+                for (int i = 0; i < 20 && Ws.State is WebSocketState.CloseSent or WebSocketState.Open; i++) await Task.Delay(50);
             }
             catch { }
-            try { Ws.Abort(); } catch { }
+            try { if (Ws.State != WebSocketState.Closed) Ws.Abort(); } catch { }
         });
     }
 

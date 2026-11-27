@@ -307,8 +307,17 @@ public sealed partial class EngineHost : IDeckEngine, IDeckHostServices, IMacroH
         Emit("device.connected", new JsonObject { ["deviceId"] = s.DeviceId, ["name"] = s.DeviceName, ["address"] = s.Remote?.ToString() });
     }
 
+    private void UpdateDemand()
+    {
+        var all = new HashSet<string>();
+        foreach (var x in Server.Sessions) lock (x.Subscriptions) all.UnionWith(x.Subscriptions);
+        foreach (var p in Sensors.Providers.OfType<IDemandAware>()) { try { p.SetDemand(all); } catch { } }
+    }
+
     public void OnSessionClosed(ClientSession s)
     {
+        lock (s.Subscriptions) s.Subscriptions.Clear();
+        UpdateDemand();
         Platform.Input.ReleaseAll(); // never leave keys/buttons held after a disconnect
         StopJoystick(s.ConnectionId);
         Interlocked.Increment(ref _reconnects);
@@ -406,6 +415,7 @@ public sealed partial class EngineHost : IDeckEngine, IDeckHostServices, IMacroH
                 lock (s.Subscriptions) { s.Subscriptions.Clear(); s.Subscriptions.UnionWith(ids); }
                 s.SpectrumSubscribed = b.GetBool("spectrum") == true;
                 UpdateSpectrum();
+                UpdateDemand();
                 if (added.Count > 0) s.Send(MessageTypes.TelemetrySnapshot, TelemetrySnapshotJson(added, (int)(b.GetLong("historySamples") ?? 120)), lowPriority: false);
                 break;
             }

@@ -1,0 +1,13 @@
+    INTEROP OK rtt=3.638973 cpu=42.82178217821782 profileRev=2 assets=1
+--- devhost events ---
+video asset 1568e858f3e8 applied=True rev=2
+DevHost listening on 43834 (ok). Ctrl+C to stop.
+EVENT pairing.request {"claimId":"1c1a8299-f3b5-4142-af99-eda614244cd6","deviceName":"Interop Tab","model":"JVM test","address":"127.0.0.1"}
+EVENT device.connected {"deviceId":"2951cdc0-81c7-4fb5-8466-90921922bc1e","name":"Interop Tab","address":"127.0.0.1"}
+EVENT profile.ack {"deviceId":"2951cdc0-81c7-4fb5-8466-90921922bc1e","revision":2}
+EVENT action.result {"requestId":"f8bf9d89-eb50-43f4-b686-7a22675445ed","tileId":"t-explorer","actionType":"app.launch","status":"FAILED","code":"CAPABILITY_UNSUPPORTED","message":"\uC774 \uD50C\uB7AB\uD3FC(\uAC1C\uBC1C\uC6A9 \uD5E4\uB4DC\uB9AC\uC2A4)\uC5D0\uC11C\uB294 \uC9C0\uC6D0\uD558\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4","device":"Interop Tab"}
+EVENT device.disconnected {"deviceId":"2951cdc0-81c7-4fb5-8466-90921922bc1e","name":"Interop Tab"}
+EVENT device.connected {"deviceId":"2951cdc0-81c7-4fb5-8466-90921922bc1e","name":"Interop Tab","address":"127.0.0.1"}
+EVENT profile.ack {"deviceId":"2951cdc0-81c7-4fb5-8466-90921922bc1e","revision":2}
+EVENT device.disconnected {"deviceId":"2951cdc0-81c7-4fb5-8466-90921922bc1e","name":"Interop Tab"}
+interop: ('1', '0', '0', '0')

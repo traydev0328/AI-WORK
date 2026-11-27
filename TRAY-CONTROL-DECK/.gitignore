@@ -13,3 +13,4 @@ keystore.properties
 signing/
 TestResults/
 dist/*.tmp
+windows/out/
