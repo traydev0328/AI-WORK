@@ -100,6 +100,20 @@ public sealed class EngineE2ETests : IAsyncLifetime
         Assert.Null(st["deviceToken"]);
     }
 
+    [Fact(DisplayName = "수동 연결: 일회용 코드 페어링 (카메라 없이), 잘못된 코드 거절")]
+    public async Task ShortCodePairing()
+    {
+        await using var c = Client();
+        var t = _e.Pairing.Start();
+        var bad = await c.PostAsync("/v1/pair/claim", new JsonObject { ["shortCode"] = "00000-00000", ["deviceId"] = "device-sc01", ["deviceName"] = "A" });
+        Assert.Equal(ErrorCodes.PairingInvalid, bad["code"]!.ToString());
+        var ok = await c.PostAsync("/v1/pair/claim", new JsonObject { ["shortCode"] = t.ShortCode[..5].ToLower() + "-" + t.ShortCode[5..], ["deviceId"] = "device-sc02", ["deviceName"] = "B" });
+        Assert.Equal("PENDING", ok["status"]!.ToString());
+        var again = await c.PostAsync("/v1/pair/claim", new JsonObject { ["shortCode"] = t.ShortCode, ["deviceId"] = "device-sc03", ["deviceName"] = "C" });
+        Assert.NotEqual("PENDING", again["status"]?.ToString());
+        Assert.Equal(26, TrayDeck.Core.Security.ShortCodeGen.Fingerprint(_e.Identity.SpkiPin).Length);
+    }
+
     [Fact(DisplayName = "T008 비인증 요청: 프로필·자산·명령 차단")]
     public async Task UnauthenticatedBlocked()
     {

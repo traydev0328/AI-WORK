@@ -79,6 +79,21 @@ public sealed class HostIdentity
     public string CredentialHash(string token) => Convert.ToHexStringLower(HMACSHA256.HashData(_hmacKey, Encoding.UTF8.GetBytes(token)));
 }
 
+public static class ShortCodeGen
+{
+    private const string Alphabet = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"; // Crockford base32
+    public static string New(int n) { var b = CryptoUtil.Random(n); return new string(b.Select(x => Alphabet[x & 31]).ToArray()); }
+    public static string Normalize(string s) => new string(s.ToUpperInvariant().Replace('O', '0').Replace('I', '1').Replace('L', '1').Where(c => Alphabet.Contains(c)).ToArray());
+    /// <summary>Human-checkable host key fingerprint: first 26 Crockford-base32 chars (130 bit) of SHA-256(SPKI).</summary>
+    public static string Fingerprint(string spkiPinB64)
+    {
+        var bytes = Convert.FromBase64String(spkiPinB64);
+        var sb = new System.Text.StringBuilder(); int buf = 0, bits = 0;
+        foreach (var by in bytes) { buf = buf << 8 | by; bits += 8; while (bits >= 5 && sb.Length < 26) { sb.Append(Alphabet[(buf >> (bits - 5)) & 31]); bits -= 5; } }
+        return sb.ToString();
+    }
+}
+
 public sealed class RateLimiter(int permits, TimeSpan window)
 {
     private readonly ConcurrentDictionary<string, Queue<long>> _hits = new();
@@ -96,7 +111,7 @@ public sealed class RateLimiter(int permits, TimeSpan window)
     }
 }
 
-public sealed record PairingTicket(string PairingId, string Nonce, DateTime ExpiresAtUtc);
+public sealed record PairingTicket(string PairingId, string Nonce, DateTime ExpiresAtUtc, string ShortCode);
 
 public sealed class PendingClaim
 {
@@ -136,13 +151,28 @@ public sealed class PairingService(HostIdentity identity, DeviceStore devices, A
         lock (_lock)
         {
             if (_current != null) _consumed[_current.PairingId] = DateTime.UtcNow; // reissue invalidates previous QR
-            _current = new PairingTicket(Guid.NewGuid().ToString(), CryptoUtil.RandomB64Url(32), DateTime.UtcNow.Add(TicketLifetime));
+            _current = new PairingTicket(Guid.NewGuid().ToString(), CryptoUtil.RandomB64Url(32), DateTime.UtcNow.Add(TicketLifetime), ShortCodeGen.New(10));
             audit.Add("pairing", "PAIRING_QR_ISSUED", "info", $"expires={_current.ExpiresAtUtc:O}");
             return _current;
         }
     }
 
     public PairingTicket? Current { get { lock (_lock) return _current; } }
+
+    /// <summary>Manual (camera-less) flow: one-time 10-char code (50 bit, 120 s, single use, rate limited). Host key is verified by the user-entered fingerprint on the tablet.</summary>
+    public PendingClaim ClaimWithCode(string shortCode, string deviceId, string deviceName, string? model, string? address)
+    {
+        PairingTicket? t;
+        lock (_lock) t = _current;
+        var norm = ShortCodeGen.Normalize(shortCode);
+        if (t is null || !CryptoUtil.FixedEquals(t.ShortCode, norm))
+        {
+            if (!_claimLimiter.Allow(address ?? "?")) throw new PairingException(ErrorCodes.RateLimited, "rate limited");
+            audit.Add("pairing", "PAIRING_INVALID", "warn", address);
+            throw new PairingException(ErrorCodes.PairingInvalid, "bad code");
+        }
+        return Claim(t.PairingId, t.Nonce, deviceId, deviceName, model, address);
+    }
 
     public PendingClaim Claim(string pairingId, string nonce, string deviceId, string deviceName, string? model, string? address)
     {

@@ -157,7 +157,12 @@ public static class EngineIpc
         ipc.Register("pairing.start", _ =>
         {
             var t = e.Pairing.Start();
-            return new JsonObject { ["qr"] = QrPayload(e, t).ToJsonString(), ["expiresAt"] = t.ExpiresAtUtc.ToString("O"), ["pairingId"] = t.PairingId };
+            return new JsonObject
+            {
+                ["qr"] = QrPayload(e, t).ToJsonString(), ["expiresAt"] = t.ExpiresAtUtc.ToString("O"), ["pairingId"] = t.PairingId,
+                ["shortCode"] = t.ShortCode[..5] + "-" + t.ShortCode[5..], ["fingerprint"] = Security.ShortCodeGen.Fingerprint(e.Identity.SpkiPin),
+                ["addresses"] = new JsonArray(NetUtil.LanAddresses().Select(a => (JsonNode)a).ToArray()), ["port"] = e.Server.Port
+            };
         });
         ipc.Register("pairing.pending", _ => new JsonArray(e.Pairing.Pending().Select(c => (JsonNode)new JsonObject { ["claimId"] = c.ClaimId, ["deviceName"] = c.DeviceName, ["model"] = c.Model, ["address"] = c.Address, ["createdAt"] = c.CreatedUtc.ToString("O") }).ToArray()));
         ipc.Register("pairing.decide", p => JsonValue.Create(e.Pairing.Decide(Req(p, "claimId"), p["approve"]?.GetValue<bool>() == true)));

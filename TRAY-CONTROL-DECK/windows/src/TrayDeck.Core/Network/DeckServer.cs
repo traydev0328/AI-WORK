@@ -246,8 +246,11 @@ public sealed class DeckServer : IAsyncDisposable
             if (body is null) { await Err(ErrorCodes.InvalidMessage, 400).ExecuteAsync(ctx); return; }
             try
             {
-                var c = _engine.Pairing.Claim(body.RequireString("pairingId", 64), body.RequireString("nonce", 128), body.RequireString("deviceId", 64),
-                    body.RequireString("deviceName", 64), body.GetString("model", 96), ctx.Connection.RemoteIpAddress?.ToString());
+                var ip = ctx.Connection.RemoteIpAddress?.ToString();
+                var c = body.GetString("shortCode", 32) is { Length: > 0 } code
+                    ? _engine.Pairing.ClaimWithCode(code, body.RequireString("deviceId", 64), body.RequireString("deviceName", 64), body.GetString("model", 96), ip)
+                    : _engine.Pairing.Claim(body.RequireString("pairingId", 64), body.RequireString("nonce", 128), body.RequireString("deviceId", 64),
+                        body.RequireString("deviceName", 64), body.GetString("model", 96), ip);
                 await Results.Json(new { status = "PENDING", claimId = c.ClaimId, claimSecret = c.ClaimSecret, hostId = _engine.Identity.HostId, hostName = _engine.HostName }).ExecuteAsync(ctx);
             }
             catch (PairingException pe) { await Err(pe.Code, pe.Code == ErrorCodes.RateLimited ? 429 : 403).ExecuteAsync(ctx); }
