@@ -19,7 +19,13 @@ export class Sql {
     const rows = this.storage.sql.exec(query, ...this.norm(params)).toArray();
     return (rows[0] as T) ?? null;
   }
+  /**
+   * Execute a statement and return the number of affected rows.
+   * (rowsWritten also counts index writes, so DML is counted via RETURNING instead.)
+   */
   run(query: string, ...params: SqlParam[]): number {
+    const q = query.trim();
+    if (/^(UPDATE|DELETE|INSERT)\b/i.test(q) && !/\bRETURNING\b/i.test(q) && !/\b\w+_fts\b/i.test(q)) return this.storage.sql.exec(`${q} RETURNING 1`, ...this.norm(params)).toArray().length;
     return this.storage.sql.exec(query, ...this.norm(params)).rowsWritten;
   }
   scalar<T = number>(query: string, ...params: SqlParam[]): T {

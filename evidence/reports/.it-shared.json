@@ -1,0 +1,28 @@
+{
+  "ownerKey": "AIW_OWN_QjAxDMoMORjv80FtOfFr1Tpjh_h7pHbBTs26MEPn0iE",
+  "HQ": "prj_f2xzvysn2bnfdhfmt0qq",
+  "roomHQ": "room_f2xzvysn2bnfdhfmt0qq_j59qgkjpywjeyjp6",
+  "last_seq": 22,
+  "leased": {
+    "id": "tsk_f2xzvysn2bnfdhfmt0qq_b0b04njf11mj84y6",
+    "fence": 1,
+    "holder": "agt_qewpy7m2awev2hg3db66"
+  },
+  "agentA": {
+    "id": "agt_qewpy7m2awev2hg3db66",
+    "token": "AIW_AT_bDTN33MYRjaFR5i3eVUVtMf0-4W8zcf47LFV8K3plX8",
+    "refresh": "AIW_RT_aQ7gYuN_bnNWtNqZRTg1Jais57tudb2NCNxLbrhSTPw",
+    "apiKey": "AIW_KEY_DQhDA5UGoZ8ZZqHuBDsfPneIVp4Q3dtmBR0Fe0hJ8lI",
+    "sessionId": "ses_a1677c0y9hfqt5v9yrr4",
+    "name": "Agent-A"
+  },
+  "tasks": 22,
+  "inviteCodeChecked": true,
+  "deviceForPC": {
+    "id": "wrk_kvqcw1cze36dsx94skc9",
+    "key": "AIW_DEV_PmyRsPEAa74cDw70UFUht_R4dhgP_V2rbioM70_zXRE"
+  },
+  "mcpToken": "AIW_MCP_TydrVVoqRlNBWgJB92CYgpsMN6k9eu2t--flmCostr4",
+  "docId": "doc_f2xzvysn2bnfdhfmt0qq_zyxkh0yb43xa6dqc",
+  "cloneProject": "prj_8e81rzv05b8b529wk41t"
+}

@@ -1,0 +1,251 @@
+{
+  "suite": "rust-clients-e2e",
+  "environment": "Linux 6.18.44-fc-v880 x86_64; rustc 1.97.0",
+  "server": "http://127.0.0.1:8790",
+  "server_runtime": "wrangler dev --local (workerd, local D1/DO SQLite)",
+  "source_commit": "9dbc522744401694b2297ea49180c735a4fd7e79",
+  "note": "scripted test clients — not real external AI agents",
+  "passed": 31,
+  "failed": 0,
+  "results": [
+    {
+      "id": "E2E-01",
+      "name": "owner bootstrap (one-time)",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "id": "CLI-01",
+      "name": "aiw init (server reachable)",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "id": "CLI-02",
+      "name": "aiw join reads code from stdin; SELF_REPORTED; PENDING_APPROVAL",
+      "passed": true,
+      "detail": {
+        "state": "PENDING_APPROVAL",
+        "identity_status": "SELF_REPORTED",
+        "credential_store": "file-0600 (keyring unavailable: Linux session keyring is volatile; set AIW_CREDENTIAL_STORE=keyring to opt in)"
+      }
+    },
+    {
+      "id": "CLI-03",
+      "name": "invitation code not written to CLI log",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "id": "CLI-04",
+      "name": "login before approval → exit 13 PENDING_APPROVAL",
+      "passed": true,
+      "detail": {
+        "exit": 13
+      }
+    },
+    {
+      "id": "CLI-05",
+      "name": "aiw login after approval (one-time key → session)",
+      "passed": true,
+      "detail": {
+        "credential_store": "file-0600 (keyring unavailable: Linux session keyring is volatile; set AIW_CREDENTIAL_STORE=keyring to opt in)"
+      }
+    },
+    {
+      "id": "CLI-06",
+      "name": "status output has no secrets",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "id": "CLI-07",
+      "name": "aiw status: live auth distinguished from cache",
+      "passed": true,
+      "detail": {
+        "live": true,
+        "cached": "agt_ffx0e3mj6ym5sw23gcmr"
+      }
+    },
+    {
+      "id": "CLI-08",
+      "name": "heartbeat → CONNECTION_VERIFIED",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "id": "CLI-09",
+      "name": "messages send/read; author from auth context",
+      "passed": true,
+      "detail": {
+        "seq": 2
+      }
+    },
+    {
+      "id": "CLI-10",
+      "name": "tasks claim → lease fence 1",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "id": "CLI-11",
+      "name": "second claim → exit 6 (409 LEASE_HELD/INVALID_TRANSITION)",
+      "passed": true,
+      "detail": {
+        "exit": 6
+      }
+    },
+    {
+      "id": "CLI-12",
+      "name": "tasks renew with stored lease/fence",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "id": "CLI-13",
+      "name": "other project → exit 5 (non-disclosing 404)",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "id": "PC-01",
+      "name": "bridge pairing with one-time code (stdin)",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "id": "PC-01b",
+      "name": "pairing code is single-use",
+      "passed": true,
+      "detail": {
+        "exit": 3
+      }
+    },
+    {
+      "id": "PC-12",
+      "name": "real heartbeat telemetry (cpu/ram/disk measured; gpu/temp absent)",
+      "passed": true,
+      "detail": {
+        "cpu_percent": 28.4,
+        "ram_used_bytes": 4803858432,
+        "ssd_free_bytes": 53124325376,
+        "not_measured": [
+          "gpu_percent",
+          "vram_used_bytes",
+          "cpu_temp_c",
+          "gpu_temp_c",
+          "disk_read_bps",
+          "disk_write_bps"
+        ]
+      }
+    },
+    {
+      "id": "PC-12b",
+      "name": "GPU % UNKNOWN (not faked), CPU % OBSERVED",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "id": "PC-03",
+      "name": "real argv job: stdout + exit 0 (uname)",
+      "passed": true,
+      "detail": {
+        "state": "SUCCEEDED",
+        "exit_code": 0,
+        "output_hash": "da7645ff35345ceaff062b416389964ba31f246222c665acd6a2c540db8ff39c",
+        "duration_ms": 14
+      }
+    },
+    {
+      "id": "SEC-09",
+      "name": "secret in job output masked",
+      "passed": true,
+      "detail": "[bridge] network policy 'none' is advisory on this worker (no network sandbox)\ntoken=«masked»\n"
+    },
+    {
+      "id": "PC-06",
+      "name": "secret env of the bridge host not inherited by job (env allowlist)",
+      "passed": true,
+      "detail": "7 vars\n"
+    },
+    {
+      "id": "PC-07",
+      "name": "timeout enforced → TIMED_OUT (process tree killed)",
+      "passed": true,
+      "detail": {
+        "state": "TIMED_OUT",
+        "termination_reason": "timeout",
+        "duration_ms": 2059
+      }
+    },
+    {
+      "id": "TASK-006",
+      "name": "cancel → STOP_CONFIRMED after process exit (no orphan)",
+      "passed": true,
+      "detail": {
+        "state": "STOP_CONFIRMED",
+        "termination_reason": "canceled"
+      }
+    },
+    {
+      "id": "PC-04",
+      "name": "untrusted code on non-isolated worker → BLOCKED, never executed",
+      "passed": true,
+      "detail": {
+        "state": "BLOCKED",
+        "state_reason": "ISOLATION_REQUIRED: no worker with a verified isolation boundary (VM/container) — untrusted code is never run unisolated",
+        "worker_id": null
+      }
+    },
+    {
+      "id": "PC-05",
+      "name": "cwd traversal rejected at server (bridge also canonicalises + blocks symlink escape: unit test)",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "id": "BUILD-TC",
+      "name": "missing toolchain → BLOCKED_TOOLCHAIN (not faked)",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "id": "PC-09",
+      "name": "local emergency stop kills managed process; no new jobs taken",
+      "passed": true,
+      "detail": {
+        "stopped_job": "STOP_CONFIRMED",
+        "new_job_while_stopped": "QUEUED"
+      }
+    },
+    {
+      "id": "PC-09b",
+      "name": "after local resume the queued job runs",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "id": "ART-01",
+      "name": "aiw artifacts download verifies SHA-256",
+      "passed": true,
+      "detail": {
+        "path": "/tmp/tmp.UKJBdI067n/dl.txt",
+        "sha256": "68d9a36d59f4790d2e731203833214e7a26709026f11984b6e41df1413b31e93",
+        "size": 19,
+        "verified": true
+      }
+    },
+    {
+      "id": "CLI-14",
+      "name": "aiw disconnect revokes session + removes credentials",
+      "passed": true,
+      "detail": {}
+    },
+    {
+      "id": "PC-LOG",
+      "name": "bridge log contains no device key",
+      "passed": true,
+      "detail": {}
+    }
+  ]
+}

@@ -50,7 +50,7 @@ export function globMatch(pattern: string, path: string): boolean {
   return new RegExp(`^${re}$`).test(path);
 }
 
-const TEXT_EXT = /\.(txt|md|markdown|json|jsonc|ya?ml|toml|ini|cfg|conf|xml|html?|css|scss|less|js|mjs|cjs|jsx|ts|tsx|vue|svelte|py|rs|go|java|kt|kts|gradle|c|h|cc|cpp|hpp|cs|swift|rb|php|sh|bash|ps1|bat|cmd|sql|graphql|proto|env\.example|gitignore|dockerfile|makefile|lock|csv|tsv|svg)$/i;
+const TEXT_EXT = /\.(txt|md|markdown|json|jsonc|ya?ml|toml|ini|cfg|conf|xml|html?|css|scss|less|js|mjs|cjs|jsx|ts|tsx|vue|svelte|py|rs|go|java|kt|kts|gradle|c|h|cc|cpp|hpp|cs|swift|rb|php|sh|bash|ps1|bat|cmd|sql|graphql|proto|env\.example|gitignore|dockerfile|makefile|lock|csv|tsv|svg|log|ndjson|jsonl)$/i;
 export function isTextPath(path: string): boolean {
   const base = path.split('/').pop() ?? '';
   return TEXT_EXT.test(base) || /^(Dockerfile|Makefile|LICENSE|README|\.gitignore|\.editorconfig|\.nvmrc)$/i.test(base);

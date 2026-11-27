@@ -85,6 +85,14 @@ export const jobHandlers: Record<string, Handler> = {
     const b = jobSchema.parse(a.body);
     if (p.stopped()) throw new ApiError('STOPPED', 'project is stopped');
     if (b.command.cwd) b.command.cwd = normalizeWorkspacePath(b.command.cwd);
+    for (const h of b.command.network_allowlist ?? []) {
+      // SSRF defence: destinations must be public DNS names; IP literals, localhost, metadata and private suffixes are refused
+      const host = h.toLowerCase().trim();
+      if (!/^(?=.{1,253}$)([a-z0-9-]{1,63}\.)+[a-z]{2,63}$/.test(host) || /^(localhost|metadata\.google\.internal)$/.test(host) || /\.(local|internal|localhost|lan|home|corp)$/.test(host)) {
+        p.count('ssrf_blocked');
+        throw new ApiError('POLICY_BLOCKED', `network destination not allowed: ${h} (public DNS hostnames only; no IPs/internal names)`);
+      }
+    }
     if (b.task_id) loadTask(p, b.task_id);
     const exe = b.command.executable.toLowerCase();
     const shellString = SHELLS.has(exe) && b.command.args.some((x) => ['-c', '/c', '-command', '-encodedcommand'].includes(x.toLowerCase()));
@@ -188,7 +196,7 @@ export async function workerPoll(p: P, ctx: AuthCtx, info: { capabilities: strin
       if (j.task_id) { const t = p.sql.one<{ stopped: number }>('SELECT stopped FROM tasks WHERE id=?', j.task_id); if (t?.stopped) continue; }
       const fence = j.fence + 1;
       const n = p.sql.run("UPDATE jobs SET state='CLAIMED', worker_id=?, fence=?, lease_expires_at=?, state_reason=NULL WHERE id=? AND state IN ('QUEUED','WAITING_WORKER')", ctx.principal.id, fence, now + JOB_LEASE_MS, j.id);
-      if (n !== 1) continue;
+      if (n < 1) continue;
       p.emit('job.claimed', actorOf(ctx), { job_id: j.id, worker_id: ctx.principal.id, fence });
       const fresh = load(p, j.id);
       job = { ...jobView(fresh), command: parseJson(fresh.command_json, {}), lease_expires_at: nowIso(now + JOB_LEASE_MS) };

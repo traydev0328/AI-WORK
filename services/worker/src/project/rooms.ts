@@ -84,7 +84,7 @@ export function insertMessage(p: P, ctx: AuthCtx | null, roomId: string, input: 
   mentions.delete(author.id);
   const result = p.sql.tx(() => {
     const seq = room.last_seq + 1;
-    if (p.sql.run('UPDATE rooms SET last_seq=? WHERE id=? AND last_seq=?', seq, roomId, room.last_seq) !== 1) throw new ApiError('CONFLICT', 'concurrent append, retry', {}, 1);
+    if (p.sql.run('UPDATE rooms SET last_seq=? WHERE id=? AND last_seq=?', seq, roomId, room.last_seq) < 1) throw new ApiError('CONFLICT', 'concurrent append, retry', {}, 1);
     const id = newProjectScopedId('message', p.projectId);
     p.sql.run("INSERT INTO messages(id,room_id,seq,author_kind,author_id,author_name,body,format,reply_to,thread_root,mentions_json,refs_json,attachments_json,state,body_hash,idempotency_key,client_sent_at,connection,chain_depth,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,'SENT',?,?,?,?,?,?)",
       id, roomId, seq, authorKind, author.id, author.display_name, input.body, input.format ?? 'markdown', replyTo?.id ?? null, replyTo ? (replyTo.thread_root ?? replyTo.id) : null, json([...mentions]), json(input.refs ?? []), json(input.attachments ?? []), bodyHash, input.idempotency_key ?? null, input.client_sent_at ?? null, ctx?.connection ?? null, chainDepth, nowIso());
@@ -199,5 +199,5 @@ export const roomHandlers: Record<string, Handler> = {
   },
 };
 
-// Meeting speech is implemented in meetings.ts; imported lazily to avoid a cycle.
+
 import { meetingSpeak } from './meetings';

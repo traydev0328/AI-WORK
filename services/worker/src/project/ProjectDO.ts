@@ -269,10 +269,11 @@ export class ProjectDO extends DurableObject<Env> implements P {
     try {
       if (projectionFailuresToInject > 0) { projectionFailuresToInject--; throw new Error('injected projection failure (test hook)'); }
       const res = await this.projectRows(rows);
-      this.sql.run(`UPDATE events SET projected=1 WHERE seq IN (${rows.map(() => '?').join(',')})`, ...rows.map((r) => r.seq));
+      // range update: DO SQLite allows ≤100 bound variables; rows are the contiguous unprojected head [min,max]
+      this.sql.run('UPDATE events SET projected=1 WHERE projected=0 AND seq >= ? AND seq <= ?', rows[0].seq, rows[rows.length - 1].seq);
       return { attempted: rows.length, ...res, failed: false, dead_lettered: 0 };
     } catch (e) {
-      this.sql.run(`UPDATE events SET projection_attempts=projection_attempts+1 WHERE seq IN (${rows.map(() => '?').join(',')})`, ...rows.map((r) => r.seq));
+      this.sql.run('UPDATE events SET projection_attempts=projection_attempts+1 WHERE projected=0 AND seq >= ? AND seq <= ?', rows[0].seq, rows[rows.length - 1].seq);
       const dl = this.sql.run('UPDATE events SET projected=-1 WHERE projected=0 AND projection_attempts >= 8');
       console.warn('projection failed', (e as Error).message);
       return { attempted: rows.length, inserted: 0, duplicates: 0, failed: true, dead_lettered: dl };

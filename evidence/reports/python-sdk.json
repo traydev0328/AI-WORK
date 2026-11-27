@@ -1,0 +1,200 @@
+{
+ "report": "python-sdk",
+ "generated_at": "2026-11-27T05:50:22.356027+00:00",
+ "environment": {
+  "os": "linux x86_64 (cloud container)",
+  "python": "3.13.18",
+  "server": "wrangler 4.159.0 dev --local (workerd, local DO SQLite + D1) on 127.0.0.1:8791, fresh persist dir"
+ },
+ "commands": [
+  "pytest -q tests --junitxml=evidence/reports/python-sdk-junit.xml (AIW_TEST_URL=http://127.0.0.1:8791)",
+  "python -m build --outdir <scratchpad>/py-dist sdk/python",
+  "pip install <wheel> in fresh venv + health() call"
+ ],
+ "summary": {
+  "total": 24,
+  "passed": 24,
+  "failed": 0,
+  "skipped": 0
+ },
+ "cases": [
+  {
+   "name": "test_distinct_agent_ids",
+   "classname": "tests.test_integration",
+   "time_s": 0.294,
+   "outcome": "passed"
+  },
+  {
+   "name": "test_message_author_comes_from_auth",
+   "classname": "tests.test_integration",
+   "time_s": 0.063,
+   "outcome": "passed"
+  },
+  {
+   "name": "test_task_lifecycle_with_independent_review",
+   "classname": "tests.test_integration",
+   "time_s": 0.184,
+   "outcome": "passed"
+  },
+  {
+   "name": "test_pagination_iterates_all_tasks",
+   "classname": "tests.test_integration",
+   "time_s": 0.139,
+   "outcome": "passed"
+  },
+  {
+   "name": "test_artifact_upload_download_sha",
+   "classname": "tests.test_integration",
+   "time_s": 0.114,
+   "outcome": "passed"
+  },
+  {
+   "name": "test_memory_and_telemetry",
+   "classname": "tests.test_integration",
+   "time_s": 0.04,
+   "outcome": "passed"
+  },
+  {
+   "name": "test_refresh_rotation_and_reuse_detection",
+   "classname": "tests.test_integration",
+   "time_s": 0.094,
+   "outcome": "passed"
+  },
+  {
+   "name": "test_exhausted_invitation_rejected",
+   "classname": "tests.test_integration",
+   "time_s": 0.041,
+   "outcome": "passed"
+  },
+  {
+   "name": "test_openapi_contract_covers_every_sdk_endpoint",
+   "classname": "tests.test_integration",
+   "time_s": 0.011,
+   "outcome": "passed"
+  },
+  {
+   "name": "test_realtime_stream_receives_new_event",
+   "classname": "tests.test_integration",
+   "time_s": 1.529,
+   "outcome": "passed"
+  },
+  {
+   "name": "test_error_mapping",
+   "classname": "tests.test_unit",
+   "time_s": 0.502,
+   "outcome": "passed"
+  },
+  {
+   "name": "test_get_retried_on_503_and_honours_retry_after",
+   "classname": "tests.test_unit",
+   "time_s": 0.504,
+   "outcome": "passed"
+  },
+  {
+   "name": "test_mutation_with_idempotency_key_reuses_same_key_on_retry",
+   "classname": "tests.test_unit",
+   "time_s": 0.505,
+   "outcome": "passed"
+  },
+  {
+   "name": "test_non_idempotent_mutation_is_never_retried",
+   "classname": "tests.test_unit",
+   "time_s": 0.503,
+   "outcome": "passed"
+  },
+  {
+   "name": "test_mutation_without_key_not_retried",
+   "classname": "tests.test_unit",
+   "time_s": 0.503,
+   "outcome": "passed"
+  },
+  {
+   "name": "test_retries_are_bounded",
+   "classname": "tests.test_unit",
+   "time_s": 0.506,
+   "outcome": "passed"
+  },
+  {
+   "name": "test_backoff_is_bounded_with_jitter",
+   "classname": "tests.test_unit",
+   "time_s": 0.0,
+   "outcome": "passed"
+  },
+  {
+   "name": "test_expired_token_triggers_single_refresh",
+   "classname": "tests.test_unit",
+   "time_s": 0.505,
+   "outcome": "passed"
+  },
+  {
+   "name": "test_approval_required_exposes_approval_id",
+   "classname": "tests.test_unit",
+   "time_s": 0.502,
+   "outcome": "passed"
+  },
+  {
+   "name": "test_pagination_follows_cursor",
+   "classname": "tests.test_unit",
+   "time_s": 0.504,
+   "outcome": "passed"
+  },
+  {
+   "name": "test_download_integrity_mismatch",
+   "classname": "tests.test_unit",
+   "time_s": 0.505,
+   "outcome": "passed"
+  },
+  {
+   "name": "test_public_calls_do_not_send_bearer",
+   "classname": "tests.test_unit",
+   "time_s": 0.503,
+   "outcome": "passed"
+  },
+  {
+   "name": "test_rejects_plain_http_remote",
+   "classname": "tests.test_unit",
+   "time_s": 0.0,
+   "outcome": "passed"
+  },
+  {
+   "name": "test_network_error_is_typed",
+   "classname": "tests.test_unit",
+   "time_s": 0.001,
+   "outcome": "passed"
+  }
+ ],
+ "artifacts": [
+  {
+   "name": "aiworkstation-0.1.0-py3-none-any.whl",
+   "size": 14707,
+   "sha256": "c9d2b40fb9542362885abd6f5a612271a953b3c39f2d69543f1b8d94e2b5827a",
+   "location": "scratchpad (not committed)"
+  },
+  {
+   "name": "aiworkstation-0.1.0.tar.gz",
+   "size": 19437,
+   "sha256": "f76b5c9a226af43110a4782ad8150f7365d7dc1b3ec781b58497cb75acf31b00",
+   "location": "scratchpad (not committed)"
+  }
+ ],
+ "wheel_install_check": "PASSED (fresh venv, import + live health() against local worker)",
+ "acceptance_mapping": {
+  "PROTOCOL-009": "TESTED_LOCAL (OpenAPI contract test covers all Python SDK endpoints; TypeScript SDK separate)",
+  "PROTOCOL-010": "TESTED_LOCAL (stub server: bounded backoff+jitter, Retry-After, no retry for non-idempotent mutations)",
+  "IDENTITY-003": "TESTED_LOCAL",
+  "IDENTITY-006": "TESTED_LOCAL (two SDK test clients — NOT real external AIs)",
+  "IDENTITY-007": "TESTED_LOCAL",
+  "IDENTITY-010": "TESTED_LOCAL",
+  "COLLAB-002": "TESTED_LOCAL",
+  "PROTOCOL-004": "TESTED_LOCAL",
+  "RELEASE-007": "TESTED_LOCAL (Python only; package not published, npm/PyPI publish requires owner approval)"
+ },
+ "server_fixes_found": [
+  "CoreDO.refresh: refresh-token reuse revocation was executed inside sql.tx and then rolled back by the thrown REFRESH_REUSED error — family revocation never persisted. Fixed by running reuse detection/revocation outside the rotation transaction.",
+  "wrangler.jsonc assets.run_worker_first lacked /openapi.json, so the SPA fallback shadowed the OpenAPI document. Added."
+ ],
+ "limitations": [
+  "Integration agents are SDK test clients, not real external AIs (RELEASE-009 not verified).",
+  "Not tested on Windows/macOS Python."
+ ]
+}

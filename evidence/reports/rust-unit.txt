@@ -1,0 +1,36 @@
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.11s
+     Running unittests src/main.rs (target/debug/deps/aiw_bridge-e80c554500880648)
+
+running 4 tests
+test runner::tests::env_is_minimal ... ok
+test runner::tests::executable_validation ... ok
+test runner::tests::cwd_boundary_and_symlink_escape ... ok
+test runner::tests::kill_tree_kills_grandchildren ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.21s
+
+     Running unittests src/main.rs (target/debug/deps/aiw-abbdc91fbf276551)
+
+running 2 tests
+test tests::iso_roundtrip ... ok
+test tests::cli_parses_and_secrets_are_not_argv ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/aiw_client-8dd510fcdec7beb4)
+
+running 5 tests
+test http::tests::decodes_error_envelope_and_exit_codes ... ok
+test store::tests::file_fallback_roundtrip_is_0600 ... ok
+test safety::tests::rejects_unsafe_paths ... ok
+test safety::tests::masks_known_formats ... ok
+test safety::tests::sha ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.04s
+
+   Doc-tests aiw_client
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

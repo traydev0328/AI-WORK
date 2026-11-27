@@ -368,6 +368,7 @@ export class CoreDO extends DurableObject<Env> {
       const b = v.object({
         label: v.optional(v.string({ max: 120 })),
         expires_in_hours: v.optional(v.int({ min: 1, max: 24 * 30 })),
+        expires_in_seconds: v.optional(v.int({ min: 30, max: 24 * 30 * 3600 })),
         max_uses: v.optional(v.int({ min: 1, max: 100 })),
         allowed_methods: v.optional(v.array(v.enum(CONNECTION_METHODS), { max: 4 })),
         project_ids: v.optional(v.array(vId(), { max: 50 })),
@@ -379,7 +380,7 @@ export class CoreDO extends DurableObject<Env> {
       for (const p of b.project_ids ?? []) if (!this.sql.one('SELECT id FROM projects WHERE id=?', p)) throw new ApiError('NOT_FOUND', `project ${p} not found`);
       const code = randomToken('AIW_INV_');
       const id = newId('invitation');
-      const exp = Date.now() + (b.expires_in_hours ?? 72) * 3600_000;
+      const exp = Date.now() + (b.expires_in_seconds ? b.expires_in_seconds * 1000 : (b.expires_in_hours ?? 72) * 3600_000);
       this.sql.run('INSERT INTO invitations(id,token_hmac,label,created_by,expires_at,max_uses,allowed_methods_json,allowed_projects_json,scope_ceiling_json,role_ceiling,created_at) VALUES(?,?,?,?,?,?,?,?,?,?,?)',
         id, this.h(code), b.label ?? null, ctx.principal.id, exp, b.max_uses ?? 1, json(b.allowed_methods ?? CONNECTION_METHODS), json(b.project_ids ?? []), json(scopes), b.role_ceiling ?? null, nowIso());
       this.audit({ actor_kind: 'owner', actor_id: ctx.principal.id, action: 'admin.invitations', resource: id, decision: 'RECORD', result: 'created', request_id: ctx.request_id });
@@ -443,7 +444,7 @@ export class CoreDO extends DurableObject<Env> {
         const projectIds = (reg.project_ids ?? allowedProjects).filter((p) => allowedProjects.length === 0 || allowedProjects.includes(p));
         // atomic slot consumption (CHECK consumed<=max_uses guards concurrency)
         const n = this.sql.run('UPDATE invitations SET consumed=consumed+1, version=version+1 WHERE id=? AND consumed < max_uses', inv.id);
-        if (n !== 1) throw new ApiError('INVITE_EXHAUSTED', '사용 횟수를 모두 소진한 초대 코드입니다.');
+        if (n < 1) throw new ApiError('INVITE_EXHAUSTED', '사용 횟수를 모두 소진한 초대 코드입니다.');
         const agentId = newId('agent');
         const regId = newId('registration');
         const now = nowIso();
@@ -474,7 +475,7 @@ export class CoreDO extends DurableObject<Env> {
         const key = randomToken('AIW_KEY_');
         const agent = this.sql.one<{ scopes_json: string }>('SELECT scopes_json FROM agents WHERE id=?', r.agent_id)!;
         this.sql.tx(() => {
-          if (this.sql.run('UPDATE registrations SET credential_delivered_at=? WHERE id=? AND credential_delivered_at IS NULL', nowIso(), r.id) !== 1) throw new ApiError('CONFLICT', 'credential already delivered');
+          if (this.sql.run('UPDATE registrations SET credential_delivered_at=? WHERE id=? AND credential_delivered_at IS NULL', nowIso(), r.id) < 1) throw new ApiError('CONFLICT', 'credential already delivered');
           this.sql.run('INSERT INTO credentials(id,principal_kind,principal_id,key_hash,scope_json,created_at) VALUES(?,?,?,?,?,?)', newId('credential'), 'agent', r.agent_id, this.h(key), agent.scopes_json, nowIso());
         });
         out.api_key = key;
@@ -563,10 +564,22 @@ export class CoreDO extends DurableObject<Env> {
   async refresh(refreshToken: string): Promise<Result<ReturnType<CoreDO['issueSession']>>> {
     return wrap(() => {
       const hash = this.h(refreshToken);
+      // Reuse detection runs OUTSIDE the rotation transaction: throwing inside sql.tx would roll back the family revocation.
+      if (!this.sql.one('SELECT 1 FROM sessions WHERE refresh_hash=?', hash)) {
+        const old = this.sql.one<{ family_id: string; session_id: string }>('SELECT family_id, session_id FROM refresh_history WHERE hash=?', hash);
+        if (old) {
+          const n = this.sql.run("UPDATE sessions SET revoked_at=?, revoke_reason='refresh_reuse_detected' WHERE family_id=? AND revoked_at IS NULL", nowIso(), old.family_id);
+          const sess = this.sql.one<{ principal_id: string }>('SELECT principal_id FROM sessions WHERE id=?', old.session_id);
+          this.incident('high', 'refresh_token_reuse', sess?.principal_id ?? null, { family_id: old.family_id, revoked_sessions: n });
+          this.audit({ actor_kind: 'agent', actor_id: sess?.principal_id ?? 'unknown', action: 'session.refresh', decision: 'DENY', code: 'REFRESH_REUSED' });
+          this.count('credentials_revoked', n);
+          throw new ApiError('REFRESH_REUSED', '이미 사용된 갱신 토큰입니다. 보안을 위해 세션군 전체가 폐기되었습니다.');
+        }
+      }
       return this.sql.tx(() => {
         const s = this.sql.one<SessionRow>('SELECT * FROM sessions WHERE refresh_hash=?', hash);
         if (!s) {
-          const old = this.sql.one<{ family_id: string; session_id: string }>('SELECT family_id, session_id FROM refresh_history WHERE hash=?', hash);
+          const old = null as { family_id: string; session_id: string } | null;
           if (old) {
             // reuse of a rotated refresh token → revoke the entire session family
             const n = this.sql.run("UPDATE sessions SET revoked_at=?, revoke_reason='refresh_reuse_detected' WHERE family_id=? AND revoked_at IS NULL", nowIso(), old.family_id);
@@ -767,6 +780,9 @@ export class CoreDO extends DurableObject<Env> {
   async updateProject(ctx: AuthCtx, id: string, body: unknown): Promise<Result<unknown>> {
     return wrap(async () => {
       const b = v.object({ name: v.optional(v.string({ min: 1, max: 120 })), objective: v.optional(v.string({ min: 1, max: 4000 })), status: v.optional(v.enum(['ACTIVE', 'PAUSED', 'COMPLETED', 'ARCHIVED'] as const)), director_id: v.optional(v.nullable(vId())), backup_director_id: v.optional(v.nullable(vId())), settings: v.optional(v.record({ maxKeys: 40 })), expected_version: v.int({ min: 1 }) }).parse(body);
+      const raw = (body ?? {}) as Record<string, unknown>;
+      if ('director_id' in raw && raw.director_id === null) (b as { director_id?: string | null }).director_id = null;
+      if ('backup_director_id' in raw && raw.backup_director_id === null) (b as { backup_director_id?: string | null }).backup_director_id = null;
       if ((b.director_id !== undefined || b.backup_director_id !== undefined) && ctx.principal.kind !== 'owner') throw new ApiError('FORBIDDEN', 'only the owner can change directors');
       const p = this.sql.one<{ version: number; settings_json: string }>('SELECT version, settings_json FROM projects WHERE id=?', id);
       if (!p) throw new ApiError('NOT_FOUND', 'not found');
@@ -877,6 +893,10 @@ export class CoreDO extends DurableObject<Env> {
       this.audit({ actor_kind: 'agent', actor_id: ctx.principal.id, action: 'approval.request', project_id: b.project_id ?? null, resource: id, decision: 'RECORD', result: b.requested_action, request_id: ctx.request_id });
       return { approval_id: id, state: 'PENDING', auto_granted: false };
     });
+  }
+  /** development test hook only (guarded in the Worker): force a session's access token to expire */
+  async testExpireSession(sessionId: string): Promise<{ expired: number }> {
+    return { expired: this.sql.run('UPDATE sessions SET access_expires_at=? WHERE id=?', Date.now() - 1000, sessionId) };
   }
   async listProjectIds(): Promise<string[]> { return this.sql.all<{ id: string }>('SELECT id FROM projects').map((r) => r.id); }
 

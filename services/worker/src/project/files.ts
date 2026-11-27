@@ -196,7 +196,8 @@ export const fileHandlers: Record<string, Handler> = {
     return p.sql.one('SELECT * FROM workspaces WHERE id=?', id);
   },
   'workspaces.list': (p) => p.sql.all("SELECT w.*, (SELECT COUNT(*) FROM files f WHERE f.workspace_id=w.id AND f.state='ACTIVE') AS file_count, (SELECT COALESCE(SUM(size),0) FROM files f WHERE f.workspace_id=w.id AND f.state='ACTIVE') AS bytes FROM workspaces w WHERE state='ACTIVE' ORDER BY created_at"),
-  'files.list': (p, _ctx, a) => {
+  'files.list': (p, ctx, a) => {
+    if (a.query.path) return fileHandlers['files.get'](p, ctx, a);
     loadWorkspace(p, a.params.workspace_id);
     const limit = clampInt(a.query.limit, 1, 1000, 500);
     const c = decodeCursor<{ after: string }>(a.query.cursor);

@@ -248,10 +248,11 @@ async function special(env: Env, req: Request, url: URL): Promise<Response | nul
     if (!testHooksEnabled(env)) return J(errorResponse(rid, new ApiError('NOT_FOUND', 'route not found')));
     return wrapSpecial(async () => {
       const ireq = await buildInternal(env, req, url, await readBody(req, 4096, false), 'api');
-      const b = (ireq.body ?? {}) as { project_id?: string; n?: number };
+      const b = (ireq.body ?? {}) as { project_id?: string; n?: number; session_id?: string };
+      await (await import('./api')).authorize(env, ireq, 'admin.security', null, rid, {}, null);
+      if (p === '/v1/test/expire-session') return J(ok(rid, await core(env).testExpireSession(String(b.session_id ?? ''))));
       const pid = projectOf(String(b.project_id ?? ''));
       if (!pid) throw new ApiError('VALIDATION_FAILED', 'project_id required');
-      await (await import('./api')).authorize(env, ireq, 'admin.security', null, rid, {}, null);
       if (p === '/v1/test/projection/replay') return J(ok(rid, await project(env, pid).testReplayProjection(Number(b.n ?? 20))));
       if (p === '/v1/test/projection/fail') return J(ok(rid, await project(env, pid).testInjectProjectionFailures(Number(b.n ?? 1))));
       if (p === '/v1/test/tick') return J(ok(rid, await project(env, pid).tick()));

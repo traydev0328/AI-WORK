@@ -70,7 +70,8 @@ export async function importPayload(p: P, payloadText: string, tombstones: { res
   p.sql.tx(() => {
     // backup objects (snapshots of this project) are preserved across an in-place restore
     p.sql.run("DELETE FROM object_chunks WHERE object_id IN (SELECT id FROM objects WHERE data_class != 'BACKUP')");
-    for (const t of SNAPSHOT_TABLES) p.sql.run(t === 'objects' ? "DELETE FROM objects WHERE data_class != 'BACKUP'" : `DELETE FROM ${t}`);
+    p.sql.run('PRAGMA defer_foreign_keys = ON');
+    for (const t of [...SNAPSHOT_TABLES].reverse()) p.sql.run(t === 'objects' ? "DELETE FROM objects WHERE data_class != 'BACKUP'" : `DELETE FROM ${t}`);
     if (p.sql.one("SELECT name FROM sqlite_master WHERE name='memory_fts'")) p.sql.run('DELETE FROM memory_fts');
     for (const t of SNAPSHOT_TABLES) {
       const rows = payload.tables[t] ?? [];
