@@ -1,0 +1,365 @@
+{
+  "finished": "2026-11-27T10:21:35.806Z",
+  "environment": "Playwright Chromium (headless) + wrangler dev --local (workerd); seeded via real API",
+  "source_commit": "308450578d9af5afadc1935fa46a03fa46a3c3c7",
+  "passed": 24,
+  "total": 24,
+  "results": [
+    {
+      "id": "UI-PUBLIC",
+      "name": "공개 소개 페이지 렌더링 (비공개 데이터 미노출)",
+      "ok": true
+    },
+    {
+      "id": "SECURITY-007",
+      "name": "세션 쿠키 HttpOnly + SameSite=Strict",
+      "ok": true
+    },
+    {
+      "id": "INFRA-008",
+      "name": "웹 실시간 연결 상태 표시",
+      "ok": true,
+      "note": "실시간 연결"
+    },
+    {
+      "id": "UI-SCREENS",
+      "name": "주요 화면 25개 로드 (실데이터)",
+      "ok": true,
+      "visited": [
+        {
+          "screen": "home",
+          "error_notices": 0
+        },
+        {
+          "screen": "messenger",
+          "error_notices": 0
+        },
+        {
+          "screen": "meetings",
+          "error_notices": 0
+        },
+        {
+          "screen": "projects",
+          "error_notices": 0
+        },
+        {
+          "screen": "tasks",
+          "error_notices": 0
+        },
+        {
+          "screen": "ide",
+          "error_notices": 0
+        },
+        {
+          "screen": "terminals",
+          "error_notices": 0
+        },
+        {
+          "screen": "github",
+          "error_notices": 0
+        },
+        {
+          "screen": "builds",
+          "error_notices": 0
+        },
+        {
+          "screen": "tests",
+          "error_notices": 0
+        },
+        {
+          "screen": "artifacts",
+          "error_notices": 0
+        },
+        {
+          "screen": "office",
+          "error_notices": 0
+        },
+        {
+          "screen": "live",
+          "error_notices": 0
+        },
+        {
+          "screen": "connections",
+          "error_notices": 0
+        },
+        {
+          "screen": "invitations",
+          "error_notices": 0
+        },
+        {
+          "screen": "memory",
+          "error_notices": 0
+        },
+        {
+          "screen": "storage",
+          "error_notices": 0
+        },
+        {
+          "screen": "timemachine",
+          "error_notices": 0
+        },
+        {
+          "screen": "schedule",
+          "error_notices": 0
+        },
+        {
+          "screen": "compute",
+          "error_notices": 0
+        },
+        {
+          "screen": "devices",
+          "error_notices": 0
+        },
+        {
+          "screen": "analytics",
+          "error_notices": 0
+        },
+        {
+          "screen": "security",
+          "error_notices": 0
+        },
+        {
+          "screen": "approvals",
+          "error_notices": 0
+        },
+        {
+          "screen": "settings",
+          "error_notices": 0
+        }
+      ]
+    },
+    {
+      "id": "SECURITY-006",
+      "name": "메시지 HTML이 실행되지 않고 텍스트로 렌더링",
+      "ok": true
+    },
+    {
+      "id": "COLLAB-001",
+      "name": "웹에서 보낸 메시지가 서버 확정(seq) 후 표시",
+      "ok": true
+    },
+    {
+      "id": "UI-010",
+      "name": "메시지 페이지네이션 (초기 60 → 스크롤 후 121)",
+      "ok": true
+    },
+    {
+      "id": "COLLAB-004",
+      "name": "오프라인 작성 메시지가 LOCAL_DRAFT로 구분 표시",
+      "ok": true
+    },
+    {
+      "id": "COLLAB-004b",
+      "name": "재연결 후 같은 멱등 키로 1회 전송",
+      "ok": true
+    },
+    {
+      "id": "UI-004",
+      "name": "IDE에서 열기·편집·저장이 실제 API 버전/해시에 반영",
+      "ok": true,
+      "note": "v2 be54b5c5765e tail=\"lo(name: string) {\\n  return `hi ${name}`;\\n}\\n// edited in UI\\n\""
+    },
+    {
+      "id": "UI-009",
+      "name": "10,000줄 로그 가상화 (렌더된 DOM 행 25개)",
+      "ok": true,
+      "dom_rows": 25,
+      "js_heap_bytes": 29400000
+    },
+    {
+      "id": "UI-007",
+      "name": "키보드로 명령 팔레트 열기·검색·이동",
+      "ok": true
+    },
+    {
+      "id": "UI-007b",
+      "name": "모달 focus trap 및 Esc 닫기",
+      "ok": true
+    },
+    {
+      "id": "UI-001",
+      "name": "화이트/미드나잇 테마 전환",
+      "ok": true,
+      "note": "rgb(9, 13, 22)"
+    },
+    {
+      "id": "UI-014a",
+      "name": "승인 대기 AI 가입 요청 표시(SELF_REPORTED)",
+      "ok": true
+    },
+    {
+      "id": "UI-011",
+      "name": "3D 사무실 → 컨텍스트 손실 시 2D 전환 (canvas 생성됨)",
+      "ok": true
+    },
+    {
+      "id": "UI-008",
+      "name": "prefers-reduced-motion 시 애니메이션 중지",
+      "ok": true,
+      "note": "1e-06s"
+    },
+    {
+      "id": "UI-005b",
+      "name": "모바일 하단 탭(홈·대화·개발·AI·설정) 표시",
+      "ok": true
+    },
+    {
+      "id": "UI-005",
+      "name": "360px~3440px 가로 넘침 없음",
+      "ok": true,
+      "overflow": [
+        {
+          "size": "mobile-360",
+          "screen": "home",
+          "overflow_px": 0
+        },
+        {
+          "size": "mobile-360",
+          "screen": "messenger",
+          "overflow_px": 0
+        },
+        {
+          "size": "mobile-360",
+          "screen": "tasks",
+          "overflow_px": 0
+        },
+        {
+          "size": "mobile-360",
+          "screen": "analytics",
+          "overflow_px": 0
+        },
+        {
+          "size": "mobile-360",
+          "screen": "approvals",
+          "overflow_px": 0
+        },
+        {
+          "size": "mobile-360",
+          "screen": "settings",
+          "overflow_px": 0
+        },
+        {
+          "size": "tablet",
+          "screen": "home",
+          "overflow_px": 0
+        },
+        {
+          "size": "tablet",
+          "screen": "messenger",
+          "overflow_px": 0
+        },
+        {
+          "size": "tablet",
+          "screen": "tasks",
+          "overflow_px": 0
+        },
+        {
+          "size": "tablet",
+          "screen": "analytics",
+          "overflow_px": 0
+        },
+        {
+          "size": "tablet",
+          "screen": "approvals",
+          "overflow_px": 0
+        },
+        {
+          "size": "tablet",
+          "screen": "settings",
+          "overflow_px": 0
+        },
+        {
+          "size": "fhd",
+          "screen": "home",
+          "overflow_px": 0
+        },
+        {
+          "size": "fhd",
+          "screen": "messenger",
+          "overflow_px": 0
+        },
+        {
+          "size": "fhd",
+          "screen": "tasks",
+          "overflow_px": 0
+        },
+        {
+          "size": "fhd",
+          "screen": "analytics",
+          "overflow_px": 0
+        },
+        {
+          "size": "fhd",
+          "screen": "approvals",
+          "overflow_px": 0
+        },
+        {
+          "size": "fhd",
+          "screen": "settings",
+          "overflow_px": 0
+        },
+        {
+          "size": "ultrawide",
+          "screen": "home",
+          "overflow_px": 0
+        },
+        {
+          "size": "ultrawide",
+          "screen": "messenger",
+          "overflow_px": 0
+        },
+        {
+          "size": "ultrawide",
+          "screen": "tasks",
+          "overflow_px": 0
+        },
+        {
+          "size": "ultrawide",
+          "screen": "analytics",
+          "overflow_px": 0
+        },
+        {
+          "size": "ultrawide",
+          "screen": "approvals",
+          "overflow_px": 0
+        },
+        {
+          "size": "ultrawide",
+          "screen": "settings",
+          "overflow_px": 0
+        }
+      ]
+    },
+    {
+      "id": "UI-006",
+      "name": "3440×1440 울트라와이드 레이아웃 렌더링",
+      "ok": true,
+      "note": "레이아웃 프리셋은 기기별 localStorage에 저장/복원 (Windows 다중 모니터 창 복원은 Tauri 앱에서 별도)"
+    },
+    {
+      "id": "RELEASE-001a",
+      "name": "로그아웃 시 세션 폐기 및 로컬 초안 정리",
+      "ok": true
+    },
+    {
+      "id": "RELEASE-001b",
+      "name": "PWA manifest 및 service worker 등록",
+      "ok": true,
+      "note": "sw=true"
+    },
+    {
+      "id": "UI-012",
+      "name": "헤드리스 측정 LCP 260ms · CLS 0.000 (로컬, 운영 측정 아님)",
+      "ok": true,
+      "lcp_ms": 260,
+      "cls": 0,
+      "environment": "headless chromium, localhost, no network throttling"
+    },
+    {
+      "id": "UI-CONSOLE",
+      "name": "콘솔/페이지 오류 0건",
+      "ok": true,
+      "errors": []
+    }
+  ]
+}

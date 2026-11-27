@@ -1,0 +1,2 @@
+// Apply the per-device theme before first paint (no flash of wrong theme).
+try { var t = localStorage.getItem('aiw.theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; var d = localStorage.getItem('aiw.density'); if (d) document.documentElement.dataset.density = d; var m = localStorage.getItem('aiw.motion'); if (m === 'off') document.documentElement.dataset.motion = 'off'; } catch (e) {}
