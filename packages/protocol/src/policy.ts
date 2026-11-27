@@ -27,14 +27,15 @@ export const ACTIONS = [
   'approval.request', 'approval.decide',
   'deploy.staging', 'deploy.production',
   'worker.run',
+  'self.read', 'self.heartbeat', 'self.session',
   'admin.stop', 'admin.resume', 'admin.permissions', 'admin.invitations', 'admin.registrations', 'admin.security', 'admin.billing', 'admin.workers',
 ] as const;
 export type Action = (typeof ACTIONS)[number];
 
 export type Risk = 'R0' | 'R1' | 'R2' | 'R3' | 'R4' | 'R5' | 'DENY';
 
-const R0 = new Set<string>(['project.read', 'chat.read', 'meeting.read', 'task.read', 'workspace.read', 'doc.read', 'artifact.read', 'git.read', 'memory.read', 'telemetry.read', 'audit.read']);
-const R1 = new Set<string>(['chat.write', 'chat.manage', 'chat.moderate', 'meeting.create', 'meeting.join', 'meeting.decide', 'meeting.vote', 'meeting.close', 'task.create', 'task.assign', 'task.claim', 'task.update', 'task.review', 'task.cancel', 'task.complete', 'workspace.write', 'workspace.create', 'doc.write', 'artifact.write', 'git.branch', 'git.pr', 'memory.propose', 'memory.verify', 'approval.request', 'project.create', 'project.update', 'terminal.open', 'terminal.input', 'worker.run', 'backup.create']);
+const R0 = new Set<string>(['self.read', 'project.read', 'chat.read', 'meeting.read', 'task.read', 'workspace.read', 'doc.read', 'artifact.read', 'git.read', 'memory.read', 'telemetry.read', 'audit.read']);
+const R1 = new Set<string>(['self.heartbeat', 'self.session', 'chat.write', 'chat.manage', 'chat.moderate', 'meeting.create', 'meeting.join', 'meeting.decide', 'meeting.vote', 'meeting.close', 'task.create', 'task.assign', 'task.claim', 'task.update', 'task.review', 'task.cancel', 'task.complete', 'workspace.write', 'workspace.create', 'doc.write', 'artifact.write', 'git.branch', 'git.pr', 'memory.propose', 'memory.verify', 'approval.request', 'project.create', 'project.update', 'terminal.open', 'terminal.input', 'worker.run', 'backup.create']);
 const R2 = new Set<string>(['execution.request', 'execution.cancel', 'build.request', 'test.request', 'deploy.staging']);
 const R3 = new Set<string>(['git.merge']);
 const R4 = new Set<string>(['backup.restore', 'execution.untrusted', 'memory.delete', 'deploy.production', 'project.delete']);
@@ -125,7 +126,7 @@ export interface PolicyDecision {
   reason: string;
 }
 
-const MUTATING_ALLOWED_DURING_STOP = new Set<string>(['admin.resume', 'admin.stop', 'approval.decide', 'execution.cancel', 'task.cancel']);
+const MUTATING_ALLOWED_DURING_STOP = new Set<string>(['self.heartbeat', 'self.session', 'admin.resume', 'admin.stop', 'approval.decide', 'execution.cancel', 'task.cancel']);
 
 export function evaluate(input: PolicyInput): PolicyDecision {
   const { principal, action, stop, membership } = input;
@@ -143,7 +144,9 @@ export function evaluate(input: PolicyInput): PolicyDecision {
     if (stop.agent) return deny('STOPPED', 'this principal is stopped');
     if (stop.task) return deny('STOPPED', 'task is stopped');
   }
-  // owner: direct control; R5 requires owner. Owner may still need approval flow? No: owner acts directly.
+  // self-service actions (own profile, heartbeat, own sessions) for any active principal
+  if (action.startsWith('self.') && principal.kind !== 'device') return { allow: true, code: 'OK', risk, needsApproval: false, reason: 'self' };
+  // owner: direct control (R5 actions are owner-only).
   if (principal.kind === 'owner') return { allow: true, code: 'OK', risk, needsApproval: false, reason: 'owner' };
   if (risk === 'R5') return deny('FORBIDDEN', 'owner-only action');
   // device principals can only run worker actions

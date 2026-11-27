@@ -1,0 +1,54 @@
+{
+  // PROJECT AI WORKSTATION — Cloudflare Worker (control plane)
+  // Local: `npm run dev -w services/worker` (workerd + local D1/DO SQLite).
+  // Staging/production resource IDs below are PLACEHOLDERS: Pickle AI must create
+  // the D1 databases / KV namespaces in the approved account and replace them.
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "aiw-dev",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat"],
+  "assets": {
+    "directory": "../../apps/web/dist",
+    "binding": "ASSETS",
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/v1/*", "/mcp", "/mcp/*", "/oauth/*", "/.well-known/*", "/healthz"]
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "CORE", "class_name": "CoreDO" },
+      { "name": "PROJECT", "class_name": "ProjectDO" }
+    ]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["CoreDO", "ProjectDO"] }],
+  "d1_databases": [{ "binding": "DB", "database_name": "aiw-db", "database_id": "00000000-0000-0000-0000-000000000000", "migrations_dir": "../../infrastructure/migrations" }],
+  "kv_namespaces": [{ "binding": "CACHE", "id": "00000000000000000000000000000000" }],
+  "triggers": { "crons": ["*/5 * * * *"] },
+  "vars": {
+    "ENVIRONMENT": "development",
+    "PUBLIC_ORIGIN": "http://localhost:8787",
+    "ALLOWED_ORIGINS": "http://localhost:8787,http://localhost:5173",
+    "FEATURE_R2": "off",
+    "FEATURE_QUEUES": "off",
+    "ENABLE_TEST_HOOKS": "1"
+  },
+  "observability": { "enabled": true },
+  "env": {
+    "staging": {
+      "name": "aiw-staging",
+      "vars": { "ENVIRONMENT": "staging", "PUBLIC_ORIGIN": "https://REPLACE-staging.workers.dev", "ALLOWED_ORIGINS": "https://REPLACE-staging.workers.dev", "FEATURE_R2": "off", "FEATURE_QUEUES": "off", "ENABLE_TEST_HOOKS": "0" },
+      "durable_objects": { "bindings": [{ "name": "CORE", "class_name": "CoreDO" }, { "name": "PROJECT", "class_name": "ProjectDO" }] },
+      "d1_databases": [{ "binding": "DB", "database_name": "aiw-staging-db", "database_id": "REPLACE_WITH_STAGING_D1_ID", "migrations_dir": "../../infrastructure/migrations" }],
+      "kv_namespaces": [{ "binding": "CACHE", "id": "REPLACE_WITH_STAGING_KV_ID" }],
+      "triggers": { "crons": ["*/5 * * * *"] }
+    },
+    "production": {
+      "name": "aiw-production",
+      "vars": { "ENVIRONMENT": "production", "PUBLIC_ORIGIN": "https://REPLACE-production.workers.dev", "ALLOWED_ORIGINS": "https://REPLACE-production.workers.dev", "FEATURE_R2": "off", "FEATURE_QUEUES": "off", "ENABLE_TEST_HOOKS": "0" },
+      "durable_objects": { "bindings": [{ "name": "CORE", "class_name": "CoreDO" }, { "name": "PROJECT", "class_name": "ProjectDO" }] },
+      "d1_databases": [{ "binding": "DB", "database_name": "aiw-production-db", "database_id": "REPLACE_WITH_PRODUCTION_D1_ID", "migrations_dir": "../../infrastructure/migrations" }],
+      "kv_namespaces": [{ "binding": "CACHE", "id": "REPLACE_WITH_PRODUCTION_KV_ID" }],
+      "triggers": { "crons": ["*/5 * * * *"] }
+    }
+  }
+}

@@ -1,0 +1,5 @@
+# Copy to .dev.vars for local development only. Never commit real values.
+TOKEN_PEPPER=dev-only-pepper-change-me-0123456789abcdef
+BOOTSTRAP_TOKEN=dev-bootstrap-token
+BACKUP_ENCRYPTION_KEY=ZGV2LW9ubHktYmFja3VwLWtleS0zMi1ieXRlcy0hISE=
+GITHUB_WEBHOOK_SECRET=dev-webhook-secret
