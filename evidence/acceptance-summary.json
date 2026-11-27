@@ -1,8 +1,8 @@
 {
   "total": 139,
   "counts": {
-    "IMPLEMENTED": 8,
-    "TESTED_LOCAL": 116,
+    "TESTED_LOCAL": 118,
+    "IMPLEMENTED": 6,
     "BLOCKED": 11,
     "PLANNED": 4
   },

@@ -1,0 +1,140 @@
+{
+  "test": "INFRA-001/RELEASE-012 clean checkout",
+  "ok": true,
+  "source_commit": "8ccfe5eb8275a9a12ef1586ff7b5cc4f276b4df3",
+  "working_tree_dirty_at_run": false,
+  "environment": {
+    "host": "linux x64 (cloud container)",
+    "node": "v22.23.5",
+    "npm": "10.9.9"
+  },
+  "not_covered": [
+    "GitHub-hosted CI runner (not executed: FREE FIRST budget unverified)",
+    "Windows/macOS clean build",
+    "Android/Rust builds (separate reports: android-build.txt, rust-*.txt)"
+  ],
+  "generated_at": "2026-11-27T14:56:25.093Z",
+  "steps": [
+    {
+      "name": "git clone (committed HEAD only)",
+      "command": "git clone --quiet --no-hardlinks /home/user/AI-WORK /tmp/aiw-clean-BAP7t5",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 3655,
+      "tail": []
+    },
+    {
+      "name": "no secrets in clone",
+      "ok": true,
+      "found": []
+    },
+    {
+      "name": "npm ci",
+      "command": "npm ci --no-audit --no-fund",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 12793,
+      "tail": [
+        "added 164 packages in 13s"
+      ]
+    },
+    {
+      "name": "npm run typecheck",
+      "command": "npm run typecheck",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 9435,
+      "tail": [
+        "> @aiw/protocol@0.1.0 typecheck",
+        "> tsc -p tsconfig.json --noEmit",
+        "> @aiw/worker@0.1.0 typecheck",
+        "> tsc -p tsconfig.json --noEmit",
+        "> @aiw/web@0.1.0 typecheck",
+        "> tsc -p tsconfig.json --noEmit",
+        "> @aiw/sdk@0.1.0 typecheck",
+        "> tsc -p tsconfig.json --noEmit"
+      ]
+    },
+    {
+      "name": "npm run test:unit",
+      "command": "npm run test:unit",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 1001,
+      "tail": [
+        " Test Files  2 passed (2)",
+        "      Tests  38 passed (38)",
+        "   Start at  14:55:23",
+        "   Duration  575ms (transform 424ms, setup 0ms, import 561ms, tests 113ms, environment 0ms)",
+        "JSON report written to /tmp/aiw-clean-BAP7t5/evidence/reports/unit-tests.json",
+        "\u001b[33m(!) Your Vite config uses features that are unsupported by `configLoader: 'native'`, which is planned to become the default in a future major version of Vite:",
+        "  - ESM syntax in a file loaded as CommonJS (vitest.config.ts:1:1). Use a `.mjs` extension or set `\"type\": \"module\"` in the closest package.json",
+        "Set `VITE_CONFIG_NATIVE_IGNORE_WARNING=true` to suppress this warning.\u001b[39m"
+      ]
+    },
+    {
+      "name": "npm run build:web",
+      "command": "npm run build:web",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 46006,
+      "tail": [
+        "\u001b[2mdist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mtsMode-DMNRoRDL.js               \u001b[39m\u001b[1m\u001b[2m   22.02 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   6.26 kB\u001b[22m",
+        "\u001b[2mdist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mlspLanguageFeatures-vtT7x4D9.js  \u001b[39m\u001b[1m\u001b[2m   28.68 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:   7.74 kB\u001b[22m",
+        "\u001b[2mdist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mreact-DMyJznM7.js                \u001b[39m\u001b[1m\u001b[2m  192.35 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  60.29 kB\u001b[22m",
+        "\u001b[2mdist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mindex-IlRlUNYH.js                \u001b[39m\u001b[1m\u001b[2m  266.67 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  74.02 kB\u001b[22m",
+        "\u001b[2mdist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mxterm-q12GGWk9.js                \u001b[39m\u001b[1m\u001b[2m  291.68 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip:  72.84 kB\u001b[22m",
+        "\u001b[2mdist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36moffice3d-D93KsWEQ.js             \u001b[39m\u001b[1m\u001b[2m  492.47 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip: 124.81 kB\u001b[22m",
+        "\u001b[2mdist/\u001b[22m\u001b[2massets/\u001b[22m\u001b[36mmonaco-hS4PmXqW.js               \u001b[39m\u001b[1m\u001b[2m3,812.46 kB\u001b[22m\u001b[1m\u001b[22m\u001b[2m │ gzip: 987.39 kB\u001b[22m",
+        "\u001b[32m✓ built in 40.05s\u001b[39m"
+      ]
+    },
+    {
+      "name": "wrangler deploy --dry-run (bundle check, no upload)",
+      "command": "npx wrangler deploy --dry-run --outdir /tmp/aiw-clean-BAP7t5/.dry-run",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 2392,
+      "tail": [
+        "env.FEATURE_R2 (\"off\")                                                  Environment Variable      ",
+        "env.FEATURE_QUEUES (\"off\")                                              Environment Variable      ",
+        "env.ENABLE_TEST_HOOKS (\"1\")                                             Environment Variable      ",
+        "--dry-run: exiting now.",
+        "\u001b[33m▲ \u001b[43;33m[\u001b[43;30mWARNING\u001b[43;33m]\u001b[0m \u001b[1mProxy environment variables detected. We'll use your proxy for fetch requests.\u001b[0m",
+        "\u001b[33m▲ \u001b[43;33m[\u001b[43;30mWARNING\u001b[43;33m]\u001b[0m \u001b[1mMultiple environments are defined in the Wrangler configuration file, but no target environment was specified for the deploy command.\u001b[0m",
+        "  To avoid unintentional changes to the wrong environment, it is recommended to explicitly specify the target environment using the `-e|--env` flag or CLOUDFLARE_ENV env variable.",
+        "  If your intention is to use the top-level environment of your configuration simply pass an empty string to the flag to target such environment. For example `--env=\"\"`."
+      ]
+    },
+    {
+      "name": "python venv",
+      "command": "python3 -m venv .venv",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 2756,
+      "tail": []
+    },
+    {
+      "name": "pip install sdk/python + pytest",
+      "command": "/tmp/aiw-clean-BAP7t5/.venv/bin/pip install --quiet ./sdk/python pytest",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 3752,
+      "tail": [
+        "[notice] A new release of pip is available: 26.2.2 -> 26.3",
+        "[notice] To update, run: /tmp/aiw-clean-BAP7t5/.venv/bin/python3 -m pip install --upgrade pip"
+      ]
+    },
+    {
+      "name": "python sdk unit tests (pytest)",
+      "command": "/tmp/aiw-clean-BAP7t5/.venv/bin/python -m pytest -q sdk/python/tests/test_unit.py",
+      "exit_code": 0,
+      "ok": true,
+      "duration_ms": 6155,
+      "tail": [
+        "..............                                                           [100%]",
+        "14 passed in 5.64s"
+      ]
+    }
+  ]
+}
