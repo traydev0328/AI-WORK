@@ -106,7 +106,7 @@ for (const f of files) {
   for (const r of SECRET_PATTERNS) {
     const m = text.match(r);
     // test fixtures intentionally contain fake key *shapes*; only flag long, non-placeholder values
-    if (m && !/x{8,}|example|REPLACE|dummy|test|abcdefghij/i.test(m[0])) findings.push({ file: rel, reason: `pattern ${r.source.slice(0, 30)}…` });
+    if (m && !/x{8,}|example|REPLACE|dummy|test|abcdefghij|(.)\1{15,}/i.test(m[0])) findings.push({ file: rel, reason: `pattern ${r.source.slice(0, 30)}…` });
   }
 }
 if (findings.length) die(`secret scan failed:\n${JSON.stringify(findings, null, 2)}`);
