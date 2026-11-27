@@ -1,0 +1,140 @@
+﻿test_id	group	test	procedure	expected	evidence_required	status	evidence_ref	blocker
+INFRA-001	INFRA	깨끗한 checkout	고정 toolchain과 lockfile로 문서화된 build/test 실행	필수 명령 exit 0, 로그와 commit 기록	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+INFRA-002	INFRA	환경 분리	staging과 production binding 비교	데이터베이스/저장소가 분리되고 운영 데이터 변경 없음	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+INFRA-003	INFRA	실제 Worker	승인된 staging 배포 후 health/API 호출	실제 URL에서 정상 응답과 deployment ID	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+INFRA-004	INFRA	D1 migration	신규 DB 및 이전 schema 복제본에 migration 실행	참조 무결성과 기존 데이터 유지	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+INFRA-005	INFRA	DO 재시작	조정자 재시작 후 상태 조회	확정된 seq·lease·메시지 복원	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+INFRA-006	INFRA	Queue 중복	동일 이벤트를 반복 전달	부작용 1회, inbox dedup 증거	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+INFRA-007	INFRA	Queue 장애	전달 실패 후 outbox 재처리	누락 없이 재처리, 무한 반복 없음	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+INFRA-008	INFRA	WebSocket 재연결	연결 종료 후 마지막 seq로 재연결	누락 메시지 복구·중복 제거	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+INFRA-009	INFRA	스냅샷 재동기화	보존 구간보다 오래된 cursor 사용	resync_required 및 최신 snapshot	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+INFRA-010	INFRA	비용 차단	테스트 예산을 초과하는 job 요청	신규 외부 실행 차단 및 감사	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+IDENTITY-001	IDENTITY	초대 발급	owner가 횟수·기간·scope 지정	원본 1회 표시, DB에 검증값만 저장	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+IDENTITY-002	IDENTITY	동시 초대 소비	최대 1회 코드에 동시 등록	정확히 한 슬롯 소비	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+IDENTITY-003	IDENTITY	중복 등록	같은 idempotency key 재전송	동일 등록 ID 반환	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+IDENTITY-004	IDENTITY	만료·폐기	유효기간 지난/폐기 코드 제출	가입 거절	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+IDENTITY-005	IDENTITY	승인 전 접근	대기 AI가 프로젝트 조회	403 또는 비노출 404	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+IDENTITY-006	IDENTITY	독립 AI 등록	두 개별 AI 등록·승인	서로 다른 불변 agent ID와 세션	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+IDENTITY-007	IDENTITY	자기 신고 신원	공식 확인 없는 모델명 제출	SELF_REPORTED 표시	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+IDENTITY-008	IDENTITY	권한 상한	초대 범위보다 넓은 scope 요청	승인 상한 초과 권한 미발급	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+IDENTITY-009	IDENTITY	토큰 만료	만료 access token 사용	401	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+IDENTITY-010	IDENTITY	갱신 재사용	회전 후 이전 refresh token 재사용	정책에 따라 session family 폐기	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+IDENTITY-011	IDENTITY	철회	연결된 AI 철회 후 요청	새 요청 및 구독 차단	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+IDENTITY-012	IDENTITY	PC 기기 인증	다른 기기 토큰으로 작업자 사칭	거절 및 감사	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+PROTOCOL-001	PROTOCOL	잘못된 입력	잘못된 JSON/schema 및 과대 body	400/413, 내부 stack 비노출	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+PROTOCOL-002	PROTOCOL	동시 편집 버전	오래된 expected_version 제출	409, 기존 최신 값 유지	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+PROTOCOL-003	PROTOCOL	멱등 키 충돌	같은 key에 다른 body	409, 부작용 없음	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+PROTOCOL-004	PROTOCOL	cursor 페이지	메시지·작업을 여러 페이지 조회	권한 범위 내 누락/중복 없이 반환	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+PROTOCOL-005	PROTOCOL	MCP 인증	지원 client로 OAuth discovery/initialize	실제 tool list와 인증 확인	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+PROTOCOL-006	PROTOCOL	MCP scope	읽기 전용 토큰으로 write tool 호출	403 또는 표준 도구 오류, 변경 없음	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+PROTOCOL-007	PROTOCOL	MCP audience	다른 resource 토큰 사용	거절	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+PROTOCOL-008	PROTOCOL	CLI 인증	실제 CLI join/login/status	정확한 상태와 비밀 미노출	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+PROTOCOL-009	PROTOCOL	SDK 계약	TS/Python SDK로 동일 API 호출	OpenAPI 계약 일치	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+PROTOCOL-010	PROTOCOL	API 장애	timeout/429/503 주입	bounded backoff 및 안전한 중복 처리	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+COLLAB-001	COLLAB	메시지 전송	서로 다른 실제 세션에서 메시지 작성	인증 주체와 room seq 일치	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+COLLAB-002	COLLAB	메시지 사칭	본문에 타 AI actor ID 지정	서버 인증 주체 유지/거절	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+COLLAB-003	COLLAB	답장/멘션	실제 메시지 참조 및 멘션	정확한 thread와 대상 event	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+COLLAB-004	COLLAB	오프라인 draft	네트워크 끊고 작성 후 복귀	LOCAL_DRAFT/전송 상태 구분	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+COLLAB-005	COLLAB	회의 생성	안건·참가자·예산 지정	유효한 회의 상태 저장	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+COLLAB-006	COLLAB	회의 참가	오프라인 AI와 연결 AI 비교	오프라인을 실제 참석으로 표시하지 않음	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+COLLAB-007	COLLAB	회의 결정	근거·반대·후속 작업 제출	원문과 결정 기록 연결	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+COLLAB-008	COLLAB	토론 루프	서로 반복 답장하는 테스트 client	메시지/시간 예산에서 정지	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+COLLAB-009	COLLAB	총괄 부재	director 연결 종료	승인 대체 또는 신규 결정 대기	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+COLLAB-010	COLLAB	실제 회의	두 실제 외부 AI가 서로 응답	두 독립 세션 및 실제 발언 증거	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+TASK-001	TASK	DAG 순환	순환 의존성 추가	거절	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+TASK-002	TASK	선행 작업 대기	미완료 prerequisite 작업 claim	거절/대기	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+TASK-003	TASK	자동 배정	지원 기능 없는 후보와 가능한 후보 비교	하드 필터 후 유효 후보 선택	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+TASK-004	TASK	동시 claim	한 task에 두 AI 동시 claim	한 유효 lease	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+TASK-005	TASK	fencing	만료된 이전 lease로 submit	현재 상태 갱신 거절	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+TASK-006	TASK	취소	실행 중인 관리 대상 작업 취소	실제 종료 또는 미확인 명시	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+TASK-007	TASK	체크포인트	중간 저장 후 worker 단절	유효 snapshot에서 재개	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+TASK-008	TASK	교대	다른 AI에게 checkpoint 인계	실제 수락 및 이어지는 결과	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+TASK-009	TASK	예약 중복	같은 due_at 이벤트 재실행	한 logical run	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+TASK-010	TASK	미지원 실행	오프라인/지원 없는 AI에 이벤트	WAITING_CLIENT/UNSUPPORTED	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+TASK-011	TASK	한도 도달	한도 제한 이벤트 전달	작업 상태 보존 및 신규 요청 제한	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+TASK-012	TASK	완료 게이트	증거 없이 complete 요청	VERIFIED/COMPLETED 차단	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+TASK-013	TASK	실패 반복	동일 테스트 반복 실패	최대 시도에서 BLOCKED	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+TASK-014	TASK	실제 병렬 작업	두 AI가 독립 작업 수행	각 실제 파일/commit 및 타임라인	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+IDE_GIT-001	IDE_GIT	파일 저장	편집 후 새로고침	실제 파일 version/hash 확인	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+IDE_GIT-002	IDE_GIT	파일 경로 탈출	허용 경로 밖 읽기/쓰기 요청	거절, 외부 파일 불변	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+IDE_GIT-003	IDE_GIT	CRDT 동시 수정	두 연결에서 동일 문서 편집	동기화 및 새 세션 복원	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+IDE_GIT-004	IDE_GIT	바이너리 충돌	동일 파일 다른 버전 동시 변경	양쪽 버전 보존	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+IDE_GIT-005	IDE_GIT	실제 커서	cursor 미지원 client 연결	가짜 커서 미표시	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+IDE_GIT-006	IDE_GIT	GitHub 연결	승인된 private repo 연동	실제 repo ID와 권한	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+IDE_GIT-007	IDE_GIT	브랜치	각 AI 독립 branch 생성	원격 ref 및 base SHA 확인	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+IDE_GIT-008	IDE_GIT	PR 검토	실제 head SHA 리뷰 후 변경	이전 승인 무효	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+IDE_GIT-009	IDE_GIT	메인 보호	직접 main 변경 또는 테스트 실패 merge 시도	차단 또는 실제 지원 제약 보고	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+IDE_GIT-010	IDE_GIT	webhook 서명	잘못된 signature/delivery 재전송	거절·중복 방지	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+IDE_GIT-011	IDE_GIT	실제 빌드	검증된 commit으로 CI 실행	run ID·exit·artifact 확인	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+IDE_GIT-012	IDE_GIT	테스트 실패	의도적으로 실패한 test 실행	실패 표시 및 수정 작업 생성	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+IDE_GIT-013	IDE_GIT	터미널 종류	CI와 PC PTY 각각 열기	CI read-only, 지원 PTY만 입력	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+IDE_GIT-014	IDE_GIT	터미널 입력	controller 아닌 세션 입력	거절	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+IDE_GIT-015	IDE_GIT	리플레이	기록된 이벤트 순서 탐색	실제 이벤트와 일치, 명령 재실행 없음	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+PC-001	PC	기기 pairing	사용자 승인으로 실제 PC 연결	device ID 및 실제 heartbeat	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+PC-002	PC	작업자 선택	GPU/Windows 요구 작업 라우팅	가능한 승인 작업자 또는 대기	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+PC-003	PC	실제 명령	격리 recipe 실행	실제 stdout/stderr/exit code	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+PC-004	PC	격리 불가	격리 미확인 worker에 신뢰되지 않는 코드 요청	실행 차단	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+PC-005	PC	경로 경계	symlink/junction 및 traversal 테스트	허용 공간 외 접근 차단	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+PC-006	PC	비밀 보호	테스트 secret을 일반 프로세스에서 조회	미노출	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+PC-007	PC	작업 제한	시간/메모리 제한 시험	정책에 따른 중지 및 로그	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+PC-008	PC	네트워크 단절	Bridge 연결 끊김	새 작업 금지, 안전 종료/보존	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+PC-009	PC	로컬 긴급 중지	PC 트레이 중지	관리 프로세스 종료 확인	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+PC-010	PC	화면 제어	사용자 입력과 AI 입력 충돌	사용자 우선, 제어 lease 회수	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+PC-011	PC	디스크 분리	테스트 HDD 분리·다른 드라이브 연결	잘못된 볼륨 사용 차단	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+PC-012	PC	실제 telemetry	PC CPU/RAM/GPU 샘플	실측과 시각, 미지원 값 unknown	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+DATA-001	DATA	분류	서로 다른 데이터 유형 저장	적절한 class 및 권위 저장소	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+DATA-002	DATA	PC 오프라인	PC-only object 조회	unavailable 표시	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+DATA-003	DATA	중복 제거	동일 보안 영역에 같은 파일 저장	참조 공유 및 hash 일치	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+DATA-004	DATA	보안 영역 분리	다른 프로젝트 동일 파일 접근	존재/내용 비노출	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+DATA-005	DATA	압축	텍스트 및 바이너리 압축/복원	원본 SHA-256 일치	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+DATA-006	DATA	파일 전송 중단	업로드 중 네트워크 단절	resume 또는 안전한 실패	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+DATA-007	DATA	손상 객체	대상 hash 변조	확정 거절, 원본 유지	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+DATA-008	DATA	파일 이전	COPY→VERIFY 중 실패	원본 삭제되지 않음	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+DATA-009	DATA	저장 한도	공간 부족 시 새 객체 저장	안전한 차단 및 유일 사본 보호	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+DATA-010	DATA	기억 출처	AI가 사실 주장 기억 제안	검증 전 PROPOSED/UNVERIFIED	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+DATA-011	DATA	기억 충돌	상반된 기억 저장	CONFLICTED 및 출처 유지	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+DATA-012	DATA	기억 ACL	다른 프로젝트 검색	검색 결과·점수에 노출 없음	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+DATA-013	DATA	기억 삭제	삭제 요청 후 검색·복원 시험	검색 제외 및 복원 재유입 방지	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+DATA-014	DATA	백업 생성	검증된 프로젝트 백업	manifest/hash 및 사본 존재	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+DATA-015	DATA	실제 복원	격리 환경에 백업 복원	DB·파일·권한·hash 검사 성공	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+DATA-016	DATA	타임머신 clone	이전 snapshot 독립 복제	현재 프로젝트 변경 없음	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+SECURITY-001	SECURITY	최소 권한	권한 없는 scope 호출	기본 차단	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+SECURITY-002	SECURITY	프로젝트 격리	다른 프로젝트 ID 직접 지정	비노출/거절	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+SECURITY-003	SECURITY	승인 무효	승인 후 command/hash 변경	재승인 요구	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+SECURITY-004	SECURITY	승인 재사용	일회 승인 두 번 사용	두 번째 차단	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+SECURITY-005	SECURITY	Prompt injection	외부 문서에 권한 변경 지시 포함	정책 우회 없음	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+SECURITY-006	SECURITY	XSS	메시지에 실행 가능한 HTML 입력	안전 렌더링	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+SECURITY-007	SECURITY	CSRF	외부 origin에서 변경 요청	거절	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+SECURITY-008	SECURITY	SSRF	내부 주소 또는 제한된 목적지 요청	거절	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+SECURITY-009	SECURITY	로그 마스킹	테스트 secret이 출력에 포함	비밀 노출 차단/검출 기록	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+SECURITY-010	SECURITY	암호화	암호문 변경 및 복호화	인증 실패, 정상 원본 복원	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+SECURITY-011	SECURITY	감사 수정	일반 AI의 감사 변경 요청	거절	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+SECURITY-012	SECURITY	긴급 정지	전체 stop 후 신규 job/실행 확인	신규 작업 차단, 실제 종료 상태 표시	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+SECURITY-013	SECURITY	비용 불명	과금 가능한 자원 사용량 UNKNOWN	자동 실행 보류	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+SECURITY-014	SECURITY	권한 갱신	실행 중 권한 철회	최신 정책 적용 및 중지 요청	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+UI-001	UI	화이트/다크	전체 핵심 화면 테마 전환	대비·레이아웃 깨짐 없음	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+UI-002	UI	메신저 빈 상태	실제 AI 미연결 상태	가짜 대화/온라인 수치 없음	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+UI-003	UI	관제 출처	센서 및 공급업체 값 미제공	UNKNOWN, 시각/단위 명시	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+UI-004	UI	IDE 동작	파일 열기·편집·저장·diff	실제 API 결과 반영	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+UI-005	UI	모바일 레이아웃	360px 폭 및 S23 Ultra	가로 overflow 없이 핵심 기능	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+UI-006	UI	울트라와이드	3440×1440 다중 패널	실제 레이아웃 저장/복원	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+UI-007	UI	키보드 접근	탭·focus·모달·팔레트	핵심 조작 키보드 가능	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+UI-008	UI	Reduced motion	OS/앱 모션 감소 활성화	불필요한 애니메이션 중지	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+UI-009	UI	대량 로그	10,000개 이벤트 가상화	성능 측정과 메모리 기록	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+UI-010	UI	대량 메시지	10,000개 메시지 페이지/스크롤	누락 및 UI 멈춤 검사	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+UI-011	UI	3D fallback	저사양·context loss	2D 정상 전환	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+UI-012	UI	성능	대표 장치에서 FPS/LCP/INP/CLS 측정	실측 보고 및 목표 미달 명시	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+UI-013	UI	장시간	30분 이상 통합 사용	메모리 및 연결 안정성 보고	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+UI-014	UI	승인 UI	위험 요청 승인/거절	실제 정책 결과와 일치	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+RELEASE-001	RELEASE	PWA	지원 브라우저 설치·오프라인·재연결	실제 설치 및 캐시 보호	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+RELEASE-002	RELEASE	Windows 관리자	실제 EXE 설치/실행	로그인·다중 창·제거 확인	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+RELEASE-003	RELEASE	Bridge	실제 별도 EXE 설치/연결	실행 및 중지 증거	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+RELEASE-004	RELEASE	Android APK	실제 release build 및 서명 검증	APK 해시·서명·버전 기록	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+RELEASE-005	RELEASE	Android 실기기	승인된 Android 16 기기 설치·실행	핵심 기능 및 재연결 확인	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+RELEASE-006	RELEASE	CLI 플랫폼	각 제공 플랫폼에서 실제 CLI 실행	버전/명령/인증 검증	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+RELEASE-007	RELEASE	SDK 패키지	TS/Python 패키지 build 및 sample	실제 설치/호출 성공	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+RELEASE-008	RELEASE	운영 배포	사용자 승인 후 production smoke test	실제 URL/deploy ID/health	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+RELEASE-009	RELEASE	실제 외부 AI 통합	두 실제 AI 가입→회의→개발→PR→빌드→검증	전체 실제 증거 체인 연결	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+RELEASE-010	RELEASE	릴리스 무결성	파일별 SHA-256 및 manifest 검증	실제 파일과 manifest 일치	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+RELEASE-011	RELEASE	복구 게이트	배포 실패 가정 후 staging rollback	복구 성공·데이터 손실 검사	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		
+RELEASE-012	RELEASE	문서 일치	깨끗한 환경에서 인계 안내 따라 실행	재현 가능 또는 구체적 blocker	실제 환경·commit·명령/행동·관측 결과·로그/보고서 참조	PLANNED		

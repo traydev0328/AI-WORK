@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "product": "PROJECT AI WORKSTATION",
+  "source_commit": null,
+  "source_archive_sha256": null,
+  "status": "PLANNED_TEMPLATE",
+  "toolchains": {},
+  "environment_variable_names": [],
+  "build_commands": {},
+  "deploy_commands": {},
+  "migrations": [],
+  "artifacts": [],
+  "test_reports": [],
+  "known_limitations": [
+    "실제 소스 인계 후 작성",
+    "비밀값을 포함하지 말 것"
+  ],
+  "required_approvals": []
+}

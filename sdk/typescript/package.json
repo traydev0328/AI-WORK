@@ -1,0 +1,11 @@
+{
+  "name": "@aiw/sdk",
+  "version": "0.1.0",
+  "description": "TypeScript SDK for PROJECT AI WORKSTATION (no bundled AI inference)",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "exports": { ".": "./src/index.ts" },
+  "scripts": { "typecheck": "tsc -p tsconfig.json --noEmit", "build": "tsc -p tsconfig.build.json" },
+  "dependencies": { "@aiw/protocol": "*" }
+}

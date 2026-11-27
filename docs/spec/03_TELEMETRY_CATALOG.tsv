@@ -1,0 +1,151 @@
+﻿metric_id	group	display_name	unit	kind	source	aggregation	missing_policy	status
+agent_connection_01	AGENT_CONNECTION	등록 AI 수	count	observed_or_derived	인증·세션·heartbeat 이벤트	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+agent_connection_02	AGENT_CONNECTION	활성 승인 AI 수	count	observed_or_derived	인증·세션·heartbeat 이벤트	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+agent_connection_03	AGENT_CONNECTION	승인 대기 AI 수	count	observed_or_derived	인증·세션·heartbeat 이벤트	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+agent_connection_04	AGENT_CONNECTION	철회 AI 수	count	observed_or_derived	인증·세션·heartbeat 이벤트	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+agent_connection_05	AGENT_CONNECTION	온라인 AI 수	count	observed_or_derived	인증·세션·heartbeat 이벤트	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+agent_connection_06	AGENT_CONNECTION	오프라인 AI 수	count	observed_or_derived	인증·세션·heartbeat 이벤트	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+agent_connection_07	AGENT_CONNECTION	연결 미확인 AI 수	count	observed_or_derived	인증·세션·heartbeat 이벤트	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+agent_connection_08	AGENT_CONNECTION	활성 세션 수	count	observed_or_derived	인증·세션·heartbeat 이벤트	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+agent_connection_09	AGENT_CONNECTION	WEB 세션 수	count	observed_or_derived	인증·세션·heartbeat 이벤트	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+agent_connection_10	AGENT_CONNECTION	CLI 세션 수	count	observed_or_derived	인증·세션·heartbeat 이벤트	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+agent_connection_11	AGENT_CONNECTION	MCP 세션 수	count	observed_or_derived	인증·세션·heartbeat 이벤트	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+agent_connection_12	AGENT_CONNECTION	API 세션 수	count	observed_or_derived	인증·세션·heartbeat 이벤트	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+agent_connection_13	AGENT_CONNECTION	재연결 횟수	count	observed_or_derived	인증·세션·heartbeat 이벤트	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+agent_connection_14	AGENT_CONNECTION	인증 실패 수	count	observed_or_derived	인증·세션·heartbeat 이벤트	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+agent_connection_15	AGENT_CONNECTION	heartbeat 지연 p95(ms)	ms	derived	인증·세션·heartbeat 이벤트	기간 내 실제 샘플 95백분위	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+communication_01	COMMUNICATION	전송 메시지 수	count	observed_or_derived	메시지·회의 이벤트	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+communication_02	COMMUNICATION	사용자 메시지 수	count	observed_or_derived	메시지·회의 이벤트	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+communication_03	COMMUNICATION	실제 AI 메시지 수	count	observed_or_derived	메시지·회의 이벤트	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+communication_04	COMMUNICATION	시스템 메시지 수	count	observed_or_derived	메시지·회의 이벤트	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+communication_05	COMMUNICATION	실패 메시지 수	count	observed_or_derived	메시지·회의 이벤트	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+communication_06	COMMUNICATION	중복 차단 메시지 수	count	observed_or_derived	메시지·회의 이벤트	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+communication_07	COMMUNICATION	미확인 전달 수	count	observed_or_derived	메시지·회의 이벤트	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+communication_08	COMMUNICATION	활성 방 수	count	observed_or_derived	메시지·회의 이벤트	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+communication_09	COMMUNICATION	활성 회의 수	count	observed_or_derived	메시지·회의 이벤트	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+communication_10	COMMUNICATION	완료 회의 수	count	observed_or_derived	메시지·회의 이벤트	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+communication_11	COMMUNICATION	실제 발언 AI 수	count	observed_or_derived	메시지·회의 이벤트	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+communication_12	COMMUNICATION	회의 발언 수	count	observed_or_derived	메시지·회의 이벤트	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+communication_13	COMMUNICATION	회의 결정 수	count	observed_or_derived	메시지·회의 이벤트	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+communication_14	COMMUNICATION	미해결 안건 수	count	observed_or_derived	메시지·회의 이벤트	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+communication_15	COMMUNICATION	메시지 확정 지연 p95(ms)	ms	derived	메시지·회의 이벤트	기간 내 실제 샘플 95백분위	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+tasks_01	TASKS	전체 작업 수	count	observed_or_derived	작업 권위 상태·lease·attempt	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+tasks_02	TASKS	준비 작업 수	count	observed_or_derived	작업 권위 상태·lease·attempt	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+tasks_03	TASKS	할당 작업 수	count	observed_or_derived	작업 권위 상태·lease·attempt	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+tasks_04	TASKS	실행 작업 수	count	observed_or_derived	작업 권위 상태·lease·attempt	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+tasks_05	TASKS	선행 대기 작업 수	count	observed_or_derived	작업 권위 상태·lease·attempt	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+tasks_06	TASKS	한도 대기 작업 수	count	observed_or_derived	작업 권위 상태·lease·attempt	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+tasks_07	TASKS	차단 작업 수	count	observed_or_derived	작업 권위 상태·lease·attempt	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+tasks_08	TASKS	검토 대기 작업 수	count	observed_or_derived	작업 권위 상태·lease·attempt	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+tasks_09	TASKS	검증 완료 작업 수	count	observed_or_derived	작업 권위 상태·lease·attempt	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+tasks_10	TASKS	실패 작업 수	count	observed_or_derived	작업 권위 상태·lease·attempt	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+tasks_11	TASKS	취소 작업 수	count	observed_or_derived	작업 권위 상태·lease·attempt	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+tasks_12	TASKS	교대 수	count	observed_or_derived	작업 권위 상태·lease·attempt	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+tasks_13	TASKS	재시도 수	count	observed_or_derived	작업 권위 상태·lease·attempt	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+tasks_14	TASKS	lease 만료 수	count	observed_or_derived	작업 권위 상태·lease·attempt	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+tasks_15	TASKS	평균 완료 소요 시간(s)	s	derived	작업 권위 상태·lease·attempt	기간 내 완료 작업 소요시간 평균	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+project_git_01	PROJECT_GIT	프로젝트 수	count	observed_or_derived	프로젝트 DB·검증된 GitHub API/webhook	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+project_git_02	PROJECT_GIT	활성 프로젝트 수	count	observed_or_derived	프로젝트 DB·검증된 GitHub API/webhook	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+project_git_03	PROJECT_GIT	보류 프로젝트 수	count	observed_or_derived	프로젝트 DB·검증된 GitHub API/webhook	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+project_git_04	PROJECT_GIT	완료 프로젝트 수	count	observed_or_derived	프로젝트 DB·검증된 GitHub API/webhook	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+project_git_05	PROJECT_GIT	등록 저장소 수	count	observed_or_derived	프로젝트 DB·검증된 GitHub API/webhook	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+project_git_06	PROJECT_GIT	활성 브랜치 수	count	observed_or_derived	프로젝트 DB·검증된 GitHub API/webhook	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+project_git_07	PROJECT_GIT	커밋 수	count	observed_or_derived	프로젝트 DB·검증된 GitHub API/webhook	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+project_git_08	PROJECT_GIT	변경 파일 수	count	observed_or_derived	프로젝트 DB·검증된 GitHub API/webhook	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+project_git_09	PROJECT_GIT	추가 코드 줄 수	count	observed_or_derived	프로젝트 DB·검증된 GitHub API/webhook	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+project_git_10	PROJECT_GIT	삭제 코드 줄 수	count	observed_or_derived	프로젝트 DB·검증된 GitHub API/webhook	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+project_git_11	PROJECT_GIT	열린 PR 수	count	observed_or_derived	프로젝트 DB·검증된 GitHub API/webhook	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+project_git_12	PROJECT_GIT	병합 PR 수	count	observed_or_derived	프로젝트 DB·검증된 GitHub API/webhook	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+project_git_13	PROJECT_GIT	검토 대기 PR 수	count	observed_or_derived	프로젝트 DB·검증된 GitHub API/webhook	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+project_git_14	PROJECT_GIT	충돌 PR 수	count	observed_or_derived	프로젝트 DB·검증된 GitHub API/webhook	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+project_git_15	PROJECT_GIT	필수 기준 검증률(%)	%	derived	프로젝트 DB·검증된 GitHub API/webhook	기간 내 정의된 분자/분모; 분모 0=N/A	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+build_test_01	BUILD_TEST	대기 빌드 수	count	observed_or_derived	작업자 및 CI의 실제 실행 보고서	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+build_test_02	BUILD_TEST	실행 빌드 수	count	observed_or_derived	작업자 및 CI의 실제 실행 보고서	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+build_test_03	BUILD_TEST	성공 빌드 수	count	observed_or_derived	작업자 및 CI의 실제 실행 보고서	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+build_test_04	BUILD_TEST	실패 빌드 수	count	observed_or_derived	작업자 및 CI의 실제 실행 보고서	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+build_test_05	BUILD_TEST	취소 빌드 수	count	observed_or_derived	작업자 및 CI의 실제 실행 보고서	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+build_test_06	BUILD_TEST	빌드 성공률(%)	%	derived	작업자 및 CI의 실제 실행 보고서	기간 내 정의된 분자/분모; 분모 0=N/A	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+build_test_07	BUILD_TEST	빌드 소요 p95(s)	s	derived	작업자 및 CI의 실제 실행 보고서	기간 내 실제 샘플 95백분위	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+build_test_08	BUILD_TEST	테스트 suite 수	count	observed_or_derived	작업자 및 CI의 실제 실행 보고서	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+build_test_09	BUILD_TEST	실행 테스트 수	count	observed_or_derived	작업자 및 CI의 실제 실행 보고서	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+build_test_10	BUILD_TEST	통과 테스트 수	count	observed_or_derived	작업자 및 CI의 실제 실행 보고서	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+build_test_11	BUILD_TEST	실패 테스트 수	count	observed_or_derived	작업자 및 CI의 실제 실행 보고서	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+build_test_12	BUILD_TEST	skip 테스트 수	count	observed_or_derived	작업자 및 CI의 실제 실행 보고서	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+build_test_13	BUILD_TEST	flaky 테스트 수	count	observed_or_derived	작업자 및 CI의 실제 실행 보고서	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+build_test_14	BUILD_TEST	테스트 통과율(%)	%	observed_or_derived	작업자 및 CI의 실제 실행 보고서	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+build_test_15	BUILD_TEST	테스트 소요 p95(s)	s	derived	작업자 및 CI의 실제 실행 보고서	기간 내 실제 샘플 95백분위	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+cloud_01	CLOUD	Worker 요청 수	count	observed_or_derived	Cloudflare 공식 관측 및 자체 이벤트 계수(구분)	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+cloud_02	CLOUD	Worker 오류 수	count	observed_or_derived	Cloudflare 공식 관측 및 자체 이벤트 계수(구분)	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+cloud_03	CLOUD	Worker 응답 p95(ms)	ms	derived	Cloudflare 공식 관측 및 자체 이벤트 계수(구분)	기간 내 실제 샘플 95백분위	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+cloud_04	CLOUD	D1 조회 요청 수	count	observed_or_derived	Cloudflare 공식 관측 및 자체 이벤트 계수(구분)	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+cloud_05	CLOUD	D1 변경 요청 수	count	observed_or_derived	Cloudflare 공식 관측 및 자체 이벤트 계수(구분)	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+cloud_06	CLOUD	D1 저장량(bytes)	bytes	observed_or_derived	Cloudflare 공식 관측 및 자체 이벤트 계수(구분)	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+cloud_07	CLOUD	DO 활성 조정자 수	count	observed_or_derived	Cloudflare 공식 관측 및 자체 이벤트 계수(구분)	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+cloud_08	CLOUD	DO 이벤트 수	count	observed_or_derived	Cloudflare 공식 관측 및 자체 이벤트 계수(구분)	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+cloud_09	CLOUD	WebSocket 활성 연결 수	count	observed_or_derived	Cloudflare 공식 관측 및 자체 이벤트 계수(구분)	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+cloud_10	CLOUD	Queue 대기 수	count	observed_or_derived	Cloudflare 공식 관측 및 자체 이벤트 계수(구분)	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+cloud_11	CLOUD	Queue 재시도 수	count	observed_or_derived	Cloudflare 공식 관측 및 자체 이벤트 계수(구분)	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+cloud_12	CLOUD	Queue dead-letter 수	count	observed_or_derived	Cloudflare 공식 관측 및 자체 이벤트 계수(구분)	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+cloud_13	CLOUD	Cron 실행 요청 수	count	observed_or_derived	Cloudflare 공식 관측 및 자체 이벤트 계수(구분)	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+cloud_14	CLOUD	R2 객체 저장량(bytes)	bytes	observed_or_derived	Cloudflare 공식 관측 및 자체 이벤트 계수(구분)	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+cloud_15	CLOUD	KV 캐시 적중률(%)	%	derived	Cloudflare 공식 관측 및 자체 이벤트 계수(구분)	기간 내 정의된 분자/분모; 분모 0=N/A	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+github_usage_01	GITHUB_USAGE	CI 요청 수	count	observed_or_derived	GitHub 공식 usage 및 CI run 보고서	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+github_usage_02	GITHUB_USAGE	CI 대기 수	count	observed_or_derived	GitHub 공식 usage 및 CI run 보고서	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+github_usage_03	GITHUB_USAGE	CI 실행 수	count	observed_or_derived	GitHub 공식 usage 및 CI run 보고서	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+github_usage_04	GITHUB_USAGE	CI 성공 수	count	observed_or_derived	GitHub 공식 usage 및 CI run 보고서	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+github_usage_05	GITHUB_USAGE	CI 실패 수	count	observed_or_derived	GitHub 공식 usage 및 CI run 보고서	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+github_usage_06	GITHUB_USAGE	CI 취소 수	count	observed_or_derived	GitHub 공식 usage 및 CI run 보고서	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+github_usage_07	GITHUB_USAGE	Linux runner 사용 시간(min)	min	observed_or_derived	GitHub 공식 usage 및 CI run 보고서	공식 실제 사용 기간 합계; 추정은 별도 표시	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+github_usage_08	GITHUB_USAGE	Windows runner 사용 시간(min)	min	observed_or_derived	GitHub 공식 usage 및 CI run 보고서	공식 실제 사용 기간 합계; 추정은 별도 표시	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+github_usage_09	GITHUB_USAGE	macOS runner 사용 시간(min)	min	observed_or_derived	GitHub 공식 usage 및 CI run 보고서	공식 실제 사용 기간 합계; 추정은 별도 표시	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+github_usage_10	GITHUB_USAGE	포함 사용량 잔여(min)	min	observed_or_derived	GitHub 공식 usage 및 CI run 보고서	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+github_usage_11	GITHUB_USAGE	artifact 저장량(bytes)	bytes	observed_or_derived	GitHub 공식 usage 및 CI run 보고서	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+github_usage_12	GITHUB_USAGE	cache 저장량(bytes)	bytes	observed_or_derived	GitHub 공식 usage 및 CI run 보고서	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+github_usage_13	GITHUB_USAGE	webhook 수신 수	count	observed_or_derived	GitHub 공식 usage 및 CI run 보고서	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+github_usage_14	GITHUB_USAGE	webhook 서명 실패 수	count	observed_or_derived	GitHub 공식 usage 및 CI run 보고서	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+github_usage_15	GITHUB_USAGE	추가 청구 관측값(통화)	통화	observed	GitHub 공식 usage 및 CI run 보고서	공식 청구 기간의 확인된 통화별 금액; 기존 구독/전기료 제외 또는 별도	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+pc_compute_01	PC_COMPUTE	온라인 작업자 수	count	observed_or_derived	PC Bridge 실제 telemetry	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+pc_compute_02	PC_COMPUTE	PC 활성 프로세스 수	count	observed_or_derived	PC Bridge 실제 telemetry	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+pc_compute_03	PC_COMPUTE	PC 대기 작업 수	count	observed_or_derived	PC Bridge 실제 telemetry	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+pc_compute_04	PC_COMPUTE	CPU 사용률(%)	%	observed_or_derived	PC Bridge 실제 telemetry	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+pc_compute_05	PC_COMPUTE	RAM 사용량(bytes)	bytes	observed_or_derived	PC Bridge 실제 telemetry	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+pc_compute_06	PC_COMPUTE	RAM 여유량(bytes)	bytes	observed_or_derived	PC Bridge 실제 telemetry	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+pc_compute_07	PC_COMPUTE	GPU 사용률(%)	%	observed_or_derived	PC Bridge 실제 telemetry	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+pc_compute_08	PC_COMPUTE	VRAM 사용량(bytes)	bytes	observed_or_derived	PC Bridge 실제 telemetry	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+pc_compute_09	PC_COMPUTE	CPU 온도(°C)	°C	observed_or_derived	PC Bridge 실제 telemetry	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+pc_compute_10	PC_COMPUTE	GPU 온도(°C)	°C	observed_or_derived	PC Bridge 실제 telemetry	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+pc_compute_11	PC_COMPUTE	SSD 여유량(bytes)	bytes	observed_or_derived	PC Bridge 실제 telemetry	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+pc_compute_12	PC_COMPUTE	HDD 01 여유량(bytes)	bytes	observed_or_derived	PC Bridge 실제 telemetry	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+pc_compute_13	PC_COMPUTE	HDD 02 여유량(bytes)	bytes	observed_or_derived	PC Bridge 실제 telemetry	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+pc_compute_14	PC_COMPUTE	디스크 읽기 속도(bytes/s)	bytes/s	observed_or_derived	PC Bridge 실제 telemetry	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+pc_compute_15	PC_COMPUTE	디스크 쓰기 속도(bytes/s)	bytes/s	observed_or_derived	PC Bridge 실제 telemetry	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+data_memory_01	DATA_MEMORY	논리 객체 수	count	observed_or_derived	객체 manifest·동기화·기억·백업 DB	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+data_memory_02	DATA_MEMORY	논리 저장량(bytes)	bytes	observed_or_derived	객체 manifest·동기화·기억·백업 DB	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+data_memory_03	DATA_MEMORY	물리 저장량(bytes)	bytes	observed_or_derived	객체 manifest·동기화·기억·백업 DB	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+data_memory_04	DATA_MEMORY	복제본 저장량(bytes)	bytes	observed_or_derived	객체 manifest·동기화·기억·백업 DB	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+data_memory_05	DATA_MEMORY	중복 절감량(bytes)	bytes	observed_or_derived	객체 manifest·동기화·기억·백업 DB	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+data_memory_06	DATA_MEMORY	압축 절감량(bytes)	bytes	observed_or_derived	객체 manifest·동기화·기억·백업 DB	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+data_memory_07	DATA_MEMORY	동기화 대기 수	count	observed_or_derived	객체 manifest·동기화·기억·백업 DB	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+data_memory_08	DATA_MEMORY	동기화 실패 수	count	observed_or_derived	객체 manifest·동기화·기억·백업 DB	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+data_memory_09	DATA_MEMORY	충돌 미해결 수	count	observed_or_derived	객체 manifest·동기화·기억·백업 DB	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+data_memory_10	DATA_MEMORY	공동 기억 수	count	observed_or_derived	객체 manifest·동기화·기억·백업 DB	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+data_memory_11	DATA_MEMORY	검증 기억 수	count	observed_or_derived	객체 manifest·동기화·기억·백업 DB	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+data_memory_12	DATA_MEMORY	충돌 기억 수	count	observed_or_derived	객체 manifest·동기화·기억·백업 DB	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+data_memory_13	DATA_MEMORY	정상 백업 수	count	observed_or_derived	객체 manifest·동기화·기억·백업 DB	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+data_memory_14	DATA_MEMORY	복원 성공 수	count	observed_or_derived	객체 manifest·동기화·기억·백업 DB	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+data_memory_15	DATA_MEMORY	무결성 실패 수	count	observed_or_derived	객체 manifest·동기화·기억·백업 DB	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+security_budget_01	SECURITY_BUDGET	권한 허용 요청 수	count	observed_or_derived	정책 결정·승인·감사 및 공식 과금 관측	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+security_budget_02	SECURITY_BUDGET	권한 차단 요청 수	count	observed_or_derived	정책 결정·승인·감사 및 공식 과금 관측	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+security_budget_03	SECURITY_BUDGET	위험도 R3 요청 수	count	observed_or_derived	정책 결정·승인·감사 및 공식 과금 관측	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+security_budget_04	SECURITY_BUDGET	위험도 R4 요청 수	count	observed_or_derived	정책 결정·승인·감사 및 공식 과금 관측	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+security_budget_05	SECURITY_BUDGET	위험도 R5 요청 수	count	observed_or_derived	정책 결정·승인·감사 및 공식 과금 관측	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+security_budget_06	SECURITY_BUDGET	승인 대기 수	count	observed_or_derived	정책 결정·승인·감사 및 공식 과금 관측	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+security_budget_07	SECURITY_BUDGET	승인 거절 수	count	observed_or_derived	정책 결정·승인·감사 및 공식 과금 관측	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+security_budget_08	SECURITY_BUDGET	철회 자격 증명 수	count	observed_or_derived	정책 결정·승인·감사 및 공식 과금 관측	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+security_budget_09	SECURITY_BUDGET	미해결 사고 수	count	observed_or_derived	정책 결정·승인·감사 및 공식 과금 관측	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+security_budget_10	SECURITY_BUDGET	격리 작업 수	count	observed_or_derived	정책 결정·승인·감사 및 공식 과금 관측	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+security_budget_11	SECURITY_BUDGET	긴급 중지 요청 수	count	observed_or_derived	정책 결정·승인·감사 및 공식 과금 관측	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+security_budget_12	SECURITY_BUDGET	중지 미확인 수	count	observed_or_derived	정책 결정·승인·감사 및 공식 과금 관측	최신 유효 스냅샷 또는 상태 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+security_budget_13	SECURITY_BUDGET	예산 차단 수	count	observed_or_derived	정책 결정·승인·감사 및 공식 과금 관측	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+security_budget_14	SECURITY_BUDGET	자체 자원 예약량(자원별 단위)	자원별 단위	observed_or_derived	정책 결정·승인·감사 및 공식 과금 관측	기간 내 실제 이벤트 중복 제거 후 집계	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
+security_budget_15	SECURITY_BUDGET	추가 클라우드 비용(통화)	통화	observed	정책 결정·승인·감사 및 공식 과금 관측	공식 청구 기간의 확인된 통화별 금액; 기존 구독/전기료 제외 또는 별도	UNKNOWN / stale 시 마지막 관측 시각 표시	PLANNED
