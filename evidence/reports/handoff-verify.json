@@ -2,10 +2,10 @@
   "test": "RELEASE-010 handoff integrity",
   "ok": true,
   "zip": "AI_WORKSTATION_SOURCE_AND_EVIDENCE.zip",
-  "zip_sha256": "712833c4f1683dba6f30742a97c8e2a21137877c1025637f94120a3b50193d40",
-  "zip_bytes": 56943118,
-  "source_commit": "7b11010db0eaf3a0caac2b9f935b268b60c0247a",
-  "files_checked": 380,
+  "zip_sha256": "099015820516c3ab2956bc7c1c566d146ad15cb0670d5f752be2c00af1c66f21",
+  "zip_bytes": 56945843,
+  "source_commit": "02a833366e9ef5ea22e73be5fe284bcbad8c6d29",
+  "files_checked": 382,
   "mismatches": [],
   "unlisted": [],
   "secret_findings": 0,
@@ -68,5 +68,5 @@
   ],
   "artifacts_not_included": [],
   "note": "This report describes the ZIP produced by the run that wrote it. The copy inside a ZIP is from the previous packaging run.",
-  "generated_at": "2026-11-27T14:56:55.526Z"
+  "generated_at": "2026-11-27T14:57:08.283Z"
 }
