@@ -1,0 +1,762 @@
+{
+  "test": "UI-013",
+  "ok": false,
+  "minutes": 30,
+  "started_at": "2026-11-27T10:43:12.637Z",
+  "finished_at": "2026-11-27T11:13:17.390Z",
+  "environment": "headless Chromium (Playwright) + wrangler dev --local (workerd) on Linux container; not a real device",
+  "messages_sent": 891,
+  "load_errors": 45,
+  "load_errors_sample": [
+    "POST /v1/tasks 401 {\"request_id\":\"req_ky28gjh7dhkt7rdpr8eh\",\"error\":{\"code\":\"TOKEN_EXPIRED\",\"message\":\"토큰이 만료되었습니다. 갱신하세요.\",\"retryable\":false,\"details\":{}}}",
+    "POST /v1/tasks 401 {\"request_id\":\"req_qaj5j5hbkp273xmq8a5p\",\"error\":{\"code\":\"TOKEN_EXPIRED\",\"message\":\"토큰이 만료되었습니다. 갱신하세요.\",\"retryable\":false,\"details\":{}}}",
+    "POST /v1/tasks 401 {\"request_id\":\"req_gy9hhsc38s0t9qv8p91j\",\"error\":{\"code\":\"TOKEN_EXPIRED\",\"message\":\"토큰이 만료되었습니다. 갱신하세요.\",\"retryable\":false,\"details\":{}}}",
+    "POST /v1/tasks 401 {\"request_id\":\"req_na4cq10s44zrt0dfexgq\",\"error\":{\"code\":\"TOKEN_EXPIRED\",\"message\":\"토큰이 만료되었습니다. 갱신하세요.\",\"retryable\":false,\"details\":{}}}",
+    "POST /v1/tasks 401 {\"request_id\":\"req_8jrgd7h4wz9zs16vszk3\",\"error\":{\"code\":\"TOKEN_EXPIRED\",\"message\":\"토큰이 만료되었습니다. 갱신하세요.\",\"retryable\":false,\"details\":{}}}",
+    "POST /v1/tasks 401 {\"request_id\":\"req_cm51zcszgv6kgpkrp821\",\"error\":{\"code\":\"TOKEN_EXPIRED\",\"message\":\"토큰이 만료되었습니다. 갱신하세요.\",\"retryable\":false,\"details\":{}}}",
+    "POST /v1/tasks 401 {\"request_id\":\"req_sc5m75rskcgxn4hwnef2\",\"error\":{\"code\":\"TOKEN_EXPIRED\",\"message\":\"토큰이 만료되었습니다. 갱신하세요.\",\"retryable\":false,\"details\":{}}}",
+    "POST /v1/tasks 401 {\"request_id\":\"req_e43r4a1qdd30whggae7r\",\"error\":{\"code\":\"TOKEN_EXPIRED\",\"message\":\"토큰이 만료되었습니다. 갱신하세요.\",\"retryable\":false,\"details\":{}}}",
+    "POST /v1/tasks 401 {\"request_id\":\"req_65kdawksz0sw47pdrnp3\",\"error\":{\"code\":\"TOKEN_EXPIRED\",\"message\":\"토큰이 만료되었습니다. 갱신하세요.\",\"retryable\":false,\"details\":{}}}",
+    "POST /v1/tasks 401 {\"request_id\":\"req_vbd6dt4zj2wqwewhmtzf\",\"error\":{\"code\":\"TOKEN_EXPIRED\",\"message\":\"토큰이 만료되었습니다. 갱신하세요.\",\"retryable\":false,\"details\":{}}}"
+  ],
+  "heap_growth_mb_messenger": 1.27,
+  "node_growth_messenger": 776,
+  "realtime_connected_ratio": 1,
+  "checks": {
+    "duration_ok": true,
+    "no_page_errors": true,
+    "heap_growth_under_50mb": true,
+    "dom_nodes_bounded": true,
+    "realtime_connected_ratio_ge_0_95": true,
+    "final_realtime_delivery": true,
+    "load_errors_zero": false,
+    "every_disconnect_recovered_within_30s": true
+  },
+  "errors": [],
+  "realtime_disconnect_episodes": [],
+  "realtime_transitions": 2,
+  "server_log": "evidence/reports/ui-soak-server.log",
+  "server_error_lines": [],
+  "samples": [
+    {
+      "t_s": 25,
+      "screen": "messenger",
+      "heap_mb": 3.98,
+      "nodes": 644,
+      "listeners": 239,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 13
+    },
+    {
+      "t_s": 50,
+      "screen": "home",
+      "heap_mb": 4.1,
+      "nodes": 594,
+      "listeners": 226,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 25
+    },
+    {
+      "t_s": 75,
+      "screen": "tasks",
+      "heap_mb": 4.12,
+      "nodes": 395,
+      "listeners": 229,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 38
+    },
+    {
+      "t_s": 100,
+      "screen": "analytics",
+      "heap_mb": 4.48,
+      "nodes": 883,
+      "listeners": 248,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 50
+    },
+    {
+      "t_s": 125,
+      "screen": "live",
+      "heap_mb": 4.77,
+      "nodes": 1427,
+      "listeners": 223,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 63
+    },
+    {
+      "t_s": 150,
+      "screen": "office",
+      "heap_mb": 4.48,
+      "nodes": 417,
+      "listeners": 232,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 75
+    },
+    {
+      "t_s": 175,
+      "screen": "connections",
+      "heap_mb": 4.46,
+      "nodes": 378,
+      "listeners": 223,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 87
+    },
+    {
+      "t_s": 200,
+      "screen": "messenger",
+      "heap_mb": 5.46,
+      "nodes": 1958,
+      "listeners": 300,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 100
+    },
+    {
+      "t_s": 225,
+      "screen": "messenger",
+      "heap_mb": 5.59,
+      "nodes": 2220,
+      "listeners": 312,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 112
+    },
+    {
+      "t_s": 250,
+      "screen": "home",
+      "heap_mb": 4.76,
+      "nodes": 601,
+      "listeners": 226,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 124
+    },
+    {
+      "t_s": 275,
+      "screen": "tasks",
+      "heap_mb": 4.79,
+      "nodes": 573,
+      "listeners": 239,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 137
+    },
+    {
+      "t_s": 300,
+      "screen": "analytics",
+      "heap_mb": 4.98,
+      "nodes": 883,
+      "listeners": 248,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 149
+    },
+    {
+      "t_s": 325,
+      "screen": "live",
+      "heap_mb": 5.48,
+      "nodes": 2577,
+      "listeners": 223,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 161
+    },
+    {
+      "t_s": 351,
+      "screen": "office",
+      "heap_mb": 4.79,
+      "nodes": 417,
+      "listeners": 232,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 174
+    },
+    {
+      "t_s": 376,
+      "screen": "connections",
+      "heap_mb": 4.78,
+      "nodes": 378,
+      "listeners": 223,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 186
+    },
+    {
+      "t_s": 401,
+      "screen": "messenger",
+      "heap_mb": 5.66,
+      "nodes": 1934,
+      "listeners": 299,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 198
+    },
+    {
+      "t_s": 426,
+      "screen": "messenger",
+      "heap_mb": 5.8,
+      "nodes": 2220,
+      "listeners": 312,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 211
+    },
+    {
+      "t_s": 451,
+      "screen": "home",
+      "heap_mb": 4.93,
+      "nodes": 601,
+      "listeners": 226,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 223
+    },
+    {
+      "t_s": 476,
+      "screen": "tasks",
+      "heap_mb": 5.01,
+      "nodes": 753,
+      "listeners": 249,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 235
+    },
+    {
+      "t_s": 501,
+      "screen": "analytics",
+      "heap_mb": 5.11,
+      "nodes": 883,
+      "listeners": 248,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 248
+    },
+    {
+      "t_s": 526,
+      "screen": "live",
+      "heap_mb": 5.67,
+      "nodes": 2577,
+      "listeners": 223,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 260
+    },
+    {
+      "t_s": 551,
+      "screen": "office",
+      "heap_mb": 4.92,
+      "nodes": 417,
+      "listeners": 232,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 273
+    },
+    {
+      "t_s": 576,
+      "screen": "connections",
+      "heap_mb": 4.88,
+      "nodes": 378,
+      "listeners": 223,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 285
+    },
+    {
+      "t_s": 601,
+      "screen": "messenger",
+      "heap_mb": 5.73,
+      "nodes": 1934,
+      "listeners": 299,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 297
+    },
+    {
+      "t_s": 626,
+      "screen": "messenger",
+      "heap_mb": 5.95,
+      "nodes": 2222,
+      "listeners": 348,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 310
+    },
+    {
+      "t_s": 651,
+      "screen": "home",
+      "heap_mb": 5.03,
+      "nodes": 601,
+      "listeners": 226,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 322
+    },
+    {
+      "t_s": 676,
+      "screen": "tasks",
+      "heap_mb": 5.26,
+      "nodes": 933,
+      "listeners": 259,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 334
+    },
+    {
+      "t_s": 701,
+      "screen": "analytics",
+      "heap_mb": 5.25,
+      "nodes": 883,
+      "listeners": 248,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 347
+    },
+    {
+      "t_s": 726,
+      "screen": "live",
+      "heap_mb": 5.81,
+      "nodes": 2577,
+      "listeners": 223,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 359
+    },
+    {
+      "t_s": 751,
+      "screen": "office",
+      "heap_mb": 5.05,
+      "nodes": 417,
+      "listeners": 232,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 371
+    },
+    {
+      "t_s": 776,
+      "screen": "connections",
+      "heap_mb": 5.02,
+      "nodes": 378,
+      "listeners": 223,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 384
+    },
+    {
+      "t_s": 801,
+      "screen": "messenger",
+      "heap_mb": 5.86,
+      "nodes": 1934,
+      "listeners": 299,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 396
+    },
+    {
+      "t_s": 826,
+      "screen": "messenger",
+      "heap_mb": 6.03,
+      "nodes": 2198,
+      "listeners": 311,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 408
+    },
+    {
+      "t_s": 851,
+      "screen": "home",
+      "heap_mb": 5.16,
+      "nodes": 601,
+      "listeners": 226,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 421
+    },
+    {
+      "t_s": 876,
+      "screen": "tasks",
+      "heap_mb": 5.42,
+      "nodes": 1113,
+      "listeners": 269,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 433
+    },
+    {
+      "t_s": 901,
+      "screen": "analytics",
+      "heap_mb": 5.35,
+      "nodes": 883,
+      "listeners": 248,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 445
+    },
+    {
+      "t_s": 926,
+      "screen": "live",
+      "heap_mb": 5.89,
+      "nodes": 2577,
+      "listeners": 223,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 458
+    },
+    {
+      "t_s": 951,
+      "screen": "office",
+      "heap_mb": 5.11,
+      "nodes": 417,
+      "listeners": 232,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 470
+    },
+    {
+      "t_s": 976,
+      "screen": "connections",
+      "heap_mb": 5.09,
+      "nodes": 378,
+      "listeners": 223,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 483
+    },
+    {
+      "t_s": 1001,
+      "screen": "messenger",
+      "heap_mb": 5.86,
+      "nodes": 1934,
+      "listeners": 299,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 495
+    },
+    {
+      "t_s": 1027,
+      "screen": "messenger",
+      "heap_mb": 6,
+      "nodes": 2198,
+      "listeners": 311,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 507
+    },
+    {
+      "t_s": 1052,
+      "screen": "home",
+      "heap_mb": 5.16,
+      "nodes": 609,
+      "listeners": 226,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 520
+    },
+    {
+      "t_s": 1077,
+      "screen": "tasks",
+      "heap_mb": 5.36,
+      "nodes": 1131,
+      "listeners": 270,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 532
+    },
+    {
+      "t_s": 1102,
+      "screen": "analytics",
+      "heap_mb": 5.31,
+      "nodes": 883,
+      "listeners": 248,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 544
+    },
+    {
+      "t_s": 1127,
+      "screen": "live",
+      "heap_mb": 5.86,
+      "nodes": 2577,
+      "listeners": 223,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 557
+    },
+    {
+      "t_s": 1152,
+      "screen": "office",
+      "heap_mb": 5.09,
+      "nodes": 417,
+      "listeners": 232,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 569
+    },
+    {
+      "t_s": 1177,
+      "screen": "connections",
+      "heap_mb": 5.03,
+      "nodes": 378,
+      "listeners": 223,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 581
+    },
+    {
+      "t_s": 1202,
+      "screen": "messenger",
+      "heap_mb": 5.88,
+      "nodes": 1956,
+      "listeners": 300,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 594
+    },
+    {
+      "t_s": 1227,
+      "screen": "messenger",
+      "heap_mb": 6.03,
+      "nodes": 2220,
+      "listeners": 312,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 606
+    },
+    {
+      "t_s": 1252,
+      "screen": "home",
+      "heap_mb": 5.18,
+      "nodes": 609,
+      "listeners": 226,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 619
+    },
+    {
+      "t_s": 1277,
+      "screen": "tasks",
+      "heap_mb": 5.37,
+      "nodes": 1131,
+      "listeners": 270,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 631
+    },
+    {
+      "t_s": 1302,
+      "screen": "analytics",
+      "heap_mb": 5.32,
+      "nodes": 883,
+      "listeners": 248,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 643
+    },
+    {
+      "t_s": 1327,
+      "screen": "live",
+      "heap_mb": 6,
+      "nodes": 2577,
+      "listeners": 223,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 656
+    },
+    {
+      "t_s": 1352,
+      "screen": "office",
+      "heap_mb": 5.1,
+      "nodes": 417,
+      "listeners": 232,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 668
+    },
+    {
+      "t_s": 1377,
+      "screen": "connections",
+      "heap_mb": 5.04,
+      "nodes": 378,
+      "listeners": 223,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 680
+    },
+    {
+      "t_s": 1402,
+      "screen": "messenger",
+      "heap_mb": 5.89,
+      "nodes": 1956,
+      "listeners": 300,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 693
+    },
+    {
+      "t_s": 1427,
+      "screen": "messenger",
+      "heap_mb": 6.04,
+      "nodes": 2220,
+      "listeners": 312,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 705
+    },
+    {
+      "t_s": 1452,
+      "screen": "home",
+      "heap_mb": 5.19,
+      "nodes": 609,
+      "listeners": 226,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 717
+    },
+    {
+      "t_s": 1477,
+      "screen": "tasks",
+      "heap_mb": 5.39,
+      "nodes": 1131,
+      "listeners": 270,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 730
+    },
+    {
+      "t_s": 1502,
+      "screen": "analytics",
+      "heap_mb": 5.33,
+      "nodes": 883,
+      "listeners": 248,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 742
+    },
+    {
+      "t_s": 1527,
+      "screen": "live",
+      "heap_mb": 5.91,
+      "nodes": 2577,
+      "listeners": 223,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 755
+    },
+    {
+      "t_s": 1552,
+      "screen": "office",
+      "heap_mb": 5.09,
+      "nodes": 417,
+      "listeners": 232,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 767
+    },
+    {
+      "t_s": 1577,
+      "screen": "connections",
+      "heap_mb": 5.06,
+      "nodes": 378,
+      "listeners": 223,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 779
+    },
+    {
+      "t_s": 1602,
+      "screen": "messenger",
+      "heap_mb": 5.91,
+      "nodes": 1956,
+      "listeners": 300,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 792
+    },
+    {
+      "t_s": 1627,
+      "screen": "messenger",
+      "heap_mb": 6.06,
+      "nodes": 2220,
+      "listeners": 312,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 804
+    },
+    {
+      "t_s": 1652,
+      "screen": "home",
+      "heap_mb": 5.2,
+      "nodes": 609,
+      "listeners": 226,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 816
+    },
+    {
+      "t_s": 1678,
+      "screen": "tasks",
+      "heap_mb": 5.4,
+      "nodes": 1131,
+      "listeners": 270,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 829
+    },
+    {
+      "t_s": 1703,
+      "screen": "analytics",
+      "heap_mb": 5.33,
+      "nodes": 883,
+      "listeners": 248,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 841
+    },
+    {
+      "t_s": 1728,
+      "screen": "live",
+      "heap_mb": 5.93,
+      "nodes": 2577,
+      "listeners": 223,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 853
+    },
+    {
+      "t_s": 1753,
+      "screen": "office",
+      "heap_mb": 5.12,
+      "nodes": 417,
+      "listeners": 232,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 866
+    },
+    {
+      "t_s": 1778,
+      "screen": "connections",
+      "heap_mb": 5.09,
+      "nodes": 378,
+      "listeners": 223,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 878
+    },
+    {
+      "t_s": 1803,
+      "screen": "messenger",
+      "heap_mb": 5.93,
+      "nodes": 1934,
+      "listeners": 299,
+      "documents": 2,
+      "realtime": "실시간 연결",
+      "sent": 890
+    }
+  ]
+}

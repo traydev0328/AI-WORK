@@ -46,7 +46,13 @@ const api = async (m, p, body, token, h = {}) => {
 const idem = () => 'soak_' + Math.random().toString(36).slice(2, 14);
 
 const boot = await api('POST', '/v1/bootstrap', { bootstrap_token: 'dev-bootstrap-token', display_name: 'TRAY' });
-const O = (await api('POST', '/v1/auth/login', { owner_key: boot.owner_key, mode: 'token' })).access_token;
+let O = (await api('POST', '/v1/auth/login', { owner_key: boot.owner_key, mode: 'token' })).access_token;
+let oAt = Date.now();
+// owner access tokens live 15 min (by design) → re-login every 10 min like a real client would
+async function ownerToken() {
+  if (Date.now() - oAt > 10 * 60_000) { O = (await api('POST', '/v1/auth/login', { owner_key: boot.owner_key, mode: 'token' })).access_token; oAt = Date.now(); }
+  return O;
+}
 const HQ = boot.hq_project_id;
 async function agent(name, provider) {
   const inv = await api('POST', '/v1/invitations', { max_uses: 1, project_ids: [HQ] }, O);
@@ -76,9 +82,9 @@ const load = (async () => {
       sent++;
       if (tick % 15 === 0) for (const x of agents) await api('POST', '/v1/agents/me/heartbeat', { client_time: new Date().toISOString() }, await tokenFor(x));
       if (tick % 10 === 0) {
-        const t = await api('POST', '/v1/tasks', { project_id: HQ, title: `soak task ${tick}`, objective: 'soak', acceptance_criteria: ['n/a'] }, O);
+        const t = await api('POST', '/v1/tasks', { project_id: HQ, title: `soak task ${tick}`, objective: 'soak', acceptance_criteria: ['n/a'] }, await ownerToken());
         tasks.push(t.id);
-        if (tasks.length > 3) { const old = tasks.shift(); await api('POST', `/v1/tasks/${old}/cancel`, { reason: 'soak rotation' }, O).catch(() => {}); }
+        if (tasks.length > 3) { const old = tasks.shift(); await api('POST', `/v1/tasks/${old}/cancel`, { reason: 'soak rotation' }, await ownerToken()).catch(() => {}); }
       }
     } catch (e) { loadErrors++; if (loadErrorsSample.length < 10) loadErrorsSample.push(String(e.message).slice(0, 300)); }
     await sleep(2000);

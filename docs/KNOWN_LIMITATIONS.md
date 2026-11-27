@@ -44,7 +44,7 @@
 | PC | PC-008, PC-011 | 네트워크 단절 종단 시나리오·물리 디스크 분리 미실행 | 실기기 |
 | 성능 | UI-012 | 헤드리스 Chromium + localhost 측정값만 존재. 120/165 FPS, 실기기, 운영 LCP **미측정** | 실기기 측정 |
 | 모바일 | UI-005 | 뷰포트 에뮬레이션만. Galaxy S23 Ultra 실기기·발열·배터리 **미측정** | 실기기 |
-| 장시간 | UI-013 | 헤드리스 Chromium 30분 soak(`evidence/reports/ui-soak.json`)만. 실기기·운영 아님 | 실기기 30분 이상 |
+| 장시간 | UI-013 | 30분 soak 1회 실행(`evidence/reports/ui-soak-run1-harness-bug.json`): 힙 증가 1.3MB, DOM 상한 유지, 실시간 끊김 0회, 페이지 오류 0건. 단 테스트 하네스가 소유자 토큰(15분 만료)을 갱신하지 않아 부하 요청 45건이 정상 거절되어 **판정 FAIL로 기록**. 하네스 수정 후 재실행은 **미실행** | `SOAK_MINUTES=30 node tests/e2e/ui-soak.mjs` 재실행 |
 
 ## 3. 운영 한도 및 수치 (측정 조건 명시)
 
