@@ -13,7 +13,7 @@ RequestExecutionLevel admin          ; needed for Program Files + firewall rule.
   !define OUTFILE "..\dist\TRAY_Control_Deck_Setup.exe"
 !endif
 !define PRODUCT "TRAY Control Deck"
-!define VERSION "1.0.0"
+!define VERSION "1.1.0"
 !define PUBLISHER "TRAY"
 !define UNINSTKEY "Software\Microsoft\Windows\CurrentVersion\Uninstall\TRAYControlDeck"
 !define RUNKEY "Software\Microsoft\Windows\CurrentVersion\Run"
@@ -24,7 +24,7 @@ OutFile "${OUTFILE}"
 InstallDir "$PROGRAMFILES64\TRAY Control Deck"
 InstallDirRegKey HKLM "${UNINSTKEY}" "InstallLocation"
 BrandingText "TRAY Control Deck ${VERSION}"
-VIProductVersion "1.0.0.0"
+VIProductVersion "1.1.0.0"
 VIAddVersionKey "ProductName" "${PRODUCT}"
 VIAddVersionKey "FileDescription" "TRAY Control Deck Setup"
 VIAddVersionKey "FileVersion" "${VERSION}"
@@ -44,9 +44,16 @@ VIAddVersionKey "LegalCopyright" "TRAY"
 !define MUI_HEADERIMAGE_BITMAP "..\assets\icons\installer-header.bmp"
 !define MUI_HEADERIMAGE_RIGHT
 !define MUI_ABORTWARNING
+; dark welcome/finish pages that match the side artwork and the HTML Studio
+!define MUI_BGCOLOR "0B0F1A"
+!define MUI_TEXTCOLOR "EEF2FB"
+!define MUI_INSTFILESPAGE_COLORS "C9D3EA 0B0F1A"
+!define MUI_INSTFILESPAGE_PROGRESSBAR "smooth"
 !define MUI_COMPONENTSPAGE_SMALLDESC
-!define MUI_WELCOMEPAGE_TITLE "TRAY Control Deck 설치"
-!define MUI_WELCOMEPAGE_TEXT "Windows PC를 Android 태블릿 스트림덱·실시간 모니터로 조작하는 TRAY Control Deck을 설치합니다.$\r$\n$\r$\n• Control Deck Engine (트레이 상주, 일반 사용자 권한)$\r$\n• Control Deck Studio (조작대 편집기)$\r$\n$\r$\n외부 서버·회원가입 없이 같은 Wi-Fi/LAN에서 직접 연결합니다.$\r$\n$\r$\n이 설치 파일은 코드 서명되지 않은 개인용 빌드일 수 있으며, Windows SmartScreen 경고가 표시될 수 있습니다. 배포처의 SHA256SUMS.txt로 파일을 확인해 주세요."
+!define MUI_WELCOMEPAGE_TITLE "TRAY Control Deck ${VERSION} 설치"
+!define MUI_WELCOMEPAGE_TEXT "Windows PC를 Android 태블릿 스트림덱·실시간 모니터로 조작하는 TRAY Control Deck을 설치합니다.$\r$\n$\r$\n• Control Deck Engine (트레이 상주, 일반 사용자 권한)$\r$\n• Control Deck Studio (새 HTML 디자인 · 애니메이션 조작대 편집기)$\r$\n$\r$\n외부 서버·회원가입 없이 같은 Wi-Fi/LAN에서 직접 연결합니다.$\r$\n$\r$\n이 설치 파일은 코드 서명되지 않은 개인용 빌드일 수 있으며, Windows SmartScreen 경고가 표시될 수 있습니다. 배포처의 SHA256SUMS.txt로 파일을 확인해 주세요."
+!define MUI_FINISHPAGE_TITLE "설치가 완료되었습니다"
+!define MUI_FINISHPAGE_TEXT "태블릿에 TRAY Control Deck 앱(APK)을 설치한 뒤, Studio의 '연결 · 기기'에서 QR 코드로 한 번만 연결하면 다음부터 자동으로 이어집니다.$\r$\n$\r$\nStudio 화면은 Windows에 기본 포함된 WebView2로 표시됩니다. WebView2가 없는 PC에서는 기존(클래식) 화면으로 자동 실행됩니다."
 !define MUI_FINISHPAGE_RUN
 !define MUI_FINISHPAGE_RUN_TEXT "TRAY Control Deck Studio 실행"
 !define MUI_FINISHPAGE_RUN_FUNCTION LaunchStudio
@@ -195,6 +202,13 @@ Section /o "un.사용자 데이터 삭제 (프로필·백업·기기 인증·센
   SetShellVarContext current
   MessageBox MB_YESNO|MB_ICONEXCLAMATION "조작대 프로필, 백업, 페어링 정보, 센서 기록을 모두 삭제합니다. 되돌릴 수 없습니다. 계속할까요?" IDNO +2
   RMDir /r "$LOCALAPPDATA\TRAY\ControlDeck"
+SectionEnd
+
+Section "-un.Studio 화면 캐시" UnSecCache
+  ; WebView2 browser cache of the HTML Studio (no user data; recreated on next start)
+  SetShellVarContext current
+  RMDir /r "$LOCALAPPDATA\TRAY Control Deck\Studio"
+  RMDir "$LOCALAPPDATA\TRAY Control Deck"
 SectionEnd
 
 !insertmacro MUI_UNFUNCTION_DESCRIPTION_BEGIN

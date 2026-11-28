@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; media-src 'self' blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'">
+<title>TRAY Control Deck</title>
+<link rel="stylesheet" href="app.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+<section id="splash" class="screen">
+  <div class="logo"><b></b><b></b><b></b><b></b></div>
+  <div class="brand"><h1>TRAY CONTROL DECK</h1><p>WIRELESS · STREAM DECK · MONITOR</p></div>
+  <div class="loader"></div>
+</section>
+<section id="pair" class="screen hidden"></section>
+<section id="deck" class="screen hidden"></section>
+<section id="ambient" class="screen hidden"></section>
+<div id="overlay"></div>
+<div id="toasts" role="status" aria-live="polite"></div>
+</body>
+</html>

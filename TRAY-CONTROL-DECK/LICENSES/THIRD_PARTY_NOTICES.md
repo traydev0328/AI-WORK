@@ -8,6 +8,7 @@ TRAY Control Deck 1.0.0은 다음 오픈소스 구성요소를 포함하거나 �
 | 구성요소 | 버전 | 라이선스 | 용도 |
 |---|---|---|---|
 | .NET Runtime / ASP.NET Core / Windows Desktop (WPF, WinForms) | 10.0.15 | MIT | 실행 런타임(자체 포함), Kestrel HTTPS/WSS 서버, UI |
+| Microsoft.Web.WebView2 SDK (WebView2Loader 포함) | 1.0.4191.47 | BSD-3-Clause 형식 (아래 전문) | HTML Studio 화면 호스트. WebView2 런타임 자체는 Windows에 포함된 것을 사용하며 배포하지 않음 |
 | Microsoft.Data.Sqlite / SQLitePCLRaw / SQLite | 10.0.15 / 3.0.x / 3.x | MIT / Apache-2.0 / Public Domain | 로컬 데이터베이스 |
 | NAudio.Core / NAudio.Wasapi | 2.2.1 | MIT | Core Audio 볼륨·세션, WASAPI loopback 시각화 |
 | LibreHardwareMonitorLib (+ HidSharp, DiskInfoToolkit, RAMSPDToolkit) | 0.9.6 | MPL-2.0 (HidSharp: Apache-2.0) | CPU/보드/팬/저장장치 센서 (소스: https://github.com/LibreHardwareMonitor/LibreHardwareMonitor) |
@@ -23,10 +24,9 @@ NVIDIA NVML(nvml.dll)은 포함하지 않으며, 설치된 NVIDIA 드라이버�
 | 구성요소 | 라이선스 |
 |---|---|
 | Kotlin stdlib, kotlinx.coroutines, kotlinx.serialization | Apache-2.0 |
-| AndroidX (Core, Activity, Lifecycle, Compose UI/Foundation/Material3, CameraX, Media3/ExoPlayer) | Apache-2.0 |
+| AndroidX (Core, Activity, Lifecycle, Compose UI/Foundation, CameraX, WebKit/WebView 사용) | Apache-2.0 |
 | OkHttp / Okio | Apache-2.0 |
 | ZXing core | Apache-2.0 |
-| Coil (+ GIF, SVG) / AndroidSVG | Apache-2.0 |
 
 ## MIT License (PresentMon, NAudio, QRCoder, .NET 등 MIT 구성요소 공통 문구)
 
@@ -37,3 +37,36 @@ The above copyright notice and this permission notice shall be included in all c
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
 
 Apache-2.0 전문: https://www.apache.org/licenses/LICENSE-2.0 · MPL-2.0 전문: https://www.mozilla.org/MPL/2.0/
+
+
+## Microsoft WebView2 SDK License
+
+```
+Copyright (C) Microsoft Corporation. All rights reserved.
+
+Redistribution and use in source and binary forms, with or without
+modification, are permitted provided that the following conditions are
+met:
+
+   * Redistributions of source code must retain the above copyright
+notice, this list of conditions and the following disclaimer.
+   * Redistributions in binary form must reproduce the above
+copyright notice, this list of conditions and the following disclaimer
+in the documentation and/or other materials provided with the
+distribution.
+   * The name of Microsoft Corporation, or the names of its contributors 
+may not be used to endorse or promote products derived from this
+software without specific prior written permission.
+
+THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDERS AND CONTRIBUTORS
+"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
+LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
+A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
+OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
+LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
+DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
+THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
+(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
+OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
+```

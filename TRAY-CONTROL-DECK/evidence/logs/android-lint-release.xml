@@ -84,38 +84,6 @@
     <issue
         id="GradleDependency"
         severity="Warning"
-        message="A newer version of androidx.media3:media3-exoplayer than 1.8.0 is available: 1.11.1"
-        category="Correctness"
-        priority="4"
-        summary="Obsolete Gradle Dependency"
-        explanation="This detector looks for usages of libraries where the version you are using is not the current stable release. Using older versions is fine, and there are cases where you deliberately want to stick with an older version. However, you may simply not be aware that a more recent version is available, and that is what this lint check helps find."
-        errorLine1="    implementation(&quot;androidx.media3:media3-exoplayer:1.8.0&quot;)"
-        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="/home/user/AI-WORK/TRAY-CONTROL-DECK/android/app/build.gradle.kts"
-            line="75"
-            column="20"/>
-    </issue>
-
-    <issue
-        id="GradleDependency"
-        severity="Warning"
-        message="A newer version of androidx.media3:media3-ui than 1.8.0 is available: 1.11.1"
-        category="Correctness"
-        priority="4"
-        summary="Obsolete Gradle Dependency"
-        explanation="This detector looks for usages of libraries where the version you are using is not the current stable release. Using older versions is fine, and there are cases where you deliberately want to stick with an older version. However, you may simply not be aware that a more recent version is available, and that is what this lint check helps find."
-        errorLine1="    implementation(&quot;androidx.media3:media3-ui:1.8.0&quot;)"
-        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="/home/user/AI-WORK/TRAY-CONTROL-DECK/android/app/build.gradle.kts"
-            line="76"
-            column="20"/>
-    </issue>
-
-    <issue
-        id="GradleDependency"
-        severity="Warning"
         message="A newer version of androidx.camera:camera-camera2 than 1.5.1 is available: 1.7.0"
         category="Correctness"
         priority="4"
@@ -125,7 +93,7 @@
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="/home/user/AI-WORK/TRAY-CONTROL-DECK/android/app/build.gradle.kts"
-            line="77"
+            line="73"
             column="20"/>
     </issue>
 
@@ -141,7 +109,7 @@
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="/home/user/AI-WORK/TRAY-CONTROL-DECK/android/app/build.gradle.kts"
-            line="78"
+            line="74"
             column="20"/>
     </issue>
 
@@ -157,7 +125,7 @@
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="/home/user/AI-WORK/TRAY-CONTROL-DECK/android/app/build.gradle.kts"
-            line="79"
+            line="75"
             column="20"/>
     </issue>
 
@@ -173,7 +141,7 @@
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="/home/user/AI-WORK/TRAY-CONTROL-DECK/android/app/build.gradle.kts"
-            line="72"
+            line="70"
             column="20"/>
     </issue>
 
@@ -189,7 +157,7 @@
         errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="/home/user/AI-WORK/TRAY-CONTROL-DECK/android/app/build.gradle.kts"
-            line="74"
+            line="72"
             column="20"/>
     </issue>
 
@@ -205,7 +173,7 @@
         errorLine2="                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
         <location
             file="/home/user/AI-WORK/TRAY-CONTROL-DECK/android/app/build.gradle.kts"
-            line="85"
+            line="78"
             column="24"/>
     </issue>
 
@@ -225,22 +193,6 @@
             file="/home/user/AI-WORK/TRAY-CONTROL-DECK/android/app/src/main/java/com/tray/controldeck/net/PinnedTls.kt"
             line="20"
             column="7"/>
-    </issue>
-
-    <issue
-        id="ObsoleteSdkInt"
-        severity="Warning"
-        message="Unnecessary; `SDK_INT` is always >= 29"
-        category="Performance"
-        priority="6"
-        summary="Obsolete SDK_INT Version Check"
-        explanation="This check flags version checks that are not necessary, because the `minSdkVersion` (or surrounding known API level) is already at least as high as the version checked for.&#xA;&#xA;Similarly, it also looks for resources in `-vNN` folders, such as `values-v14` where the version qualifier is less than or equal to the `minSdkVersion`, where the contents should be merged into the best folder."
-        errorLine1="        if (Build.VERSION.SDK_INT >= 28) add(ImageDecoderDecoder.Factory()) else add(GifDecoder.Factory())"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="/home/user/AI-WORK/TRAY-CONTROL-DECK/android/app/src/main/java/com/tray/controldeck/ui/Media.kt"
-            line="48"
-            column="13"/>
     </issue>
 
     <issue
@@ -285,22 +237,6 @@
             file="/home/user/AI-WORK/TRAY-CONTROL-DECK/android/app/src/main/java/com/tray/controldeck/data/Stores.kt"
             line="102"
             column="33"/>
-    </issue>
-
-    <issue
-        id="UseOfNonLambdaOffsetOverload"
-        severity="Warning"
-        message="State backed values should use the lambda overload of Modifier.offset"
-        category="Performance"
-        priority="3"
-        summary="Modifier.offset{ } is preferred over Modifier.offset() for `State` backed arguments."
-        explanation="`Modifier.offset()` is recommended to be used with static arguments only to avoid unnecessary recompositions. `Modifier.offset{ }` is preferred in the cases where the arguments are backed by a `State`."
-        errorLine1="        Box(Modifier.fillMaxSize().offset(shift.first.dp, shift.second.dp).padding(40.dp)) {"
-        errorLine2="                                   ~~~~~~">
-        <location
-            file="/home/user/AI-WORK/TRAY-CONTROL-DECK/android/app/src/main/java/com/tray/controldeck/ui/Ambient.kt"
-            line="70"
-            column="36"/>
     </issue>
 
     <issue

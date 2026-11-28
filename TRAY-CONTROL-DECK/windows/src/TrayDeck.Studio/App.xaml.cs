@@ -31,7 +31,12 @@ public partial class App : Application
             ex.Handled = true;
         };
         base.OnStartup(e);
-        new MainWindow().Show();
+        // v1.1: HTML Studio on WebView2 (preinstalled on Windows 11). Classic WPF Studio stays as a working fallback
+        // when the WebView2 runtime is missing or when started with --classic.
+        bool classic = e.Args.Contains("--classic") || !WebStudioWindow.RuntimeAvailable();
+        Window w = classic ? new TrayDeck.Studio.MainWindow() : new WebStudioWindow();
+        MainWindow = w;
+        w.Show();
     }
 
     protected override void OnExit(ExitEventArgs e)

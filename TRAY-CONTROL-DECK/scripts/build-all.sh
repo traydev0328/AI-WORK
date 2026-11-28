@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Reproducible build used for v1.0.0 (Linux host). Produces dist/TRAY_Control_Deck_Setup.exe, dist/TRAY_Control_Deck.apk, dist/SHA256SUMS.txt
+# Reproducible build used for v1.1.0 (Linux host). Produces dist/TRAY_Control_Deck_Setup.exe, dist/TRAY_Control_Deck.apk, dist/SHA256SUMS.txt
 # Needs: .NET SDK 10, JDK 17+, Android SDK (platform 36, build-tools 36.0.0), NSIS 3 (makensis). Release signing: signing/keystore.properties (not in git).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"

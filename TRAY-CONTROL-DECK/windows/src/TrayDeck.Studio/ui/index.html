@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="ko" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://asset.traydeck.local; media-src https://asset.traydeck.local; font-src 'self'; connect-src 'none'; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>TRAY Control Deck Studio</title>
+<link rel="stylesheet" href="studio.css">
+</head>
+<body>
+<div class="bgfx" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="grain" aria-hidden="true"></div>
+
+<div id="app" class="app">
+  <aside class="rail">
+    <div class="brand">
+      <div class="mark"><b></b><b></b><b></b><b></b></div>
+      <div class="brand-t"><strong>TRAY</strong><span>CONTROL DECK STUDIO</span></div>
+    </div>
+    <nav id="nav" class="nav"><span class="nav-pill" aria-hidden="true"></span></nav>
+    <div class="rail-foot">
+      <div id="engineCard" class="engine-card">
+        <span class="dot"></span>
+        <div><strong id="engineTitle">엔진 연결 중…</strong><small id="engineSub">—</small></div>
+      </div>
+      <button id="themeBtn" class="icon-btn" title="밝은/어두운 화면 전환"></button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="top">
+      <div class="top-l">
+        <h2 id="profileName" class="pname">—</h2>
+        <span id="saveChip" class="chip">—</span>
+        <span id="linkChip" class="chip accent">태블릿: —</span>
+        <button id="issueChip" class="chip danger hidden"></button>
+      </div>
+      <div class="top-r">
+        <button id="undoBtn" class="btn ghost sm" title="실행 취소 (Ctrl+Z)"></button>
+        <button id="redoBtn" class="btn ghost sm" title="다시 실행 (Ctrl+Y)"></button>
+        <button id="applyBtn" class="btn primary" title="검증 후 새 revision을 만들어 태블릿에 전송 (Ctrl+S)"><span class="apply-t">태블릿에 적용</span></button>
+      </div>
+    </header>
+    <section id="view" class="view"></section>
+    <footer class="status"><span id="statusText">준비</span><span id="clockText" class="mono"></span></footer>
+  </main>
+</div>
+
+<div id="boot" class="boot">
+  <div class="boot-in">
+    <div class="mark big"><b></b><b></b><b></b><b></b></div>
+    <h1 class="shine">TRAY CONTROL DECK</h1>
+    <p>STUDIO</p>
+    <div class="orbit"><i></i><i></i><i></i></div>
+    <div id="bootMsg" class="boot-msg">엔진에 연결하는 중…</div>
+    <div id="bootSub" class="boot-sub">엔진이 실행 중이 아니면 자동으로 시작합니다.</div>
+    <button id="bootRetry" class="btn primary hidden">다시 시도</button>
+  </div>
+</div>
+
+<div id="modalRoot"></div>
+<div id="toasts" class="toasts"></div>
+<script type="module" src="main.js"></script>
+</body>
+</html>

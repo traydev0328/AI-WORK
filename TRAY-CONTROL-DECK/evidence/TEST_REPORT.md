@@ -1,4 +1,26 @@
-# TRAY Control Deck v1.0.0 — 테스트 보고서
+# TRAY Control Deck v1.1.0 — 테스트 보고서
+
+## v1.1.0 추가 검증 (2026-11-28, HTML UI 개편)
+- 시험 환경은 아래 v1.0.0과 동일한 Linux 컨테이너. **Windows PC·Android 실기기는 이번에도 없음.**
+
+| 항목 | 결과 | 근거 |
+|---|---|---|
+| .NET xUnit (Core·서버·E2E) | **57 / 57 통과** | `scripts/build-all.sh` 실행 로그 |
+| Android JVM 단위 테스트 / lint(release) | 10 / 10 통과 / 오류 0 | build-all.sh (`:app:testDebugUnitTest :app:lintRelease`) |
+| Android ↔ .NET 상호운용 (HTML UI 전환 후) | **1 / 1 통과** — `INTEROP OK` (페어링→동기화(영상 자산)→센서→명령→RTT→재연결) | `scripts/interop-test.sh` |
+| APK 서명·버전 | v1.0.0과 **같은 서명 키**(SHA-256 2bc15ad6…7abd), versionCode 2 / 1.1.0 → 덮어쓰기 업데이트 가능 | `apksigner verify --print-certs`, `aapt2 dump badging` |
+| APK 내 HTML UI 포함 / R8 후 JS 브리지 유지 | `assets/ui/{index.html,app.css,app.js,icons.js}` 포함, `DeckBridge.call` 보존 | `unzip -l`, R8 mapping |
+| Android HTML UI 렌더링 | Chromium(모의 데이터)에서 페어링·조작대(태블릿/폰)·오프라인·탭 피드백·설정 시트 렌더링, **JS 오류 0** | `evidence/ui-preview/*.png` |
+| Windows HTML Studio 렌더링 | Chromium(모의 호스트)에서 13개 화면 + 기기 승인 창 + 라이트 테마 렌더링, **JS 오류 0** | `evidence/studio-preview/*.png`, `windows/ui-preview/shoot.js` |
+| Studio publish 구성 | `ui/` 폴더·`WebView2Loader.dll`·`Microsoft.Web.WebView2.*.dll` 포함 확인 | `windows/out/app` 목록 |
+| 실기기 설치 | **부분 증거**: 사용자가 보낸 실제 기기 스크린샷에서 v1.0.0 APK가 설치·실행되어 페어링 화면이 표시됨을 확인 (T003 일부). v1.1.0 실기기 실행은 미검증 | 사용자 제공 스크린샷 |
+| WebView2 실제 동작(Windows) | **BLOCKED** — Windows 없음. 런타임이 없을 때의 클래식 화면 대체 경로는 코드로만 확인 | — |
+
+> 모의 데이터(`android/ui-preview/mock-bridge.js`, `windows/ui-preview/mock-host.js`)는 **스크린샷용**이며 배포물에 포함되지 않습니다. 실제 앱/Studio는 엔진의 실제 데이터만 표시합니다.
+
+---
+
+## v1.0.0 기준 보고서
 
 - 실행일: 2026-11-27 · 커밋: 이 보고서가 포함된 커밋 (브랜치 `ccr-02a02664-au3obe`)
 - 시험 환경: Linux 클라우드 컨테이너 (Ubuntu 24.04, x64 4 vCPU, 15 GiB), .NET SDK 10.0.404 / 런타임 10.0.15, OpenJDK 21, Android SDK 36 / build-tools 36.0.0, Gradle 8.14.3, NSIS 3

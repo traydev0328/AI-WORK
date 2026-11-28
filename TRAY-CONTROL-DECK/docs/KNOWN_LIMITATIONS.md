@@ -5,7 +5,7 @@
 ## 1. 검증 환경의 한계 (가장 중요)
 - 이 빌드는 **Linux 클라우드 컨테이너에서 개발·빌드**되었습니다. 실제 Windows 11 PC, 갤럭시 탭 S6 Lite, 공유기 환경에서 **실행해 보지 못했습니다.**
   - Windows 전용 코드(SendInput, Core Audio, GSMTC, PDH, NVML, LHM, DDC/CI, 전원, 트레이, WPF Studio, NSIS 설치)는 **컴파일만 검증**되었고 동작은 실기기에서 확인이 필요합니다.
-  - Android 앱은 KVM이 없어 에뮬레이터를 실행할 수 없었습니다. **APK 빌드·서명·lint(오류 0)·JVM 단위 테스트·실제 .NET 엔진과의 상호운용 테스트**는 통과했지만, 화면 렌더링·터치·카메라 QR·Media3 재생·NSD는 실기기 검증이 필요합니다.
+  - Android 앱은 KVM이 없어 에뮬레이터를 실행할 수 없었습니다. **APK 빌드·서명·lint(오류 0)·JVM 단위 테스트·실제 .NET 엔진과의 상호운용 테스트**는 통과했지만, 화면 렌더링·터치·카메라 QR·영상 재생·NSD는 실기기 검증이 필요합니다.
   - Wine으로 Windows 바이너리를 시험하려 했으나 이 컨테이너에서 Wine 자체가 비정상 종료(wineboot segfault)되어 **BLOCKED** 입니다.
 - 성능 수치(RTT 20ms, 60FPS, Engine CPU 2%/RAM 250MiB, 24시간 연속 사용)는 **측정되지 않았습니다.** 루프백(같은 컴퓨터) RTT ≈ 2.5ms는 LAN 성능이 아닙니다.
 
@@ -45,3 +45,10 @@
 - **APK는 개발자 릴리스 키로 서명** (디버그 키 아님). 키 파일과 비밀번호는 저장소에 포함되지 않으며, 동일 키를 보관해야 이후 업데이트가 가능합니다.
 - 페어링 후 인증은 TLS 공개키 고정(pin) + 기기 토큰(서버는 HMAC 해시만 저장)입니다. 상호 TLS(클라이언트 인증서)는 사용하지 않습니다.
 - 동시 연결은 최대 4세션(기기당 1세션)이며, 기본 지원은 PC 1대 + 태블릿 1대입니다.
+
+
+## v1.1.0 (HTML UI) 관련
+- **Android 플레이어 화면이 HTML(WebView)로 바뀌었습니다.** 영상 타일·배경 영상은 이제 기기의 Android System WebView `<video>`로 재생되므로, 지원 코덱은 WebView 버전에 따릅니다 (H.264/AAC MP4 권장). Media3/Coil 의존성은 제거되었습니다.
+- **Windows Studio 화면이 HTML(WebView2)로 바뀌었습니다.** Windows 11과 대부분의 Windows 10에는 WebView2 런타임이 기본 포함되어 있습니다. 런타임이 없으면 Studio는 자동으로 기존(클래식 WPF) 화면으로 실행되며, `TrayControlDeck.Studio.exe --classic`으로 강제할 수도 있습니다.
+- 두 HTML UI는 Linux 컨테이너의 Chromium(Playwright)에서 **미리보기용 모의 데이터**로 렌더링해 레이아웃과 JS 오류(0건)를 확인했습니다 (`evidence/ui-preview`, `evidence/studio-preview`). 실제 WebView/WebView2·실제 엔진 데이터로의 동작은 실기기에서 확인이 필요합니다.
+- Studio의 페이지 끌어서 순서 바꾸기는 HTML5 드래그앤드롭을 사용합니다. 터치스크린 PC에서는 ▲▼ 버튼을 사용하세요.

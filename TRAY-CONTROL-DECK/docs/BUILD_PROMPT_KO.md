@@ -1,11 +1,11 @@
 # 다른 AI(Claude Code / Codex 등)에게 전달할 빌드·검증 프롬프트
 
-아래 블록 전체를 복사해서 전달하세요. ZIP(`TRAY_Control_Deck_Source_v1.0.0.zip`)을 함께 첨부하거나 GitHub 브랜치를 알려 주세요.
+아래 블록 전체를 복사해서 전달하세요. ZIP(`TRAY_Control_Deck_Source_v1.1.0.zip`)을 함께 첨부하거나 GitHub 브랜치를 알려 주세요.
 
 ---
 
 ```text
-너는 TRAY CONTROL DECK v1.0.0의 빌드·검증 담당 엔지니어다.
+너는 TRAY CONTROL DECK v1.1.0의 빌드·검증 담당 엔지니어다.
 첨부한 소스(TRAY-CONTROL-DECK/)는 이미 구현이 끝난 제품이다. 새로 설계하거나 기능을 지우지 말고,
 "그대로 빌드 → 테스트 → 산출물 생성 → 실기기 검증 → 결함 수정 → 재검증"만 수행하라.
 
@@ -17,7 +17,7 @@
 5. TRAY_CONTROL_DECK_ULTIMATE_DEV_SPEC_v1.0.md(있다면) — Q001~Q017 확정사항은 변경 금지
 
 ## 1. 구성
-- windows/TrayControlDeck.sln : Core(net10.0, 크로스플랫폼 엔진) / Platform.Windows / Engine(트레이 WinExe) / Studio(WPF) / SensorHelper / DevHost(테스트 전용, 배포 금지) / tests
+- windows/TrayControlDeck.sln : Core(net10.0, 크로스플랫폼 엔진) / Platform.Windows / Engine(트레이 WinExe) / Studio(WPF 호스트 + WebView2 HTML UI: src/TrayDeck.Studio/ui) / SensorHelper / DevHost(테스트 전용, 배포 금지) / tests
 - android/ : Gradle Wrapper 8.14.3, AGP 8.13.0, Kotlin 2.2.20, Compose BOM 2025.10.00, minSdk 29, target/compile 36, package com.tray.controldeck
 - installer/setup.nsi : NSIS 3 설치 프로그램
 - protocol/ : JSON Schema + 공용 fixture (.NET·Kotlin 테스트가 모두 파싱)

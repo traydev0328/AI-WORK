@@ -286,7 +286,7 @@ class DeckClient(
         ws = socket
         connectedAddress = addr
         _state.value = LinkState.AUTHENTICATING
-        sendRaw("hello", jsonOf("protocolVersions" to listOf(1), "deviceId" to rec.deviceId, "appVersion" to "1.0.0", "model" to device.model))
+        sendRaw("hello", jsonOf("protocolVersions" to listOf(1), "deviceId" to rec.deviceId, "appVersion" to com.tray.controldeck.BuildConfig.VERSION_NAME, "model" to device.model))
         lastInbound = System.currentTimeMillis()
         val hb = scope.launch(Dispatchers.IO) { heartbeat() }
         try {
@@ -571,6 +571,8 @@ class TelemetryStore {
     data class Value(val v: Double?, val status: String, val ts: Long, val text: String?, val history: List<Pair<Long, Double?>>)
 
     val catalog = MutableStateFlow<Map<String, Meta>>(emptyMap())
+    /** UI hook: (sensorId, value, isSnapshotWithHistory). */
+    @Volatile var listener: ((String, Value, Boolean) -> Unit)? = null
     private val flows = ConcurrentHashMap<String, MutableStateFlow<Value>>()
 
     fun flow(id: String): StateFlow<Value> = flows.getOrPut(id) { MutableStateFlow(Value(null, if (catalog.value.isEmpty() || id in catalog.value) "WAITING" else "UNSUPPORTED", 0, null, emptyList())) }
@@ -587,17 +589,19 @@ class TelemetryStore {
         for (s in (b["sensors"] as? JsonArray)?.mapNotNull { it as? JsonObject } ?: emptyList()) {
             val id = s.str("id") ?: continue
             val hist = (s["history"] as? JsonArray)?.mapNotNull { e -> (e as? JsonArray)?.let { a -> a[0].jsonPrimitive.content.toLong() to (a[1] as? JsonPrimitive)?.content?.toDoubleOrNull() } } ?: emptyList()
-            (flows.getOrPut(id) { MutableStateFlow(Value(null, "WAITING", 0, null, emptyList())) }).value =
-                Value(s.num("v"), s.str("status") ?: "OK", s.long("ts") ?: 0, s.str("text"), hist.takeLast(900))
+            val value = Value(s.num("v"), s.str("status") ?: "OK", s.long("ts") ?: 0, s.str("text"), hist.takeLast(900))
+            (flows.getOrPut(id) { MutableStateFlow(Value(null, "WAITING", 0, null, emptyList())) }).value = value
+            listener?.invoke(id, value, true)
         }
     }
 
     fun applyDelta(b: JsonObject) {
         for (s in (b["samples"] as? JsonArray)?.mapNotNull { it as? JsonObject } ?: emptyList()) {
             val id = s.str("id") ?: continue
-            val f = flows[id] ?: continue // not subscribed/visible
             val v = s.num("v"); val ts = s.long("ts") ?: System.currentTimeMillis()
             val st = s.str("s") ?: "OK"
+            listener?.invoke(id, Value(v, st, ts, s.str("t"), emptyList()), false)
+            val f = flows[id] ?: continue // no native observer
             val h = f.value.history
             f.value = Value(v, st, ts, s.str("t"), (if (h.size >= 900) h.drop(h.size - 899) else h) + (ts to (if (st == "OK") v else null)))
         }

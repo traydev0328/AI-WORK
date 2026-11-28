@@ -1,4 +1,4 @@
-# TRAY Control Deck 사용 설명서 (v1.0.0)
+# TRAY Control Deck 사용 설명서 (v1.1.0)
 
 Windows PC를 Android 태블릿(갤럭시 탭 등)에서 스트림덱처럼 조작하고, PC 성능을 실시간으로 보는 프로그램입니다.
 **외부 서버·회원가입·인터넷이 필요 없습니다.** PC와 태블릿이 같은 Wi‑Fi/LAN에서 암호화(TLS)된 직접 연결을 사용합니다.
