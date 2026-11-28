@@ -41,7 +41,7 @@ public static class ProtocolInfo
     public const int MaxControlMessageBytes = 64 * 1024;
     public const int MaxDepth = 16;
     public const string ServiceType = "_traydeck._tcp";
-    public const string AppVersion = "1.1.0";
+    public const string AppVersion = "1.2.0";
 }
 
 public static class MessageTypes

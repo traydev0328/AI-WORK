@@ -1,0 +1,63 @@
+{
+  "themeId": "neon-city",
+  "name": "NEON CITY",
+  "formatVersion": 2,
+  "author": "TRAY",
+  "description": "레트로 선셋과 네온 그리드의 신스웨이브.",
+  "tags": [
+    "신스웨이브",
+    "네온",
+    "레트로"
+  ],
+  "tokens": {
+    "background": "#0D0221",
+    "surface": "#1A0B33",
+    "surfaceAlt": "#261447",
+    "text": "#FFE8FF",
+    "textDim": "#B7A0D8",
+    "accent": "#FF2E97",
+    "accent2": "#00F0FF",
+    "accent3": "#FFB000",
+    "success": "#3CCB7F",
+    "warning": "#F5B23C",
+    "danger": "#F2545B",
+    "radius": 14,
+    "spacing": 10,
+    "shadow": 2,
+    "glow": true,
+    "rgb": false,
+    "outline": false,
+    "fontScale": 1.0,
+    "light": false,
+    "font": "system",
+    "labelCase": "none"
+  },
+  "motion": {
+    "pageTransition": "parallax",
+    "durationMs": 300,
+    "pressScale": 0.96,
+    "press": "shockwave",
+    "idle": "pulse",
+    "stagger": true
+  },
+  "fx": {
+    "background": "sunset",
+    "intensity": 0.8,
+    "speed": 1.0,
+    "colors": [
+      "#FF2E97",
+      "#FFB000",
+      "#00F0FF"
+    ],
+    "overlay": "scanlines",
+    "assetDim": 0.35,
+    "interactive": true
+  },
+  "tile": {
+    "surface": "neon",
+    "shape": "rounded",
+    "border": 1.0,
+    "iconStyle": "tint",
+    "blur": 14
+  }
+}

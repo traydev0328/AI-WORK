@@ -1,0 +1,59 @@
+{
+  "themeId": "rgb",
+  "name": "EXTREME RGB",
+  "formatVersion": 2,
+  "author": "TRAY",
+  "description": "게이밍 RGB 테두리와 플라즈마 배경.",
+  "tags": [
+    "게이밍",
+    "RGB",
+    "네온"
+  ],
+  "tokens": {
+    "background": "#160F28",
+    "surface": "#21173A",
+    "surfaceAlt": "#2C1F4D",
+    "text": "#F7F2FF",
+    "textDim": "#B5A6D6",
+    "accent": "#B15CFF",
+    "accent2": "#FF3D9A",
+    "accent3": "#3DC8FF",
+    "success": "#3CCB7F",
+    "warning": "#F5B23C",
+    "danger": "#F2545B",
+    "radius": 16,
+    "spacing": 10,
+    "shadow": 2,
+    "glow": true,
+    "rgb": true,
+    "outline": true,
+    "fontScale": 1.0,
+    "light": false,
+    "font": "system",
+    "labelCase": "none"
+  },
+  "motion": {
+    "pageTransition": "parallax",
+    "durationMs": 260,
+    "pressScale": 0.95,
+    "press": "burst",
+    "idle": "none",
+    "stagger": true
+  },
+  "fx": {
+    "background": "plasma",
+    "intensity": 0.35,
+    "speed": 1.0,
+    "colors": [],
+    "overlay": "none",
+    "assetDim": 0.35,
+    "interactive": true
+  },
+  "tile": {
+    "surface": "neon",
+    "shape": "rounded",
+    "border": 1.0,
+    "iconStyle": "tint",
+    "blur": 14
+  }
+}

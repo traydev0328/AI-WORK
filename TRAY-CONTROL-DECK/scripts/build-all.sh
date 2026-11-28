@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Reproducible build used for v1.1.0 (Linux host). Produces dist/TRAY_Control_Deck_Setup.exe, dist/TRAY_Control_Deck.apk, dist/SHA256SUMS.txt
+# Reproducible build used for v1.2.0 (Linux host). Produces dist/TRAY_Control_Deck_Setup.exe, dist/TRAY_Control_Deck.apk (tablet), dist/TRAY_Control_Deck_Phone.apk (phone), dist/SHA256SUMS.txt
 # Needs: .NET SDK 10, JDK 17+, Android SDK (platform 36, build-tools 36.0.0), NSIS 3 (makensis). Release signing: signing/keystore.properties (not in git).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
@@ -13,7 +13,8 @@ mkdir -p out/app/tools && cp "$ROOT/third_party/presentmon/PresentMon.exe" out/a
 mkdir -p "$ROOT/dist"
 makensis -V2 -DAPPDIR="$ROOT/windows/out/app" -DOUTFILE="$ROOT/dist/TRAY_Control_Deck_Setup.exe" "$ROOT/installer/setup.nsi"
 cd "$ROOT/android"
-./gradlew --no-daemon :app:testDebugUnitTest :app:lintRelease :app:assembleRelease
-cp app/build/outputs/apk/release/app-release.apk "$ROOT/dist/TRAY_Control_Deck.apk"
+./gradlew --no-daemon :app:testTabletDebugUnitTest :app:lintTabletRelease :app:lintPhoneRelease :app:assembleTabletRelease :app:assemblePhoneRelease
+cp app/build/outputs/apk/tablet/release/app-tablet-release.apk "$ROOT/dist/TRAY_Control_Deck.apk"
+cp app/build/outputs/apk/phone/release/app-phone-release.apk "$ROOT/dist/TRAY_Control_Deck_Phone.apk"
 "$ROOT/scripts/interop-test.sh"
-cd "$ROOT/dist" && sha256sum TRAY_Control_Deck_Setup.exe TRAY_Control_Deck.apk > SHA256SUMS.txt && cat SHA256SUMS.txt
+cd "$ROOT/dist" && sha256sum TRAY_Control_Deck_Setup.exe TRAY_Control_Deck.apk TRAY_Control_Deck_Phone.apk > SHA256SUMS.txt && cat SHA256SUMS.txt

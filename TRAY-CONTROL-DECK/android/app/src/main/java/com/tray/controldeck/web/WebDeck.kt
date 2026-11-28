@@ -190,7 +190,7 @@ class DeckBridge(private val app: DeckApp, private val web: WebView, private val
         fun d(i: Int) = a.getOrNull(i)?.jsonPrimitive?.doubleOrNull
         return when (method) {
             "ready" -> jsonOf("link" to linkJson(), "profile" to profileJson(client.profile.value), "catalog" to catalogJson(), "appState" to client.appState.value,
-                "media" to client.mediaState.value, "device" to deviceJson(), "prefs" to prefsJson()).toString()
+                "media" to client.mediaState.value, "device" to deviceJson(), "prefs" to prefsJson(), "formFactor" to BuildConfig.FORM_FACTOR).toString()
             "scanQr" -> { val id = "p" + seq.incrementAndGet(); web.post { host.requestQrScan { resolve(id, it) } }; jsonOf("pending" to id).toString() }
             "pair" -> async {
                 val qr = QrPayload.parse(s(0) ?: "") ?: return@async jsonOf("ok" to false, "message" to "TRAY Control Deck QR 코드가 아닙니다")
@@ -272,7 +272,7 @@ class DeckBridge(private val app: DeckApp, private val web: WebView, private val
         return jsonOf(
             "hostName" to h?.hostName, "addresses" to h?.let { (listOfNotNull(it.lastAddress) + it.addresses).distinct().joinToString() + " : ${it.port}" },
             "fingerprint" to h?.let { Crockford.fingerprintFromPin(it.spkiPin) }, "wol" to h?.wol?.let { "${it.mac} (${it.adapter ?: "-"}) → ${it.broadcast ?: "255.255.255.255"}" },
-            "app" to "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · 프로토콜 v1", "device" to "${Build.MANUFACTURER} ${Build.MODEL} · Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})",
+            "app" to "${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE}) · ${if (BuildConfig.FORM_FACTOR == "phone") "폰 전용" else "태블릿"} · 프로토콜 v1", "device" to "${Build.MANUFACTURER} ${Build.MODEL} · Android ${Build.VERSION.RELEASE} (API ${Build.VERSION.SDK_INT})",
             "display" to "${dm.widthPixels}×${dm.heightPixels} · ${dm.densityDpi}dpi · ${hz?.let { "%.0f".format(it) } ?: "?"}Hz (시스템 보고값)",
             "cache" to "${client.assets.usedBytes() / 1048576} MiB 사용 · 여유 ${client.assets.freeBytes() / 1048576} MiB",
         )

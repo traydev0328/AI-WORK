@@ -13,10 +13,20 @@ import java.nio.file.Files
 class ProtocolTest {
     private val fixtures = File("../../protocol/fixtures")
 
+    /** Revisions now embed v2 theme definitions (fx, tile, …); the native model must accept them. */
+    @Test fun builtinThemesV2ParseInProfile() {
+        val themes = File("../../themes/builtin").listFiles { f -> f.extension == "json" }!!.sortedBy { it.name }.map { it.readText() }
+        assertTrue(themes.size >= 36)
+        val json = File(fixtures, "default-profile.json").readText().replaceFirst("\"themes\": []", "\"themes\": [" + themes.joinToString(",") + "]")
+        val p = DeckJson.decodeFromString(Profile.serializer(), json)
+        assertEquals(themes.size, p.themes.size)
+    }
+
     @Test fun defaultProfileFixtureParses() {
         val p = DeckJson.decodeFromString(Profile.serializer(), File(fixtures, "default-profile.json").readText())
         assertEquals(listOf("MAIN", "SYSTEM", "MEDIA", "DEV", "GAMING", "POWER"), p.sortedPages.map { it.name })
-        assertEquals(4, p.themes.size)
+        // built-in themes are bundled with the app; the profile only references them by id
+        assertEquals(listOf("midnight-glass", "futuristic", "neon-city", "digital-rain", "gamer-pro", "storm-breaker"), p.sortedPages.map { it.themeId })
         val vol = p.pages[0].tiles.first { it.tileId == "t-volume" }
         assertEquals("slider", vol.kind); assertEquals("audio.master", vol.control!!.target)
         assertTrue(p.action("pc-shutdown")!!.needsConfirm)

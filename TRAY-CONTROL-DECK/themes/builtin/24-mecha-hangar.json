@@ -1,0 +1,58 @@
+{
+  "themeId": "mecha-hangar",
+  "name": "MECHA HANGAR",
+  "formatVersion": 2,
+  "author": "TRAY",
+  "description": "강철 패널과 경고 줄무늬의 격납고.",
+  "tags": [
+    "메카",
+    "SF"
+  ],
+  "tokens": {
+    "background": "#0D0F12",
+    "surface": "#1A1E24",
+    "surfaceAlt": "#232830",
+    "text": "#EEF1F5",
+    "textDim": "#8D96A3",
+    "accent": "#FF8A00",
+    "accent2": "#FFD000",
+    "accent3": "#4DB6FF",
+    "success": "#3CCB7F",
+    "warning": "#F5B23C",
+    "danger": "#F2545B",
+    "radius": 4,
+    "spacing": 10,
+    "shadow": 2,
+    "glow": false,
+    "rgb": false,
+    "outline": false,
+    "fontScale": 1.0,
+    "light": false,
+    "font": "condensed",
+    "labelCase": "upper"
+  },
+  "motion": {
+    "pageTransition": "slide",
+    "durationMs": 200,
+    "pressScale": 0.95,
+    "press": "shockwave",
+    "idle": "scan",
+    "stagger": true
+  },
+  "fx": {
+    "background": "grid",
+    "intensity": 0.5,
+    "speed": 1.0,
+    "colors": [],
+    "overlay": "none",
+    "assetDim": 0.35,
+    "interactive": true
+  },
+  "tile": {
+    "surface": "metal",
+    "shape": "cut",
+    "border": 1.5,
+    "iconStyle": "tint",
+    "blur": 14
+  }
+}

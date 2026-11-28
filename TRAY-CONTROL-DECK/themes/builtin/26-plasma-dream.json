@@ -1,0 +1,58 @@
+{
+  "themeId": "plasma-dream",
+  "name": "PLASMA DREAM",
+  "formatVersion": 2,
+  "author": "TRAY",
+  "description": "흐르는 플라즈마 색의 소용돌이.",
+  "tags": [
+    "몽환",
+    "컬러풀"
+  ],
+  "tokens": {
+    "background": "#0B0614",
+    "surface": "#180E2A",
+    "surfaceAlt": "#22143A",
+    "text": "#FFFFFF",
+    "textDim": "#BBA8D8",
+    "accent": "#FF7AF5",
+    "accent2": "#7AF5FF",
+    "accent3": "#FFE97A",
+    "success": "#3CCB7F",
+    "warning": "#F5B23C",
+    "danger": "#F2545B",
+    "radius": 22,
+    "spacing": 10,
+    "shadow": 2,
+    "glow": false,
+    "rgb": false,
+    "outline": false,
+    "fontScale": 1.0,
+    "light": false,
+    "font": "system",
+    "labelCase": "none"
+  },
+  "motion": {
+    "pageTransition": "spring",
+    "durationMs": 240,
+    "pressScale": 0.96,
+    "press": "ripple",
+    "idle": "breathe",
+    "stagger": true
+  },
+  "fx": {
+    "background": "plasma",
+    "intensity": 0.7,
+    "speed": 0.8,
+    "colors": [],
+    "overlay": "none",
+    "assetDim": 0.35,
+    "interactive": true
+  },
+  "tile": {
+    "surface": "glass",
+    "shape": "rounded",
+    "border": 1.0,
+    "iconStyle": "tint",
+    "blur": 18
+  }
+}

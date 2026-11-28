@@ -68,42 +68,43 @@ public static class ActionCatalog
     public static ActionTypeInfo? Get(string type) => ByType.GetValueOrDefault(type);
 }
 
+/// <summary>
+/// Built-in themes are plain JSON files in <c>themes/builtin/*.json</c> (repository root), embedded into this assembly at
+/// build time — edit or add a file there to change them; no C# change is needed. Order = file name order.
+/// </summary>
 public static class BuiltinThemes
 {
-    public static ThemeDef Classic() => new()
+    private static readonly Lazy<List<string>> Raw = new(() =>
     {
-        ThemeId = "classic", Name = "CLASSIC DARK",
-        Tokens = new() { Background = "#11151F", Surface = "#1A2030", SurfaceAlt = "#232B3E", Text = "#F2F5FA", TextDim = "#98A3B8", Accent = "#4F7EFF", Radius = 18, Shadow = 2 },
-        Motion = new() { PageTransition = "slide", DurationMs = 220, PressScale = 0.96 }
-    };
-    public static ThemeDef White() => new()
+        var asm = typeof(BuiltinThemes).Assembly;
+        return asm.GetManifestResourceNames().Where(n => n.StartsWith("builtin-theme:", StringComparison.Ordinal)).Order(StringComparer.Ordinal)
+            .Select(n => { using var r = new StreamReader(asm.GetManifestResourceStream(n)!); return r.ReadToEnd(); }).ToList();
+    });
+    /// <summary>Fresh copies (callers may mutate them).</summary>
+    public static List<ThemeDef> All() => Raw.Value.Select(j => System.Text.Json.JsonSerializer.Deserialize<ThemeDef>(j, Protocol.Json.Options)!).ToList();
+    private static readonly Lazy<string[]> IdsLazy = new(() => All().Select(t => t.ThemeId).ToArray());
+    public static string[] Ids => IdsLazy.Value;
+    public static ThemeDef? Get(string id) => All().FirstOrDefault(t => t.ThemeId == id);
+
+    /// <summary>
+    /// Version-skew safety: before a revision is committed, embeds fresh copies of the built-in themes the profile actually
+    /// uses (pages + ambient). A tablet that knows the id renders its own bundled copy; an older tablet that does not know a
+    /// newer built-in theme still gets the full definition instead of falling back to CLASSIC. Stale copies are replaced.
+    /// </summary>
+    public static void EmbedUsed(Profile p)
     {
-        ThemeId = "white", Name = "PREMIUM WHITE",
-        Tokens = new() { Background = "#F4F6FA", Surface = "#FFFFFF", SurfaceAlt = "#EBEEF5", Text = "#141A26", TextDim = "#5E6A80", Accent = "#4276E5", Success = "#1FA463", Warning = "#D98A00", Danger = "#D93A42", Radius = 22, Shadow = 3, Light = true },
-        Motion = new() { PageTransition = "spring", DurationMs = 240, PressScale = 0.97 }
-    };
-    public static ThemeDef Rgb() => new()
-    {
-        ThemeId = "rgb", Name = "EXTREME RGB",
-        Tokens = new() { Background = "#160F28", Surface = "#21173A", SurfaceAlt = "#2C1F4D", Text = "#F7F2FF", TextDim = "#B5A6D6", Accent = "#B15CFF", Radius = 16, Shadow = 1, Glow = true, Rgb = true, Outline = true },
-        Motion = new() { PageTransition = "parallax", DurationMs = 260, PressScale = 0.95 }
-    };
-    public static ThemeDef Futuristic() => new()
-    {
-        ThemeId = "futuristic", Name = "FUTURISTIC",
-        Tokens = new() { Background = "#071C28", Surface = "#0B2636", SurfaceAlt = "#0F3245", Text = "#E2FBFF", TextDim = "#7FB4C2", Accent = "#39CED9", Radius = 6, Shadow = 0, Glow = true, Outline = true },
-        Motion = new() { PageTransition = "fade", DurationMs = 200, PressScale = 0.97 }
-    };
-    public static List<ThemeDef> All() => [Classic(), White(), Rgb(), Futuristic()];
-    public static readonly string[] Ids = ["classic", "white", "rgb", "futuristic"];
+        var ids = Ids.ToHashSet();
+        p.Themes.RemoveAll(t => ids.Contains(t.ThemeId));
+        var used = p.Pages.Select(x => x.ThemeId).Append(p.Ambient.ThemeId).Where(ids.Contains).ToHashSet();
+        p.Themes.AddRange(All().Where(t => used.Contains(t.ThemeId)));
+    }
 }
 
-/// <summary>Spec §06.3 default pages. Templates never auto-run scripts; DEV commands must be configured by the user.</summary>
 public static class DefaultProfileFactory
 {
     public static Profile Create()
     {
-        var p = new Profile { Themes = BuiltinThemes.All() };
+        var p = new Profile();
         var acts = p.Actions;
         string A(string id, string type, string name, JsonObject? args = null, string risk = RiskClass.Low, bool confirm = false, int countdown = 0, bool enabled = true)
         {
@@ -160,7 +161,7 @@ public static class DefaultProfileFactory
         A("go-system", "deck.page", "시스템", new JsonObject { ["pageId"] = "system" });
         A("ambient-now", "deck.ambient", "대기 화면");
 
-        var main = new Page { PageId = "main", Name = "MAIN", Order = 0, ThemeId = "classic" };
+        var main = new Page { PageId = "main", Name = "MAIN", Order = 0, ThemeId = "midnight-glass" };
         main.Tiles.AddRange([
             T("t-browser", 0, 0, "브라우저", "globe", "open-browser", "#4878E0"),
             T("t-explorer", 0, 1, "파일 탐색기", "folder", "open-explorer", "#E0A83C"),
@@ -194,7 +195,7 @@ public static class DefaultProfileFactory
             S("s-top", 2, 4, "Top 프로세스", "topProcesses", ["proc.top"]),
         ]);
 
-        var media = new Page { PageId = "media", Name = "MEDIA", Order = 2, ThemeId = "rgb" };
+        var media = new Page { PageId = "media", Name = "MEDIA", Order = 2, ThemeId = "neon-city" };
         media.Tiles.AddRange([
             new Tile { TileId = "m-now", Kind = TileKinds.NowPlaying, Row = 0, Col = 0, RowSpan = 2, ColSpan = 2, Label = "현재 재생" },
             T("m-prev", 0, 2, "이전", "prev", "media-prev"),
@@ -208,7 +209,7 @@ public static class DefaultProfileFactory
             new Tile { TileId = "m-vol", Kind = TileKinds.Dial, Row = 2, Col = 4, Label = "볼륨", IconRef = "builtin:volume", StateKey = "audio.master.volume", Control = new ControlConfig { Target = "audio.master", Min = 0, Max = 100, Step = 2 } },
         ]);
 
-        var dev = new Page { PageId = "dev", Name = "DEV", Order = 3, ThemeId = "classic" };
+        var dev = new Page { PageId = "dev", Name = "DEV", Order = 3, ThemeId = "digital-rain" };
         dev.Tiles.AddRange([
             T("d-code", 0, 0, "VS Code", "code", "open-vscode", "#2F80ED"),
             T("d-term", 0, 1, "터미널", "terminal", "open-terminal"),
@@ -221,7 +222,7 @@ public static class DefaultProfileFactory
             T("d-paste", 2, 4, "붙여넣기", "paste", "paste"),
         ]);
 
-        var game = new Page { PageId = "gaming", Name = "GAMING", Order = 4, ThemeId = "rgb" };
+        var game = new Page { PageId = "gaming", Name = "GAMING", Order = 4, ThemeId = "gamer-pro" };
         game.Tiles.AddRange([
             S("g-fps", 0, 0, "FPS", "fps", ["game.fps", "game.low1"], cs: 2),
             S("g-ft", 0, 2, "프레임타임", "line", ["game.frametime"], 0, 50, cs: 2, dec: 1),
@@ -238,7 +239,7 @@ public static class DefaultProfileFactory
             T("g-mic", 2, 4, "마이크", "mic", "mic-mute") is var gmi ? Set(gmi, "audio.mic.mute") : null!,
         ]);
 
-        var power = new Page { PageId = "power", Name = "POWER", Order = 5, ThemeId = "white" };
+        var power = new Page { PageId = "power", Name = "POWER", Order = 5, ThemeId = "storm-breaker" };
         power.Tiles.AddRange([
             T("p-lock", 0, 0, "PC 잠금", "lock", "pc-lock", "#4276E5"),
             T("p-sleep", 0, 1, "절전", "moon", "pc-sleep", "#7A5CFF"),

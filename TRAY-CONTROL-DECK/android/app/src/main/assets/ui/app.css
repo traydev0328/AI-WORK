@@ -291,3 +291,12 @@ svg { display: block; }
 .rm .aurora { display: none; }
 
 @media (max-width: 560px) { .topbar .rtt, .topbar #tHome { display: none; } .topbar { gap: 4px; } }
+
+/* ── phone-only APK (html.phone) ── */
+html.phone .page { padding: 0; }
+html.phone .page > .scroller { position: absolute; inset: 0; overflow-y: auto; overflow-x: hidden; touch-action: pan-y; overscroll-behavior: contain; padding: 10px 10px 64px; scrollbar-width: none; }
+html.phone .page > .scroller::-webkit-scrollbar { display: none; }
+html.phone .grid.phone-flow { height: auto; grid-auto-rows: clamp(96px, 27vw, 150px); grid-auto-flow: row dense; gap: 10px; }
+html.phone .grid.phone-flow .tile .lbl { font-size: calc(13px * var(--fs) * var(--tfs, 1)); }
+html.phone .dots { bottom: 10px; }
+@media (orientation: landscape) { html.phone .grid.phone-flow { grid-auto-rows: clamp(84px, 15vw, 130px); } }

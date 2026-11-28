@@ -40,16 +40,72 @@ public class ProtocolTests
     }
 }
 
+public class ThemeTests
+{
+    [Fact(DisplayName = "내장 테마: themes/builtin JSON 36종 로드, 모두 유효·고유 ID, 기존 4종 ID 유지")]
+    public void BuiltinThemesLoadAndValidate()
+    {
+        var all = BuiltinThemes.All();
+        Assert.True(all.Count >= 36, $"loaded {all.Count}");
+        Assert.Equal(all.Count, all.Select(t => t.ThemeId).Distinct().Count());
+        foreach (var id in new[] { "classic", "white", "rgb", "futuristic" }) Assert.Contains(id, BuiltinThemes.Ids);
+        foreach (var t in all)
+        {
+            var errs = new List<string>(); var warns = new List<string>();
+            ProfileValidator.ValidateTheme(t, t.ThemeId, (p, m) => errs.Add(p + " " + m), (p, m) => warns.Add(p + " " + m));
+            Assert.True(errs.Count == 0, string.Join("\n", errs));
+            Assert.True(warns.Count == 0, "builtin uses only names the stock renderer implements: " + string.Join("\n", warns));
+        }
+    }
+
+    [Fact(DisplayName = "테마 v1 JSON 호환 + 알 수 없는 확장 필드 왕복 보존")]
+    public void V1CompatAndExtensionRoundTrip()
+    {
+        var v1 = """{"themeId":"old","name":"OLD","tokens":{"background":"#000000","accent":"#FF0000"},"motion":{"pageTransition":"fade"},"myRendererFx":{"stars":3}}""";
+        var t = Json.Deserialize<ThemeDef>(v1)!;
+        Assert.Equal("none", t.Fx.Background);
+        Assert.Equal("solid", t.Tile.Surface);
+        var back = Json.Serialize(t);
+        Assert.Contains("\"myRendererFx\":{\"stars\":3}", back);
+    }
+
+    [Fact(DisplayName = "테마 검증: 잘못된 색/범위 오류, 모르는 효과 이름은 경고만")]
+    public void ThemeValidationRules()
+    {
+        var t = BuiltinThemes.Get("classic")!;
+        t.Tokens.Accent = "red"; t.Fx.Intensity = 3; t.Fx.Background = "my-custom-fx";
+        var errs = new List<string>(); var warns = new List<string>();
+        ProfileValidator.ValidateTheme(t, "t", (p, m) => errs.Add(p), (p, m) => warns.Add(p));
+        Assert.Contains("t.tokens.accent", errs); Assert.Contains("t.fx", errs);
+        Assert.Contains("t.fx.background", warns);
+    }
+
+    [Fact(DisplayName = "적용 시 사용 중인 내장 테마만 최신 사본으로 포함 (구버전 태블릿 호환)")]
+    public void EmbedUsedBuiltins()
+    {
+        var p = DefaultProfileFactory.Create();
+        p.Themes.Add(new ThemeDef { ThemeId = "classic", Name = "STALE" });
+        p.Themes.Add(new ThemeDef { ThemeId = "mine", Name = "MINE" });
+        p.Pages[0].ThemeId = "web-runner";
+        BuiltinThemes.EmbedUsed(p);
+        Assert.Contains(p.Themes, x => x.ThemeId == "mine");
+        Assert.Contains(p.Themes, x => x.ThemeId == "web-runner" && x.Fx.Background == "web");
+        Assert.DoesNotContain(p.Themes, x => x.Name == "STALE");
+        Assert.DoesNotContain(p.Themes, x => x.ThemeId == "aurora"); // unused built-ins are not copied
+        Assert.Empty(ProfileValidator.Validate(p).Where(i => i.Severity == "error"));
+    }
+}
+
 public class ValidatorTests
 {
-    [Fact(DisplayName = "기본 6페이지 프로필 유효 + 4종 테마")]
+    [Fact(DisplayName = "기본 6페이지 프로필 유효 (내장 테마는 프로필에 복사하지 않음)")]
     public void DefaultProfileValid()
     {
         var p = DefaultProfileFactory.Create();
         var errs = ProfileValidator.Validate(p).Where(i => i.Severity == "error").ToList();
         Assert.True(errs.Count == 0, string.Join("\n", errs.Select(e => e.Path + " " + e.Message)));
         Assert.Equal(["MAIN", "SYSTEM", "MEDIA", "DEV", "GAMING", "POWER"], p.Pages.Select(x => x.Name));
-        Assert.Equal(4, p.Themes.Count);
+        Assert.Empty(p.Themes);
         // every binding points to a cataloged action type with a real handler
         Assert.All(p.Actions, a => Assert.NotNull(ActionCatalog.Get(a.Type)));
         // DEV scripts are disabled until the user configures them (no auto script)

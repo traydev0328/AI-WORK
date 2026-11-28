@@ -1,0 +1,58 @@
+{
+  "themeId": "storm-breaker",
+  "name": "STORM BREAKER",
+  "formatVersion": 2,
+  "author": "TRAY",
+  "description": "번개가 내리치는 폭풍의 밤.",
+  "tags": [
+    "날씨",
+    "강렬"
+  ],
+  "tokens": {
+    "background": "#05070F",
+    "surface": "#0E1424",
+    "surfaceAlt": "#151D33",
+    "text": "#EEF4FF",
+    "textDim": "#8A97B3",
+    "accent": "#5CC8FF",
+    "accent2": "#FFE45C",
+    "accent3": "#9C7CFF",
+    "success": "#3CCB7F",
+    "warning": "#F5B23C",
+    "danger": "#F2545B",
+    "radius": 14,
+    "spacing": 10,
+    "shadow": 2,
+    "glow": true,
+    "rgb": false,
+    "outline": false,
+    "fontScale": 1.0,
+    "light": false,
+    "font": "system",
+    "labelCase": "none"
+  },
+  "motion": {
+    "pageTransition": "glitch",
+    "durationMs": 200,
+    "pressScale": 0.96,
+    "press": "spark",
+    "idle": "none",
+    "stagger": true
+  },
+  "fx": {
+    "background": "lightning",
+    "intensity": 0.7,
+    "speed": 1.0,
+    "colors": [],
+    "overlay": "vignette",
+    "assetDim": 0.35,
+    "interactive": true
+  },
+  "tile": {
+    "surface": "glass",
+    "shape": "rounded",
+    "border": 1.0,
+    "iconStyle": "tint",
+    "blur": 14
+  }
+}

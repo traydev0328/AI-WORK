@@ -15,7 +15,7 @@ PID=$!
 trap 'kill $PID 2>/dev/null || true' EXIT
 for i in $(seq 1 60); do [ -s "$WORK/qr.json" ] && break; sleep 0.5; done
 cd "$ROOT/android"
-DEVHOST_QR="$WORK/qr.json" ./gradlew --no-daemon -q :app:testDebugUnitTest --tests 'com.tray.controldeck.InteropTest' -i 2>&1 | grep -E "INTEROP OK|FAILED|AssertionError|Exception" | head -20 || true
+DEVHOST_QR="$WORK/qr.json" ./gradlew --no-daemon -q :app:testTabletDebugUnitTest --tests 'com.tray.controldeck.InteropTest' -i 2>&1 | grep -E "INTEROP OK|FAILED|AssertionError|Exception" | head -20 || true
 echo "--- devhost events ---"; grep -E "EVENT|video asset|listening" "$WORK/devhost.log" | head -30
 python3 - "$ROOT/android/app/build/test-results/testDebugUnitTest/TEST-com.tray.controldeck.InteropTest.xml" <<'PY'
 import sys,re; s=open(sys.argv[1]).read(); m=re.search(r'tests="(\d+)" skipped="(\d+)" failures="(\d+)" errors="(\d+)"',s); print("interop:",m.groups()); sys.exit(0 if m.group(2)=="0" and m.group(3)=="0" and m.group(4)=="0" else 1)

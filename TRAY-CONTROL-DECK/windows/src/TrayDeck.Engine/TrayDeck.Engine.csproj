@@ -11,7 +11,7 @@
     <RootNamespace>TrayDeck.Engine</RootNamespace>
     <ApplicationIcon>..\..\..\assets\icons\traydeck.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
-    <Version>1.1.0</Version>
+    <Version>1.2.0</Version>
     <Product>TRAY Control Deck</Product>
     <Company>TRAY</Company>
     <NoWarn>$(NoWarn);CA1416</NoWarn>

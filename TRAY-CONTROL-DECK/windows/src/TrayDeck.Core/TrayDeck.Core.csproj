@@ -5,7 +5,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
     <RootNamespace>TrayDeck.Core</RootNamespace>
-    <Version>1.1.0</Version>
+    <Version>1.2.0</Version>
     <TreatWarningsAsErrors>false</TreatWarningsAsErrors>
     <NoWarn>$(NoWarn);CA1416</NoWarn>
   </PropertyGroup>
@@ -13,6 +13,11 @@
   <ItemGroup>
     <FrameworkReference Include="Microsoft.AspNetCore.App" />
     <PackageReference Include="Microsoft.Data.Sqlite" Version="10.0.15" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- single source of truth for built-in themes (also bundled into the Android app and the HTML Studio) -->
+    <EmbeddedResource Include="..\..\..\themes\builtin\*.json" LogicalName="builtin-theme:%(Filename)" />
   </ItemGroup>
 
   <ItemGroup>

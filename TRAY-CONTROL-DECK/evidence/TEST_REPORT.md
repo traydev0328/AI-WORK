@@ -1,4 +1,16 @@
-# TRAY Control Deck v1.1.0 — 테스트 보고서
+# TRAY Control Deck v1.2.0 — 테스트 보고서
+
+## v1.2.0 추가 검증 (2026-11-28, 테마 엔진 v2 · 폰 전용 APK)
+| 항목 | 결과 |
+|---|---|
+| .NET xUnit | **63 / 63 통과** (테마 로드·검증·확장 필드 보존·내장 테마 포함, 테마팩 왕복·악성 팩 거부 테스트 추가) |
+| Android JVM 단위 테스트 | **11 / 11 통과** (v2 테마 36종 파싱 포함) |
+| Android lint (tablet / phone release) | 오류 0 / 0 |
+| Android ↔ .NET 상호운용 | **INTEROP OK** |
+| APK | tablet `com.tray.controldeck` 1.2.0 (3) · phone `com.tray.controldeck.phone` 1.2.0-phone (3, 세로 고정) — 같은 서명 키 |
+| 테마 렌더링 | Theme Lab에서 36종 모두 애니메이션 렌더링, JS 오류 0 (`evidence/theme-lab`); 태블릿·폰 화면 미리보기 JS 오류 0 (`evidence/ui-preview`) |
+| 실기기 | 새 테마 애니메이션의 실제 기기 성능(FPS·발열)은 **미검증** |
+
 
 ## v1.1.0 추가 검증 (2026-11-28, HTML UI 개편)
 - 시험 환경은 아래 v1.0.0과 동일한 Linux 컨테이너. **Windows PC·Android 실기기는 이번에도 없음.**

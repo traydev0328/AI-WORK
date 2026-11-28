@@ -1,0 +1,58 @@
+{
+  "themeId": "nebula",
+  "name": "NEBULA DREAM",
+  "formatVersion": 2,
+  "author": "TRAY",
+  "description": "몽환적인 성운과 반짝이는 별.",
+  "tags": [
+    "우주",
+    "몽환"
+  ],
+  "tokens": {
+    "background": "#0A0518",
+    "surface": "#1B1033",
+    "surfaceAlt": "#271848",
+    "text": "#FBEFFF",
+    "textDim": "#B9A3D6",
+    "accent": "#FF6EC7",
+    "accent2": "#8A5CFF",
+    "accent3": "#46C3FF",
+    "success": "#3CCB7F",
+    "warning": "#F5B23C",
+    "danger": "#F2545B",
+    "radius": 24,
+    "spacing": 10,
+    "shadow": 2,
+    "glow": false,
+    "rgb": false,
+    "outline": false,
+    "fontScale": 1.0,
+    "light": false,
+    "font": "system",
+    "labelCase": "none"
+  },
+  "motion": {
+    "pageTransition": "fade",
+    "durationMs": 360,
+    "pressScale": 0.96,
+    "press": "spark",
+    "idle": "breathe",
+    "stagger": true
+  },
+  "fx": {
+    "background": "nebula",
+    "intensity": 0.8,
+    "speed": 0.6,
+    "colors": [],
+    "overlay": "none",
+    "assetDim": 0.35,
+    "interactive": true
+  },
+  "tile": {
+    "surface": "glass",
+    "shape": "rounded",
+    "border": 1.0,
+    "iconStyle": "tint",
+    "blur": 18
+  }
+}

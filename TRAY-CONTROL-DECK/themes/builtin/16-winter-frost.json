@@ -1,0 +1,58 @@
+{
+  "themeId": "winter-frost",
+  "name": "WINTER FROST",
+  "formatVersion": 2,
+  "author": "TRAY",
+  "description": "눈이 내리는 얼음 왕국.",
+  "tags": [
+    "날씨",
+    "겨울"
+  ],
+  "tokens": {
+    "background": "#0B1A2C",
+    "surface": "#13283F",
+    "surfaceAlt": "#1A3350",
+    "text": "#F2FAFF",
+    "textDim": "#9CB8CF",
+    "accent": "#8FDBFF",
+    "accent2": "#FFFFFF",
+    "accent3": "#B4A6FF",
+    "success": "#3CCB7F",
+    "warning": "#F5B23C",
+    "danger": "#F2545B",
+    "radius": 22,
+    "spacing": 10,
+    "shadow": 2,
+    "glow": false,
+    "rgb": false,
+    "outline": false,
+    "fontScale": 1.0,
+    "light": false,
+    "font": "system",
+    "labelCase": "none"
+  },
+  "motion": {
+    "pageTransition": "spring",
+    "durationMs": 240,
+    "pressScale": 0.96,
+    "press": "spark",
+    "idle": "breathe",
+    "stagger": true
+  },
+  "fx": {
+    "background": "snow",
+    "intensity": 0.7,
+    "speed": 0.8,
+    "colors": [],
+    "overlay": "none",
+    "assetDim": 0.35,
+    "interactive": true
+  },
+  "tile": {
+    "surface": "glass",
+    "shape": "rounded",
+    "border": 1.0,
+    "iconStyle": "tint",
+    "blur": 16
+  }
+}

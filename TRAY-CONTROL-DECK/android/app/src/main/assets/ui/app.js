@@ -2,6 +2,8 @@
 // Rules kept from the native UI: no fake data, offline taps never queued, first touch on ambient only dismisses,
 // statuses always shown with icon + text (not color only), reduce-motion honoured.
 import { icon } from './icons.js';
+import { createFx, applyTheme, press as fxPress, normalizeTheme, enter as fxEnter } from './fx/themefx.js';
+import BUILTIN_THEMES from './fx/builtin-themes.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const h = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
@@ -185,19 +187,28 @@ function renderWaiting() {
 }
 
 // ───────────────────────── deck ─────────────────────────
-const BUILTIN = {
-  classic: { bg: '#0b0f19', surface: '#161c2c', text: '#f2f5fa', dim: '#98a3b8', accent: '#5b8cff', r: 18, glow: false, rgb: false, light: false, tr: 'slide', dur: 300, press: .95 },
-  white: { bg: '#eef1f7', surface: '#ffffff', text: '#141a26', dim: '#5e6a80', accent: '#4276e5', r: 22, glow: false, rgb: false, light: true, tr: 'spring', dur: 340, press: .96 },
-  rgb: { bg: '#120b22', surface: '#1c1433', text: '#f7f2ff', dim: '#b5a6d6', accent: '#b26bff', r: 16, glow: true, rgb: true, light: false, tr: 'parallax', dur: 360, press: .94 },
-  futuristic: { bg: '#051720', surface: '#0a2331', text: '#e2fbff', dim: '#7fb4c2', accent: '#3fd6e0', r: 8, glow: true, rgb: false, light: false, tr: 'fade', dur: 300, press: .96 },
-};
+// Themes: built-ins bundled with this APK (themes/builtin) win for known ids; unknown ids use the copy the PC embedded in the profile.
+const BUILTIN = Object.fromEntries(BUILTIN_THEMES.map(t => [t.themeId, t]));
 function themeOf(id) {
-  const t = S.profile?.themes?.find(x => x.themeId === id);
-  const b = BUILTIN[id] || BUILTIN.classic;
-  if (!t || BUILTIN[id]) return b;
-  const k = t.tokens || {};
-  return { bg: k.background, surface: k.surface, text: k.text, dim: k.textDim, accent: k.accent, r: k.radius ?? 18, glow: k.glow, rgb: k.rgb, light: k.light, tr: t.motion?.pageTransition || 'slide', dur: t.motion?.durationMs || 300, press: t.motion?.pressScale || .95 };
+  const raw = BUILTIN[id] || S.profile?.themes?.find(x => x.themeId === id) || BUILTIN.classic;
+  const t = normalizeTheme(raw), k = t.tokens;
+  return Object.assign(t, { bg: k.background, surface: k.surface, text: k.text, dim: k.textDim, accent: k.accent, r: k.radius, glow: k.glow, rgb: k.rgb, light: k.light,
+    tr: t.motion.pageTransition, dur: Math.max(160, t.motion.durationMs + 80), press: t.motion.pressScale });
 }
+const lowPower = () => !!(S.prefs.reduceMotion || (S.device.thermal ?? 0) >= 3 || (!S.device.charging && (S.device.battery ?? 100) <= 15));
+let pageFx = null;
+function startPageFx(i) {
+  pageFx?.destroy(); pageFx = null;
+  const el = track?.children[i]; if (!el || !el._theme) return;
+  const t = el._theme;
+  if (t.fx.background === 'none' && !t.fx.assetHash && t.fx.overlay === 'none') return;
+  pageFx = createFx(el, t, { assetUrl: h => '/files/' + h, isVideo: h => (S.profile?.assetMime?.[h] || '').startsWith('video/'), lowPower: lowPower(), reduced: document.documentElement.classList.contains('rm'), maxFps: 45 });
+  (el.querySelector('.scroller') || el.querySelector('.grid'))?.before(pageFx.layer);
+  pageFx.start();
+}
+document.addEventListener('visibilitychange', () => { if (document.hidden) pageFx?.stop(); else if (!S.ambient) pageFx?.start(); });
+let PHONE = new URLSearchParams(location.search).get('form') === 'phone'; // set from the native build flavour at boot (?form= only for previews)
+if (PHONE) document.documentElement.classList.add('phone');
 const portrait = () => window.innerHeight > window.innerWidth * 1.1;
 let lastPortrait = null;
 window.addEventListener('resize', () => { const p = portrait(); if (S.profile && lastPortrait !== null && p !== lastPortrait) buildDeck(); lastPortrait = p; });
@@ -228,9 +239,10 @@ function buildDeck() {
 
 function buildPage(pg, pi) {
   const t = themeOf(pg.themeId);
-  const page = h('div', `page ${t.glow ? 'theme-glow' : ''} ${t.rgb ? 'theme-rgb' : ''}`);
+  const page = h('div', 'page');
   page.dataset.page = pg.pageId;
   page.style.cssText = `--pbg:${t.bg};--surface-solid:${t.surface};--text:${t.text};--dim:${t.dim};--accent:${t.accent};--r:${t.r}px;--press:${t.press}`;
+  applyTheme(page, t); page._theme = t;
   if (pg.background?.assetHash) {
     const src = '/files/' + pg.background.assetHash;
     page.append(pg.background.kind === 'video' ? Object.assign(h('video', 'bgimg'), { src, muted: true, loop: true, autoplay: true, playsInline: true }) : Object.assign(h('img', 'bgimg'), { src }));
@@ -238,6 +250,7 @@ function buildPage(pg, pi) {
   } else if (pg.background?.color) page.style.setProperty('--pbg', pg.background.color);
   const grid = h('div', 'grid');
   // portrait reflow: a landscape grid (cols > rows) is transposed so tiles stay usable on a vertical screen; no overlap can occur
+  if (PHONE) return buildPhonePage(page, pg, t, grid);
   const flip = portrait() && pg.grid.columns > pg.grid.rows; buildFlip = flip;
   const cols = flip ? pg.grid.rows : pg.grid.columns, rows = flip ? pg.grid.columns : pg.grid.rows;
   grid.style.gridTemplateColumns = `repeat(${cols}, minmax(0,1fr))`;
@@ -253,8 +266,29 @@ function buildPage(pg, pi) {
   return page;
 }
 
+// ── phone-only APK: compact flow layout (reading order, 3 columns portrait / 5 landscape, page scrolls vertically) ──
+const PHONE_WIDE = new Set(['sensor', 'nowPlaying', 'visualizer', 'video', 'touchpad', 'joystick', 'clock']);
+function buildPhonePage(page, pg, t, grid) {
+  buildFlip = false;
+  const pc = innerWidth < 340 ? 2 : innerWidth > innerHeight ? 5 : 3;
+  grid.classList.add('phone-flow');
+  grid.style.gridTemplateColumns = `repeat(${pc}, minmax(0,1fr))`;
+  const tiles = (pg.tiles || []).filter(x => x.row + x.rowSpan <= pg.grid.rows && x.col + x.colSpan <= pg.grid.columns).sort((a, b) => a.row - b.row || a.col - b.col);
+  tiles.forEach((tile, i) => {
+    const te = buildTile(tile, i, t);
+    const wide = PHONE_WIDE.has(tile.kind) || tile.colSpan > 1;
+    const cs = !wide ? 1 : pc >= 5 ? Math.min(3, Math.max(2, tile.colSpan)) : pc; // portrait: wide tiles take the full width (no holes)
+    const rs = tile.kind === 'slider' && !tile.control?.vertical ? 1 : Math.min(2, Math.max(tile.rowSpan, tile.kind === 'slider' || tile.kind === 'touchpad' ? 2 : 1));
+    te.style.gridColumn = `span ${cs}`; te.style.gridRow = `span ${rs}`;
+    grid.append(te);
+  });
+  const scroller = h('div', 'scroller'); scroller.append(grid); page.append(scroller);
+  return page;
+}
+
 function tileShell(tile, i) {
-  const el = h('div', 'tile'); el.style.setProperty('--i', i);
+  const el = h('div', 'tile tdt'); el.style.setProperty('--i', i); fxEnter(el, i);
+  el.append(h('span', 'tdidle'));
   if (tile.style?.accent) el.style.setProperty('--ta', tile.style.accent);
   if (tile.style?.background) el.style.setProperty('--tbg', tile.style.background);
   if (tile.style?.foreground) el.style.setProperty('--tfg', tile.style.foreground);
@@ -299,7 +333,7 @@ function buildAction(reg, inn) {
   const iconRef = tile.iconRef || '';
   if (img && tile.style.imageMode !== 'icon') { el.prepend(Object.assign(h('img', 'cover'), { src: img, style: `opacity:${tile.style.imageOpacity ?? 1}` }), h('div', 'shade')); }
   const ico = iconRef.startsWith('asset:') ? `<img src="/files/${iconRef.slice(6)}">` : (img && tile.style.imageMode === 'icon') ? `<img src="${img}">` : icon(iconRef);
-  inn.innerHTML = `<div class="ico">${ico}</div>${tile.style?.showLabel !== false ? `<div class="lbl">${esc(tile.label)}</div>` : ''}<div class="badge-off">오프라인</div>`;
+  inn.innerHTML = `<div class="ico tdi">${ico}</div>${tile.style?.showLabel !== false ? `<div class="lbl tdl">${esc(tile.label)}</div>` : ''}<div class="badge-off">오프라인</div>`;
   const status = h('div', 'status'); el.append(status);
   let lastRun = null;
   reg.update = () => {
@@ -332,8 +366,7 @@ function gestures(el, tile, cb) {
     if (pager.swiping) return;
     down = { x: e.clientX, y: e.clientY, id: e.pointerId, fired: false };
     el.classList.add('pressed');
-    const r = el.getBoundingClientRect(), s = Math.max(r.width, r.height) * 2.2;
-    const rp = h('span', 'rip'); rp.style.cssText = `width:${s}px;height:${s}px;left:${e.clientX - r.left}px;top:${e.clientY - r.top}px`; el.append(rp); setTimeout(() => rp.remove(), 720);
+    const th = el.closest('.page')?._theme; if (th) fxPress(el, e.clientX, e.clientY, th); pageFx?.touch(e.clientX, e.clientY);
     if (waitSecond) { clearTimeout(waitSecond); waitSecond = null; down.second = true; }
     if (hasLong) lpTimer = setTimeout(() => { if (down) { down.fired = true; el.classList.remove('pressed'); call('haptic', 'long'); cb('longPress', e); } }, LP);
   });
@@ -654,18 +687,22 @@ function goTo(i, anim = true) {
   track.style.setProperty('--dur', (t.dur || 300) + 'ms');
   track.classList.toggle('anim', anim);
   track.style.transform = `translateX(${-i * 100}%)`;
+  track.style.transitionTimingFunction = t.tr === 'spring' ? 'cubic-bezier(.2,1.35,.35,1)' : '';
   [...track.children].forEach((p, k) => {
-    const off = k - i;
-    p.style.opacity = t.tr === 'fade' && off !== 0 ? 0 : 1;
-    p.style.transform = t.tr === 'parallax' && off !== 0 ? `scale(.92)` : '';
+    const off = k - i, side = Math.sign(off);
+    const tf = off === 0 ? '' : { parallax: 'scale(.92)', zoom: 'scale(.78)', cube: `perspective(1400px) rotateY(${-side * 38}deg) scale(.9)`, flip: `perspective(1400px) rotateY(${-side * 80}deg)`, glitch: 'scale(.97)' }[t.tr] || '';
+    p.style.opacity = (t.tr === 'fade' || t.tr === 'zoom' || t.tr === 'flip') && off !== 0 ? 0 : 1;
+    p.style.transform = tf; p.style.transformOrigin = side > 0 ? 'left center' : 'right center';
     p.style.transition = `opacity ${t.dur}ms, transform ${t.dur}ms var(--out)`;
     // only the visible page (±1) plays media; others release decoders
     p.querySelectorAll('video').forEach(v => { if (Math.abs(off) === 0 && v.closest('.tile') && (v.loop || v.classList.contains('bgimg'))) v.play().catch(() => {}); else if (Math.abs(off) > 0) v.pause(); });
   });
   if (changed && anim) {
     // replay entrance animation on the newly shown page
-    track.children[i].querySelectorAll('.tile').forEach(el => { el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; });
+    track.children[i].querySelectorAll('.tile').forEach((el, k) => fxEnter(el, k));
+    if (t.tr === 'glitch') { const pe = track.children[i]; pe.classList.remove('tdp-glitching'); void pe.offsetWidth; pe.classList.add('tdp-glitching'); setTimeout(() => pe.classList.remove('tdp-glitching'), 420); }
   }
+  if (changed || !pageFx) startPageFx(i);
   const pg = pages()[i]; S.prefs.lastPage = pg.pageId; call('setPref', 'lastPage', pg.pageId); call('pageSelected', pg.pageId, true);
   drawTop(); resubscribe();
 }
@@ -705,13 +742,16 @@ function armIdle() {
 document.addEventListener('pointerdown', () => { if (!S.ambient) armIdle(); }, true);
 
 // ───────────────────────── ambient (LIVING DECK) ─────────────────────────
-let ambTimer = null, shiftTimer = null, slideTimer = null;
+let ambTimer = null, shiftTimer = null, slideTimer = null, ambFx = null;
 function isNight(a) { try { const n = new Date(); const m = n.getHours() * 60 + n.getMinutes(); const [sh, sm] = a.nightStart.split(':').map(Number), [eh, em] = a.nightEnd.split(':').map(Number); const s = sh * 60 + sm, e = eh * 60 + em; return s <= e ? m >= s && m < e : m >= s || m < e; } catch { return false; } }
 function enterAmbient() {
   if (S.ambient || !S.profile) return;
   S.ambient = true; call('reportAmbient', 'enter'); resubscribe();
   const el = $('#ambient'); el.classList.remove('hidden'); el.innerHTML = '';
   el.append(h('div', 'aurora', '<i></i><i></i><i></i>'), h('div', 'content'), h('div', 'amb-status'));
+  pageFx?.stop();
+  const at = themeOf(S.profile.ambient.themeId); applyTheme(el, at);
+  if (at.fx.background !== 'none') { ambFx = createFx(el, at, { assetUrl: h => '/files/' + h, lowPower: true, maxFps: 30, reduced: document.documentElement.classList.contains('rm') }); el.querySelector('.aurora').classList.add('hidden'); ambFx.start(); }
   // the first touch only dismisses — the whole gesture is swallowed
   el.onpointerdown = e => { e.stopPropagation(); e.preventDefault(); el.onpointerup = ev => { ev.stopPropagation(); exitAmbient(); }; };
   drawAmbient();
@@ -723,6 +763,7 @@ function enterAmbient() {
 function exitAmbient() {
   if (!S.ambient) return;
   S.ambient = false; clearInterval(ambTimer); clearInterval(shiftTimer); clearInterval(slideTimer);
+  ambFx?.destroy(); ambFx = null; pageFx?.start();
   const el = $('#ambient'); el.style.animation = 'fade .25s reverse both'; setTimeout(() => { el.classList.add('hidden'); el.style.animation = ''; el.innerHTML = ''; }, 240);
   call('setScreen', false, -1); call('reportAmbient', 'exit'); resubscribe(); armIdle(); setOverlay(-1);
 }
@@ -731,7 +772,8 @@ function drawAmbient() {
   const night = isNight(a); const lowBat = !S.device.charging && (S.device.battery ?? 100) <= a.lowBatteryPercent; const hot = (S.device.thermal ?? 0) >= 3;
   call('setScreen', true, night ? a.nightBrightness : (lowBat || hot) ? Math.min(a.brightness, .25) : a.brightness);
   $('#ambient').classList.toggle('night', night);
-  $('#ambient .aurora').classList.toggle('hidden', night || hot || lowBat);
+  $('#ambient .aurora').classList.toggle('hidden', night || hot || lowBat || !!ambFx);
+  if (ambFx) (night || hot || lowBat) ? ambFx.stop() : ambFx.start();
   $('#ambient .amb-status').textContent = (S.link.canControl ? 'PC 연결됨' : 'PC 오프라인 · 마지막 값 표시') + (hot ? ' · 기기 과열로 효과 축소' : '') + (lowBat ? ' · 저전력' : '') + ' · 화면을 터치하면 돌아갑니다';
   c.innerHTML = '';
   const mode = a.mode;
@@ -819,6 +861,7 @@ async function onEvent(e) {
 // ───────────────────────── boot ─────────────────────────
 function boot() {
   const init = call('ready');
+  if (init?.formFactor === 'phone') { PHONE = true; document.documentElement.classList.add('phone'); }
   if (init) {
     Object.assign(S.prefs, init.prefs || {});
     S.link = init.link || S.link; S.catalog = init.catalog || {}; S.appState = init.appState; S.media = init.media; S.device = init.device || {};

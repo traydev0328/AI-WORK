@@ -4,8 +4,9 @@ const fs = require('fs'); const path = require('path'); const http = require('ht
 const ROOT = path.resolve(__dirname, '../app/src/main/assets/ui');
 const profile = fs.readFileSync(path.resolve(__dirname, '../../protocol/fixtures/default-profile.json'), 'utf8');
 const mock = fs.readFileSync(path.join(__dirname, 'mock-bridge.js'), 'utf8');
-const srv = http.createServer((q, r) => { const u = decodeURIComponent(new URL(q.url, 'http://x').pathname); const f = path.join(ROOT, u === '/' ? 'index.html' : u);
-  if (!f.startsWith(ROOT) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); }
+const FX = path.resolve(__dirname, '../app/build/generated/themeAssets/ui/fx'); // run ./gradlew bundleThemes first
+const srv = http.createServer((q, r) => { const u = decodeURIComponent(new URL(q.url, 'http://x').pathname); const f = u.startsWith('/fx/') ? path.join(FX, u.slice(4)) : path.join(ROOT, u === '/' ? 'index.html' : u);
+  if (!(f.startsWith(ROOT) || f.startsWith(FX)) || !fs.existsSync(f)) { r.writeHead(404); return r.end(); }
   r.writeHead(200, { 'content-type': f.endsWith('.js') ? 'text/javascript' : f.endsWith('.css') ? 'text/css' : 'text/html' }); fs.createReadStream(f).pipe(r); }).listen(0);
 (async () => {
   const port = srv.address().port; const out = process.argv[2]; fs.mkdirSync(out, { recursive: true });
@@ -18,6 +19,9 @@ const srv = http.createServer((q, r) => { const u = decodeURIComponent(new URL(q
     ['deck-gaming-tablet', 's=deck&page=gaming', { width: 1333, height: 800, deviceScaleFactor: 1.5, hasTouch: true }, 3000],
     ['deck-power-tablet', 's=deck&page=power', { width: 1333, height: 800, deviceScaleFactor: 1.5, hasTouch: true }, 3000],
     ['deck-main-phone', 's=deck', { width: 412, height: 915, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, 3000],
+    ['phone-app-main', 's=deck&form=phone', { width: 412, height: 915, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, 3000],
+    ['phone-app-media', 's=deck&form=phone&page=media', { width: 412, height: 915, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, 3000],
+    ['phone-app-system', 's=deck&form=phone&page=system', { width: 412, height: 915, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, 3000],
     ['deck-offline-tablet', 's=offline', { width: 1333, height: 800, deviceScaleFactor: 1.5, hasTouch: true }, 3000],
     ['splash', 's=pair', { width: 1333, height: 800, deviceScaleFactor: 1.5 }, 900],
   ];

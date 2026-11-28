@@ -198,6 +198,7 @@ public sealed partial class EngineHost : IDeckEngine, IDeckHostServices, IMacroH
         {
             var p = DefaultProfileFactory.Create();
             p.ProfileId = pid;
+            BuiltinThemes.EmbedUsed(p);
             Profiles.SaveDraft(p);
             Profiles.Commit(p, "초기 기본 프로필");
             Audit.Add("profile", "DEFAULT_PROFILE_CREATED", "info", pid);
@@ -226,6 +227,7 @@ public sealed partial class EngineHost : IDeckEngine, IDeckHostServices, IMacroH
     /// <summary>Validate → atomic revision commit → switch active → broadcast manifest. Previous revision kept on failure.</summary>
     public (bool ok, long revision, List<ValidationIssue> issues) Apply(Profile draft, string? note = null)
     {
+        BuiltinThemes.EmbedUsed(draft);
         var issues = ProfileValidator.Validate(draft, Assets.Exists);
         if (issues.Any(i => i.Severity == "error")) return (false, _active.Revision, issues);
         var (rev, _, _) = Profiles.Commit(draft, note);

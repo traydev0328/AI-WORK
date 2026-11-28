@@ -1,0 +1,58 @@
+{
+  "themeId": "gamer-pro",
+  "name": "GAMER PRO RGB",
+  "formatVersion": 2,
+  "author": "TRAY",
+  "description": "별자리처럼 이어지는 입자와 풀 RGB.",
+  "tags": [
+    "게이밍",
+    "RGB"
+  ],
+  "tokens": {
+    "background": "#08080F",
+    "surface": "#13131F",
+    "surfaceAlt": "#1B1B2C",
+    "text": "#F7F7FF",
+    "textDim": "#A3A3C2",
+    "accent": "#00E5FF",
+    "accent2": "#FF00C8",
+    "accent3": "#7CFF00",
+    "success": "#3CCB7F",
+    "warning": "#F5B23C",
+    "danger": "#F2545B",
+    "radius": 14,
+    "spacing": 10,
+    "shadow": 2,
+    "glow": true,
+    "rgb": true,
+    "outline": false,
+    "fontScale": 1.0,
+    "light": false,
+    "font": "system",
+    "labelCase": "none"
+  },
+  "motion": {
+    "pageTransition": "cube",
+    "durationMs": 300,
+    "pressScale": 0.96,
+    "press": "shockwave",
+    "idle": "pulse",
+    "stagger": true
+  },
+  "fx": {
+    "background": "particles",
+    "intensity": 0.75,
+    "speed": 1.0,
+    "colors": [],
+    "overlay": "none",
+    "assetDim": 0.35,
+    "interactive": true
+  },
+  "tile": {
+    "surface": "neon",
+    "shape": "rounded",
+    "border": 1.0,
+    "iconStyle": "tint",
+    "blur": 14
+  }
+}

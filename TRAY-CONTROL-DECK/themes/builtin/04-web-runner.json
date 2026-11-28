@@ -1,0 +1,63 @@
+{
+  "themeId": "web-runner",
+  "name": "WEB RUNNER",
+  "formatVersion": 2,
+  "author": "TRAY",
+  "description": "붉은빛·푸른빛 대비, 도시의 밤을 가르는 거미줄. 탭하면 거미줄이 터집니다.",
+  "tags": [
+    "히어로",
+    "코믹",
+    "액션"
+  ],
+  "tokens": {
+    "background": "#0A0B1A",
+    "surface": "#1A0F24",
+    "surfaceAlt": "#24142F",
+    "text": "#FFF5F5",
+    "textDim": "#C7A9B6",
+    "accent": "#E8222F",
+    "accent2": "#2350FF",
+    "accent3": "#FFFFFF",
+    "success": "#3CCB7F",
+    "warning": "#F5B23C",
+    "danger": "#F2545B",
+    "radius": 10,
+    "spacing": 10,
+    "shadow": 2,
+    "glow": true,
+    "rgb": false,
+    "outline": false,
+    "fontScale": 1.0,
+    "light": false,
+    "font": "condensed",
+    "labelCase": "upper"
+  },
+  "motion": {
+    "pageTransition": "zoom",
+    "durationMs": 230,
+    "pressScale": 0.94,
+    "press": "web",
+    "idle": "float",
+    "stagger": true
+  },
+  "fx": {
+    "background": "web",
+    "intensity": 0.7,
+    "speed": 1.0,
+    "colors": [
+      "#E8222F",
+      "#2350FF",
+      "#DDE3FF"
+    ],
+    "overlay": "vignette",
+    "assetDim": 0.35,
+    "interactive": true
+  },
+  "tile": {
+    "surface": "comic",
+    "shape": "cut",
+    "border": 2.5,
+    "iconStyle": "tint",
+    "blur": 14
+  }
+}

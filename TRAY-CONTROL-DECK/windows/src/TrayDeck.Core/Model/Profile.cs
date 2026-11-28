@@ -285,12 +285,24 @@ public sealed class AlertRule
     public string? SwitchPageId { get; set; }
 }
 
+/// <summary>
+/// Theme (format v2). Every field has a safe default so v1 themes keep working. Unknown fields written by newer or
+/// community-modified renderers are preserved in <see cref="Extra"/> (round-trip), so forks can extend the format.
+/// Authoring guide: themes/README.md · JSON schema: themes/schema/theme.schema.json
+/// </summary>
 public sealed class ThemeDef
 {
     public string ThemeId { get; set; } = "";
     public string Name { get; set; } = "";
+    public int FormatVersion { get; set; } = 2;
+    public string? Author { get; set; }
+    public string? Description { get; set; }
+    public List<string> Tags { get; set; } = [];
     public ThemeTokens Tokens { get; set; } = new();
     public ThemeMotion Motion { get; set; } = new();
+    public ThemeFx Fx { get; set; } = new();
+    public ThemeTileLook Tile { get; set; } = new();
+    [System.Text.Json.Serialization.JsonExtensionData] public Dictionary<string, System.Text.Json.JsonElement>? Extra { get; set; }
 }
 
 public sealed class ThemeTokens
@@ -301,6 +313,9 @@ public sealed class ThemeTokens
     public string Text { get; set; } = "#F2F5FA";
     public string TextDim { get; set; } = "#9AA6BD";
     public string Accent { get; set; } = "#4F7EFF";
+    /// <summary>Secondary/tertiary accents used by gradients, RGB borders and effects (null = derived from Accent).</summary>
+    public string? Accent2 { get; set; }
+    public string? Accent3 { get; set; }
     public string Success { get; set; } = "#3CCB7F";
     public string Warning { get; set; } = "#F5B23C";
     public string Danger { get; set; } = "#F2545B";
@@ -312,13 +327,54 @@ public sealed class ThemeTokens
     public bool Outline { get; set; }
     public double FontScale { get; set; } = 1.0;
     public bool Light { get; set; }
+    /// <summary>system | rounded | mono | condensed | serif | display (local font stacks only — nothing is downloaded)</summary>
+    public string Font { get; set; } = "system";
+    /// <summary>none | upper</summary>
+    public string LabelCase { get; set; } = "none";
 }
 
 public sealed class ThemeMotion
 {
-    public string PageTransition { get; set; } = "slide"; // slide|fade|spring|flip|parallax
+    public string PageTransition { get; set; } = "slide"; // slide|fade|spring|flip|parallax|zoom|cube|glitch
     public int DurationMs { get; set; } = 220;
     public double PressScale { get; set; } = 0.96;
+    /// <summary>Touch feedback: scale | ripple | burst | shockwave | glitch | web | spark | pixel</summary>
+    public string Press { get; set; } = "ripple";
+    /// <summary>Ambient tile animation: none | float | breathe | shimmer | scan | pulse</summary>
+    public string Idle { get; set; } = "none";
+    /// <summary>Tiles enter one after another when a page appears.</summary>
+    public bool Stagger { get; set; } = true;
+}
+
+public sealed class ThemeFx
+{
+    /// <summary>Animated page background (themes/runtime/themefx.js): none | aurora | stars | warp | particles | web | grid | matrix |
+    /// rain | snow | sakura | embers | bubbles | waves | hex | circuit | nebula | lightning | plasma | bokeh | fireflies | sunset | glitch | topo</summary>
+    public string Background { get; set; } = "none";
+    public double Intensity { get; set; } = 0.6;
+    public double Speed { get; set; } = 1.0;
+    /// <summary>Effect palette; empty = theme accents.</summary>
+    public List<string> Colors { get; set; } = [];
+    /// <summary>Screen overlay: none | scanlines | vignette | noise | crt | halftone</summary>
+    public string Overlay { get; set; } = "none";
+    /// <summary>Optional image/GIF/video under the effect (sha256 asset; packed into .traytheme).</summary>
+    public string? AssetHash { get; set; }
+    public double AssetDim { get; set; } = 0.35;
+    /// <summary>Effect reacts to touches (sparks, ripples in the background).</summary>
+    public bool Interactive { get; set; } = true;
+}
+
+public sealed class ThemeTileLook
+{
+    /// <summary>solid | glass | gradient | outline | neon | holo | metal | paper | comic</summary>
+    public string Surface { get; set; } = "solid";
+    /// <summary>rounded | pill | cut | sharp | blob</summary>
+    public string Shape { get; set; } = "rounded";
+    public double Border { get; set; } = 1.0;
+    /// <summary>tint | glow | duotone | mono</summary>
+    public string IconStyle { get; set; } = "tint";
+    /// <summary>Glass blur in px (glass/holo surfaces).</summary>
+    public int Blur { get; set; } = 14;
 }
 
 public sealed class AmbientConfig

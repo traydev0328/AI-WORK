@@ -1,5 +1,29 @@
 # TRAY Control Deck — 릴리스 노트
 
+## v1.2.0 (2026-11-28) — 테마 엔진 v2 · 오리지널 테마 36종
+
+- **폰 전용 APK 추가** (`TRAY_Control_Deck_Phone.apk`):
+  - 패키지 `com.tray.controldeck.phone`, 앱 이름 "TRAY Deck Phone"이라 태블릿 앱과 **별도 앱으로 함께 설치**됩니다. 페어링도 따로 합니다.
+  - 세로 고정입니다. 타일을 읽는 순서대로 3열(가로로 돌리면 5열)로 다시 배치하고, 넓은 타일은 한 줄을 다 씁니다. 페이지는 위아래로 스크롤됩니다.
+  - 태블릿 APK(`TRAY_Control_Deck.apk`)는 그대로 `com.tray.controldeck`입니다. 기존 설치 위에 업데이트됩니다.
+- **테마 36종**: 모두 오리지널 디자인이며 `themes/builtin/*.json` 파일 하나가 테마 하나입니다.
+  - 예: WEB RUNNER, NEON CITY, DIGITAL RAIN, DEEP SPACE, NORTHERN AURORA, SAKURA, MOLTEN CORE, STORM BREAKER, HOLOGRAM, GOLD LUXE, DRAGON FIRE 등
+- **애니메이션 엔진 themefx**(태블릿·Studio 공용):
+  - 배경 효과 24종 (캔버스, 화면에 보이는 페이지만 실행, FPS·해상도 상한, 저전력·과열 시 감속)
+  - 터치 효과 8종, 타일 재질 9종, 모양 5종, 대기 모션 6종, 오버레이 6종, 페이지 전환 8종
+  - 타일 순차 등장, 배경의 터치 반응, 대기 화면에도 테마 효과 적용
+- **.traytheme 테마팩**: 테마 여러 개와 이미지·영상을 묶은 ZIP. 가져오기·내보내기를 지원하고, 경로 순회·해시·크기·형식을 검증합니다 (엔진 IPC `theme.importPack` / `theme.exportPack`).
+- **누구나 고칠 수 있게**:
+  - JSON Schema와 Theme Lab(브라우저 미리보기)을 제공합니다.
+  - 모르는 필드는 보존하고, 모르는 효과 이름은 경고 후 기본값으로 표시합니다.
+  - 가이드: `themes/README.md`
+- 새 기본 프로필의 페이지 테마를 MIDNIGHT GLASS / FUTURISTIC / NEON CITY / DIGITAL RAIN / GAMER PRO / STORM BREAKER로 바꿨습니다. 기존 프로필은 그대로입니다.
+- 버전 차이 대비: 적용할 때 사용 중인 내장 테마의 최신 정의를 리비전에 함께 저장합니다. 그래서 구버전 태블릿도 새 테마를 표시할 수 있습니다.
+- 다음 단계에서 할 일:
+  - Studio 전용 테마 편집기(모든 항목 편집·실시간 효과 미리보기·테마팩 버튼)
+  - 고화질 영상 테마팩
+  - 현재는 Studio '테마' 화면에서 36종을 고르고 적용할 수 있습니다.
+
 ## v1.1.0 (2026-11-28) — HTML 디자인 전면 개편
 
 ### Android 앱 (TRAY_Control_Deck.apk, versionCode 2)

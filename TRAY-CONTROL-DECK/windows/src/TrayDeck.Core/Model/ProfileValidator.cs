@@ -94,6 +94,8 @@ public static partial class ProfileValidator
                 if (ra.Type == "action.run" && (ra.ActionId is null || !actionIds.Contains(ra.ActionId))) E($"rules[{r.RuleId}]", "규칙의 액션이 없습니다");
                 if (ra.Type == "macro.run" && (ra.MacroId is null || !macroIds.Contains(ra.MacroId))) E($"rules[{r.RuleId}]", "규칙의 매크로가 없습니다");
             }
+        ValidateThemes(p, E, W, CheckAsset);
+        if (!BuiltinThemes.Ids.Contains(p.Ambient.ThemeId) && p.Themes.All(t => t.ThemeId != p.Ambient.ThemeId)) W("ambient.themeId", "대기 화면 테마가 없어 기본 테마로 표시됩니다");
         foreach (var h in p.Ambient.PhotoHashes) CheckAsset("ambient.photos", h);
         if (p.Ambient.VideoHash is { } vh) CheckAsset("ambient.video", vh);
         return issues;
@@ -103,6 +105,54 @@ public static partial class ProfileValidator
             if (!HashRx().IsMatch(hash)) E(path, "잘못된 자산 해시");
             else if (assetExists != null && !assetExists(hash)) E(path, "자산 파일이 저장소에 없습니다");
         }
+    }
+
+    public const int MaxThemes = 300;
+    /// <summary>Known effect/style names. Unknown names are allowed (forks may add renderers) but produce a warning, and
+    /// renderers fall back to a safe default for names they do not implement.</summary>
+    public static readonly HashSet<string> FxBackgrounds = ["none", "aurora", "stars", "warp", "particles", "web", "grid", "matrix", "rain", "snow", "sakura", "embers", "bubbles", "waves", "hex", "circuit", "nebula", "lightning", "plasma", "bokeh", "fireflies", "sunset", "glitch", "topo"],
+        FxOverlays = ["none", "scanlines", "vignette", "noise", "crt", "halftone"],
+        TileSurfaces = ["solid", "glass", "gradient", "outline", "neon", "holo", "metal", "paper", "comic"],
+        TileShapes = ["rounded", "pill", "cut", "sharp", "blob"],
+        IconStyles = ["tint", "glow", "duotone", "mono"],
+        Presses = ["scale", "ripple", "burst", "shockwave", "glitch", "web", "spark", "pixel"],
+        Idles = ["none", "float", "breathe", "shimmer", "scan", "pulse"],
+        Transitions = ["slide", "fade", "spring", "flip", "parallax", "zoom", "cube", "glitch"],
+        Fonts = ["system", "rounded", "mono", "condensed", "serif", "display"];
+
+    private static void ValidateThemes(Profile p, Action<string, string> E, Action<string, string> W, Action<string, string> checkAsset)
+    {
+        if (p.Themes.Count > MaxThemes) E("themes", $"테마 수 상한 {MaxThemes} 초과");
+        var seen = new HashSet<string>();
+        foreach (var t in p.Themes) ValidateTheme(t, $"themes[{t.ThemeId}]", E, W, checkAsset, seen);
+    }
+
+    /// <summary>Validates one theme (also used for .traytheme import). Never throws.</summary>
+    public static void ValidateTheme(ThemeDef t, string tp, Action<string, string> E, Action<string, string> W, Action<string, string>? checkAsset = null, HashSet<string>? seen = null)
+    {
+        if (!IdRx().IsMatch(t.ThemeId ?? "")) E(tp, "잘못된 테마 ID (영문·숫자·._- 1~64자)");
+        else if (seen != null && !seen.Add(t.ThemeId)) E(tp, "중복 테마 ID");
+        if (string.IsNullOrWhiteSpace(t.Name) || t.Name.Length > 60) E(tp + ".name", "테마 이름은 1~60자");
+        if (t.FormatVersion is < 1 or > 2) W(tp + ".formatVersion", "이 버전이 모르는 테마 형식입니다 (알 수 없는 항목은 무시)");
+        if ((t.Description?.Length ?? 0) > 500 || (t.Author?.Length ?? 0) > 80 || t.Tags.Count > 20 || t.Tags.Any(x => x.Length > 24)) E(tp, "설명/작성자/태그가 너무 깁니다");
+        var k = t.Tokens;
+        foreach (var (name, c) in new[] { ("background", k.Background), ("surface", k.Surface), ("surfaceAlt", k.SurfaceAlt), ("text", k.Text), ("textDim", k.TextDim), ("accent", k.Accent), ("accent2", k.Accent2), ("accent3", k.Accent3), ("success", k.Success), ("warning", k.Warning), ("danger", k.Danger) })
+            if (c != null && !ColorRx().IsMatch(c)) E($"{tp}.tokens.{name}", $"잘못된 색상 {c} (#RRGGBB 또는 #RRGGBBAA)");
+        if (k.Radius is < 0 or > 48 || k.Spacing is < 0 or > 32 || k.FontScale is < 0.6 or > 2 || k.Shadow is < 0 or > 5) E(tp + ".tokens", "radius 0~48, spacing 0~32, fontScale 0.6~2, shadow 0~5");
+        var m = t.Motion;
+        if (m.DurationMs is < 0 or > 1200 || m.PressScale is < 0.8 or > 1) E(tp + ".motion", "durationMs 0~1200, pressScale 0.8~1");
+        var f = t.Fx;
+        if (!double.IsFinite(f.Intensity) || f.Intensity is < 0 or > 1 || !double.IsFinite(f.Speed) || f.Speed is < 0 or > 4 || f.AssetDim is < 0 or > 0.95) E(tp + ".fx", "intensity 0~1, speed 0~4, assetDim 0~0.95");
+        if (f.Colors.Count > 8) E(tp + ".fx.colors", "효과 색상은 최대 8개");
+        foreach (var c in f.Colors) if (!ColorRx().IsMatch(c)) E(tp + ".fx.colors", $"잘못된 색상 {c}");
+        if (f.AssetHash is { } ah) checkAsset?.Invoke(tp + ".fx.asset", ah);
+        if (t.Tile.Border is < 0 or > 6 || t.Tile.Blur is < 0 or > 40) E(tp + ".tile", "border 0~6, blur 0~40");
+        void Known(string path, string v, HashSet<string> set) { if (!set.Contains(v)) W(path, $"'{v}'은(는) 기본 렌더러가 모르는 값이라 기본값으로 표시됩니다"); }
+        Known(tp + ".fx.background", f.Background, FxBackgrounds); Known(tp + ".fx.overlay", f.Overlay, FxOverlays);
+        Known(tp + ".tile.surface", t.Tile.Surface, TileSurfaces); Known(tp + ".tile.shape", t.Tile.Shape, TileShapes); Known(tp + ".tile.iconStyle", t.Tile.IconStyle, IconStyles);
+        Known(tp + ".motion.press", m.Press, Presses); Known(tp + ".motion.idle", m.Idle, Idles); Known(tp + ".motion.pageTransition", m.PageTransition, Transitions);
+        Known(tp + ".tokens.font", k.Font, Fonts);
+        if (t.Extra is { Count: > 0 } x && System.Text.Json.JsonSerializer.Serialize(x).Length > 64 * 1024) E(tp, "확장 필드가 너무 큽니다 (64KiB)");
     }
 
     public static HashSet<string> CollectAssetHashes(Profile p)
@@ -121,6 +171,7 @@ public static partial class ProfileValidator
         }
         foreach (var h in p.Ambient.PhotoHashes) Add(h);
         Add(p.Ambient.VideoHash);
+        foreach (var t in p.Themes) Add(t.Fx.AssetHash);
         return s;
     }
 }

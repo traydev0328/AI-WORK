@@ -14,7 +14,7 @@
         "columns": 5,
         "rows": 3
       },
-      "themeId": "classic",
+      "themeId": "midnight-glass",
       "tiles": [
         {
           "tileId": "t-browser",
@@ -725,7 +725,7 @@
         "columns": 5,
         "rows": 3
       },
-      "themeId": "rgb",
+      "themeId": "neon-city",
       "tiles": [
         {
           "tileId": "m-now",
@@ -972,7 +972,7 @@
         "columns": 5,
         "rows": 3
       },
-      "themeId": "classic",
+      "themeId": "digital-rain",
       "tiles": [
         {
           "tileId": "d-code",
@@ -1205,7 +1205,7 @@
         "columns": 5,
         "rows": 3
       },
-      "themeId": "rgb",
+      "themeId": "gamer-pro",
       "tiles": [
         {
           "tileId": "g-fps",
@@ -1557,7 +1557,7 @@
         "columns": 5,
         "rows": 3
       },
-      "themeId": "white",
+      "themeId": "storm-breaker",
       "tiles": [
         {
           "tileId": "p-lock",
@@ -2365,120 +2365,7 @@
       "message": "GPU 온도가 높습니다"
     }
   ],
-  "themes": [
-    {
-      "themeId": "classic",
-      "name": "CLASSIC DARK",
-      "tokens": {
-        "background": "#11151F",
-        "surface": "#1A2030",
-        "surfaceAlt": "#232B3E",
-        "text": "#F2F5FA",
-        "textDim": "#98A3B8",
-        "accent": "#4F7EFF",
-        "success": "#3CCB7F",
-        "warning": "#F5B23C",
-        "danger": "#F2545B",
-        "radius": 18,
-        "spacing": 10,
-        "shadow": 2,
-        "glow": false,
-        "rgb": false,
-        "outline": false,
-        "fontScale": 1,
-        "light": false
-      },
-      "motion": {
-        "pageTransition": "slide",
-        "durationMs": 220,
-        "pressScale": 0.96
-      }
-    },
-    {
-      "themeId": "white",
-      "name": "PREMIUM WHITE",
-      "tokens": {
-        "background": "#F4F6FA",
-        "surface": "#FFFFFF",
-        "surfaceAlt": "#EBEEF5",
-        "text": "#141A26",
-        "textDim": "#5E6A80",
-        "accent": "#4276E5",
-        "success": "#1FA463",
-        "warning": "#D98A00",
-        "danger": "#D93A42",
-        "radius": 22,
-        "spacing": 10,
-        "shadow": 3,
-        "glow": false,
-        "rgb": false,
-        "outline": false,
-        "fontScale": 1,
-        "light": true
-      },
-      "motion": {
-        "pageTransition": "spring",
-        "durationMs": 240,
-        "pressScale": 0.97
-      }
-    },
-    {
-      "themeId": "rgb",
-      "name": "EXTREME RGB",
-      "tokens": {
-        "background": "#160F28",
-        "surface": "#21173A",
-        "surfaceAlt": "#2C1F4D",
-        "text": "#F7F2FF",
-        "textDim": "#B5A6D6",
-        "accent": "#B15CFF",
-        "success": "#3CCB7F",
-        "warning": "#F5B23C",
-        "danger": "#F2545B",
-        "radius": 16,
-        "spacing": 10,
-        "shadow": 1,
-        "glow": true,
-        "rgb": true,
-        "outline": true,
-        "fontScale": 1,
-        "light": false
-      },
-      "motion": {
-        "pageTransition": "parallax",
-        "durationMs": 260,
-        "pressScale": 0.95
-      }
-    },
-    {
-      "themeId": "futuristic",
-      "name": "FUTURISTIC",
-      "tokens": {
-        "background": "#071C28",
-        "surface": "#0B2636",
-        "surfaceAlt": "#0F3245",
-        "text": "#E2FBFF",
-        "textDim": "#7FB4C2",
-        "accent": "#39CED9",
-        "success": "#3CCB7F",
-        "warning": "#F5B23C",
-        "danger": "#F2545B",
-        "radius": 6,
-        "spacing": 10,
-        "shadow": 0,
-        "glow": true,
-        "rgb": false,
-        "outline": true,
-        "fontScale": 1,
-        "light": false
-      },
-      "motion": {
-        "pageTransition": "fade",
-        "durationMs": 200,
-        "pressScale": 0.97
-      }
-    }
-  ],
+  "themes": [],
   "ambient": {
     "enabled": true,
     "timeoutSec": 300,

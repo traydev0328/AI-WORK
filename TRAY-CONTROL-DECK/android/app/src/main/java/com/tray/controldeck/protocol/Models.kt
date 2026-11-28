@@ -24,13 +24,13 @@ data class Profile(
     val loopPages: Boolean = false,
     val pages: List<Page> = emptyList(),
     val actions: List<ActionDef> = emptyList(),
-    val themes: List<ThemeDef> = emptyList(),
+    /** Theme JSON passed through untouched to the HTML renderer (format v2 + unknown extension fields are preserved). */
+    val themes: List<kotlinx.serialization.json.JsonObject> = emptyList(),
     val ambient: AmbientConfig = AmbientConfig(),
     val settings: DeckSettings = DeckSettings(),
 ) {
     val sortedPages: List<Page> get() = pages.sortedBy { it.order }
     fun action(id: String?): ActionDef? = actions.firstOrNull { it.actionId == id }
-    fun theme(id: String?): ThemeDef = themes.firstOrNull { it.themeId == id } ?: BuiltinThemes.byId(id)
 }
 
 @Serializable
@@ -140,31 +140,8 @@ data class ActionDef(
     val tabletLocal: Boolean get() = type in setOf("deck.page", "deck.ambient", "pc.wake")
 }
 
-@Serializable
-data class ThemeDef(val themeId: String = "", val name: String = "", val tokens: ThemeTokens = ThemeTokens(), val motion: ThemeMotion = ThemeMotion())
 
-@Serializable
-data class ThemeTokens(
-    val background: String = "#11151F",
-    val surface: String = "#1A2030",
-    val surfaceAlt: String = "#232B3E",
-    val text: String = "#F2F5FA",
-    val textDim: String = "#9AA6BD",
-    val accent: String = "#4F7EFF",
-    val success: String = "#3CCB7F",
-    val warning: String = "#F5B23C",
-    val danger: String = "#F2545B",
-    val radius: Int = 18,
-    val spacing: Int = 10,
-    val shadow: Int = 2,
-    val glow: Boolean = false,
-    val rgb: Boolean = false,
-    val outline: Boolean = false,
-    val fontScale: Double = 1.0,
-    val light: Boolean = false,
-)
 
-@Serializable data class ThemeMotion(val pageTransition: String = "slide", val durationMs: Int = 220, val pressScale: Double = 0.96)
 
 @Serializable
 data class AmbientConfig(
@@ -186,13 +163,6 @@ data class AmbientConfig(
     val themeId: String = "futuristic",
 )
 
-object BuiltinThemes {
-    val classic = ThemeDef("classic", "CLASSIC DARK", ThemeTokens())
-    val white = ThemeDef("white", "PREMIUM WHITE", ThemeTokens(background = "#F4F6FA", surface = "#FFFFFF", surfaceAlt = "#EBEEF5", text = "#141A26", textDim = "#5E6A80", accent = "#4276E5", success = "#1FA463", warning = "#D98A00", danger = "#D93A42", radius = 22, shadow = 3, light = true), ThemeMotion("spring", 240, 0.97))
-    val rgb = ThemeDef("rgb", "EXTREME RGB", ThemeTokens(background = "#160F28", surface = "#21173A", surfaceAlt = "#2C1F4D", text = "#F7F2FF", textDim = "#B5A6D6", accent = "#B15CFF", radius = 16, shadow = 1, glow = true, rgb = true, outline = true), ThemeMotion("parallax", 260, 0.95))
-    val futuristic = ThemeDef("futuristic", "FUTURISTIC", ThemeTokens(background = "#071C28", surface = "#0B2636", surfaceAlt = "#0F3245", text = "#E2FBFF", textDim = "#7FB4C2", accent = "#39CED9", radius = 6, shadow = 0, glow = true, outline = true), ThemeMotion("fade", 200, 0.97))
-    fun byId(id: String?): ThemeDef = when (id) { "white" -> white; "rgb" -> rgb; "futuristic" -> futuristic; else -> classic }
-}
 
 /** QR payload from Studio (spec §04.2). Contains no long-term secrets. */
 @Serializable
