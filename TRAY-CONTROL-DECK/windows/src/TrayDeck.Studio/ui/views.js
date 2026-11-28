@@ -734,6 +734,33 @@ async function LogsView(root, scope) {
 }
 
 // ════════════════════════ SETTINGS ════════════════════════
+/** Weather (opt-in): Open-Meteo, free, no key. Only rounded coordinates are sent, every 15 min, while enabled. */
+function weatherCard() {
+  const box = h('div');
+  (async () => {
+    const [en, lat, lon, place] = await Promise.all(['weather.enabled', 'weather.lat', 'weather.lon', 'weather.place'].map(k => E('settings.get', { key: k })));
+    const cur = h('div', { class: 'dim small', style: { margin: '6px 0 10px' } }, place ? `현재 위치: ${place} (${(+lat).toFixed(2)}, ${(+lon).toFixed(2)})` : '위치가 지정되지 않았습니다');
+    const results = h('div', { class: 'list', style: { marginTop: '8px' } });
+    const q = text('', () => { }, { placeholder: '도시 이름 (예: 서울, 부산, Tokyo)' });
+    const search = async () => {
+      if (!q.value.trim()) return;
+      results.innerHTML = '';
+      const r = await T('weather.geocode', { query: q.value.trim() }, 20000);
+      if (!r?.length) { results.append(dim(r ? '검색 결과가 없습니다' : 'PC가 인터넷에 연결되어 있는지 확인해 주세요')); return; }
+      for (const x of r) results.append(h('div', { class: 'li', onclick: async () => {
+        const label = [x.name, x.admin, x.country].filter(Boolean).join(', ');
+        await T('settings.set', { key: 'weather.lat', value: x.lat }); await T('settings.set', { key: 'weather.lon', value: x.lon });
+        await T('settings.set', { key: 'weather.place', value: x.name }); await T('settings.set', { key: 'weather.enabled', value: true });
+        cur.textContent = `현재 위치: ${label} (${x.lat.toFixed(2)}, ${x.lon.toFixed(2)})`; results.innerHTML = ''; toast(`날씨 위치를 ${x.name}(으)로 설정했습니다`, 'ok');
+      } }, h('span', { class: 'ic' }, ic('pin')), h('span', { class: 'tx' }, h('strong', null, x.name), h('small', null, [x.admin, x.country].filter(Boolean).join(', ') + ` · ${x.lat.toFixed(2)}, ${x.lon.toFixed(2)}`))));
+    };
+    q.addEventListener('keydown', e => { if (e.key === 'Enter') search(); });
+    box.append(toggle('날씨 사용 (PC가 15분마다 Open‑Meteo에 현재 날씨를 요청)', en === true, v => T('settings.set', { key: 'weather.enabled', value: v })), cur,
+      h('div', { class: 'row', style: { flexWrap: 'nowrap' } }, h('div', { class: 'search', style: { flex: 1 } }, ic('search'), q), btn('검색', search, { cls: 'primary', icon: 'search' })), results);
+  })();
+  return cardH('날씨', 'wxcloud', '날씨 타일·대기 화면에 쓰입니다. 무료(Open‑Meteo, API 키·가입 불필요)이며, 켠 경우에만 고른 위치의 좌표(약 1km 단위로 반올림)만 전송합니다. 데이터 출처: Open‑Meteo.com (CC BY 4.0)', box);
+}
+
 async function SettingsView(root, scope) {
   const get = k => E('settings.get', { key: k });
   const set = (k, v) => T('settings.set', { key: k, value: v });
@@ -768,6 +795,7 @@ async function SettingsView(root, scope) {
         field('센서 상세 기록(시간)', intIn(rawH, 1, 720, 'history.rawHours', 24)),
         field('1분 집계 보존(일)', intIn(aggD, 1, 3650, 'history.aggDays', 30)),
         field('화면 캡처 폴더', text(shot ?? '', v => set('screenshot.dir', v || null))))),
+    weatherCard(),
     cardH('프로필', 'grid', null, profBox, h('div', { class: 'row', style: { marginTop: '12px' } },
       btn('새 프로필 (기본 템플릿)', async () => { await T('profile.create', { name: '새 프로필', template: 'default' }); fillProfiles(); }, { icon: 'plus' }),
       btn('새 빈 프로필', async () => { await T('profile.create', { name: '빈 프로필', template: 'empty' }); fillProfiles(); }, { icon: 'plus' }))),

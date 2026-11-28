@@ -95,6 +95,18 @@ class ProtocolTest {
         assertThrows(IllegalStateException::class.java) { a.store(h.reversed(), 3, data.inputStream()) {} } // size overrun
     }
 
+    /** Slideshow photos and theme background assets must be kept by the tablet cache (parity with the engine). */
+    @Test fun widgetAndThemeAssetsCollected() {
+        val a = "a".repeat(64); val b = "b".repeat(64)
+        var json = File(fixtures, "default-profile.json").readText()
+        json = json.replaceFirst("\"tiles\": [", "\"tiles\": [{\"tileId\":\"t-show\",\"kind\":\"slideshow\",\"row\":0,\"col\":0,\"widget\":{\"assetHashes\":[\"$a\"],\"intervalSec\":5}},")
+        json = json.replaceFirst("\"themes\": []", "\"themes\": [{\"themeId\":\"x\",\"name\":\"X\",\"fx\":{\"background\":\"stars\",\"assetHash\":\"$b\"}}]")
+        val p = DeckJson.decodeFromString(Profile.serializer(), json)
+        assertTrue(p.assetHashes().containsAll(listOf(a, b)))
+        // the widget config survives re-encoding for the WebView
+        assertTrue(DeckJson.encodeToString(Profile.serializer(), p).contains("\"intervalSec\":5"))
+    }
+
     @Test fun assetHashesCollected() {
         val p = DeckJson.decodeFromString(Profile.serializer(), File(fixtures, "default-profile.json").readText())
         assertTrue(p.assetHashes().isEmpty())

@@ -76,6 +76,8 @@ data class Tile(
     val sensor: SensorTileConfig? = null,
     val control: ControlConfig? = null,
     val media: MediaTileConfig? = null,
+    /** Widget config (timer/note/weather/calendar/slideshow) passed through to the HTML renderer. */
+    val widget: kotlinx.serialization.json.JsonObject? = null,
     val debounceMs: Int = 250,
     val stateKey: String? = null,
 )
@@ -94,6 +96,18 @@ data class TileStyle(
     val animation: String = "default",
     val showLabel: Boolean = true,
     val states: Map<String, StateStyle>? = null,
+    // advanced per-tile look (v1.3) — mirrored from the engine model so they survive re-encoding for the WebView
+    val background2: String? = null,
+    val gradientAngle: Int = 135,
+    val borderColor: String? = null,
+    val borderWidth: Double = -1.0,
+    val radius: Int = -1,
+    val iconScale: Double = 1.0,
+    val labelPos: String = "center",
+    val fontWeight: Int = 700,
+    val badge: String? = null,
+    val press: String? = null,
+    val idle: String? = null,
 )
 
 @Serializable data class StateStyle(val accent: String? = null, val background: String? = null, val iconRef: String? = null, val label: String? = null)

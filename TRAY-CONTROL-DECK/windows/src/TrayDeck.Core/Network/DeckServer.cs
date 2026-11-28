@@ -76,8 +76,12 @@ public sealed class ClientSession
     private readonly Channel<Envelope> _high = Channel.CreateBounded<Envelope>(new BoundedChannelOptions(512) { FullMode = BoundedChannelFullMode.Wait });
     private readonly Channel<Envelope> _low = Channel.CreateBounded<Envelope>(new BoundedChannelOptions(64) { FullMode = BoundedChannelFullMode.DropOldest });
     private long _seq;
-    private readonly CancellationTokenSource _cts = new();
-    public CancellationToken Closing => _cts.Token;
+    private readonly CancellationTokenSource _cts = new();      // writer loop + general shutdown
+    // The receive side gets its own token, cancelled only AFTER the close handshake: cancelling a pending
+    // WebSocket ReceiveAsync aborts the socket immediately, which dropped final error frames (e.g. DEVICE_REVOKED) under load.
+    private readonly CancellationTokenSource _recvCts = new();
+    private int _closing;
+    public CancellationToken Closing => _recvCts.Token;
 
     internal ClientSession(WebSocket ws, IPAddress? remote) { Ws = ws; Remote = remote; }
 
@@ -125,18 +129,19 @@ public sealed class ClientSession
 
     public void Close(WebSocketCloseStatus status, string reason)
     {
-        if (_cts.IsCancellationRequested) return;
-        _cts.Cancel();
+        if (Interlocked.Exchange(ref _closing, 1) == 1) return;
+        _cts.Cancel(); // stops the writer loop; the receive loop keeps running until the peer acknowledges the close
         _ = Task.Run(async () =>
         {
             try
             {
                 using var t = new CancellationTokenSource(2000);
                 if (Ws.State == WebSocketState.Open) await Ws.CloseOutputAsync(status, reason, t.Token);
-                // let buffered TLS output (e.g. a final error frame) reach the peer before tearing down
-                for (int i = 0; i < 20 && Ws.State is WebSocketState.CloseSent or WebSocketState.Open; i++) await Task.Delay(50);
+                // let buffered TLS output (e.g. a final error frame) reach the peer and wait for its close reply
+                for (int i = 0; i < 40 && Ws.State is WebSocketState.CloseSent or WebSocketState.Open; i++) await Task.Delay(50);
             }
             catch { }
+            try { _recvCts.Cancel(); } catch { }
             try { if (Ws.State != WebSocketState.Closed) Ws.Abort(); } catch { }
         });
     }

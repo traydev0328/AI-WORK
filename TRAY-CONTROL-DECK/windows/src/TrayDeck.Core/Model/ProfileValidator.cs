@@ -70,11 +70,26 @@ public static partial class ProfileValidator
                 if (t.Kind == TileKinds.Sensor && (t.Sensor is null || t.Sensor.SensorIds.Count == 0)) E(tp, "센서를 선택해 주세요");
                 if (t.Kind == TileKinds.Video && t.Media?.AssetHash is null) E(tp, "영상 파일이 필요합니다");
                 if (t.Media?.AssetHash is { } mh) CheckAsset(tp + ".media", mh);
+                if (TileKinds.Widgets.Contains(t.Kind)) ValidateWidget(t, tp, E, CheckAsset, actionIds);
                 if (t.Media?.PosterHash is { } ph) CheckAsset(tp + ".media.poster", ph);
                 if (t.Style.ImageHash is { } ih) CheckAsset(tp + ".style.image", ih);
                 if (t.IconRef is { } ir && ir.StartsWith("asset:")) CheckAsset(tp + ".iconRef", ir[6..]);
-                foreach (var col in new[] { t.Style.Accent, t.Style.Background, t.Style.Foreground })
+                foreach (var col in new[] { t.Style.Accent, t.Style.Background, t.Style.Foreground, t.Style.Background2, t.Style.BorderColor })
                     if (col != null && !ColorRx().IsMatch(col)) E(tp + ".style", $"잘못된 색상 {col}");
+                var st = t.Style;
+                if (st.GradientAngle is < 0 or > 360 || st.BorderWidth is < -1 or > 12 || st.Radius is < -1 or > 64 || st.IconScale is < 0.3 or > 2 || st.FontWeight is < 100 or > 900)
+                    E(tp + ".style", "각도 0~360, 테두리 -1~12, 모서리 -1~64, 아이콘 0.3~2, 굵기 100~900");
+                if (st.LabelPos is not ("center" or "top" or "bottom")) E(tp + ".style.labelPos", "라벨 위치는 center/top/bottom");
+                if ((st.Badge?.Length ?? 0) > 8) E(tp + ".style.badge", "배지는 8자까지");
+                if (st.Press != null && !Presses.Contains(st.Press)) W(tp + ".style.press", $"'{st.Press}'은(는) 기본 렌더러가 모르는 터치 효과입니다");
+                if (st.Idle != null && !Idles.Contains(st.Idle)) W(tp + ".style.idle", $"'{st.Idle}'은(는) 기본 렌더러가 모르는 대기 모션입니다");
+                if (st.States != null)
+                    foreach (var (sk, sv) in st.States)
+                    {
+                        if (sk is not ("ACTIVE" or "FAILED" or "RUNNING")) E(tp + ".style.states", $"알 수 없는 상태 {sk}");
+                        foreach (var col in new[] { sv.Accent, sv.Background }) if (col != null && !ColorRx().IsMatch(col)) E(tp + ".style.states", $"잘못된 색상 {col}");
+                        if ((sv.Label?.Length ?? 0) > 80) E(tp + ".style.states", "상태 라벨이 너무 깁니다");
+                    }
             }
         }
         if (!pageIds.Contains(p.HomePageId)) E("homePageId", "홈 페이지가 존재하지 않습니다");
@@ -104,6 +119,32 @@ public static partial class ProfileValidator
         {
             if (!HashRx().IsMatch(hash)) E(path, "잘못된 자산 해시");
             else if (assetExists != null && !assetExists(hash)) E(path, "자산 파일이 저장소에 없습니다");
+        }
+    }
+
+    private static void ValidateWidget(Tile t, string tp, Action<string, string> E, Action<string, string> checkAsset, HashSet<string> actionIds)
+    {
+        var w = t.Widget ?? new WidgetConfig();
+        switch (t.Kind)
+        {
+            case TileKinds.Timer:
+                if (w.TimerMode is not (null or "countdown" or "stopwatch" or "pomodoro")) E(tp + ".widget.timerMode", "타이머 방식은 countdown/stopwatch/pomodoro");
+                if (w.DurationSec is < 1 or > 86_400) E(tp + ".widget", "타이머 시간은 1초~24시간");
+                if (w.WorkMin is < 1 or > 240 || w.BreakMin is < 1 or > 120 || w.LongBreakMin is < 1 or > 180 || w.Rounds is < 1 or > 12) E(tp + ".widget", "포모도로 설정 범위 오류");
+                if (w.OnFinishActionId is { } a && !actionIds.Contains(a)) E(tp + ".widget.onFinishActionId", $"존재하지 않는 액션 {a}");
+                break;
+            case TileKinds.Note:
+                if ((w.Text?.Length ?? 0) > 4000) E(tp + ".widget.text", "메모는 4000자까지");
+                break;
+            case TileKinds.Slideshow:
+                if (w.AssetHashes.Count == 0) E(tp + ".widget", "사진을 1장 이상 선택해 주세요");
+                if (w.AssetHashes.Count > 200) E(tp + ".widget", "사진은 200장까지");
+                if (w.IntervalSec is < 2 or > 3600) E(tp + ".widget.intervalSec", "간격은 2초~1시간");
+                foreach (var h in w.AssetHashes) checkAsset(tp + ".widget.assets", h);
+                break;
+            case TileKinds.Calendar:
+                if (w.FirstDay is not (0 or 1)) E(tp + ".widget.firstDay", "주 시작은 0(일) 또는 1(월)");
+                break;
         }
     }
 
@@ -165,6 +206,7 @@ public static partial class ProfileValidator
             foreach (var t in pg.Tiles)
             {
                 Add(t.Media?.AssetHash); Add(t.Media?.PosterHash); Add(t.Style.ImageHash);
+                if (t.Widget != null) foreach (var h in t.Widget.AssetHashes) Add(h);
                 if (t.IconRef?.StartsWith("asset:") == true) Add(t.IconRef[6..]);
                 if (t.Style.States != null) foreach (var st in t.Style.States.Values) if (st.IconRef?.StartsWith("asset:") == true) Add(st.IconRef[6..]);
             }

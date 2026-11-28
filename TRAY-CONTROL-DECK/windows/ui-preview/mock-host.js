@@ -2,8 +2,18 @@
 // Values below are sample data for layout checks; the shipped Studio never loads this file.
 (() => {
   const profile = window.__PROFILE__, actions = window.__ACTIONS__;
+  // preview-only sample macro (sample-macro) so the flow editor has branches/loops to draw
+  if (profile && !(profile.macros || []).length) {
+    const a0 = profile.actions[0]?.actionId, a1 = profile.actions[1]?.actionId;
+    const st = (o) => ({ kind: 'action', delayMs: 0, count: 1, timeoutMs: 30000, onFailure: 'STOP', retries: 2, ...o });
+    profile.macros = [{ macroId: 'sample-macro', name: '방송 시작 루틴', timeoutSec: 300, allowLongRunning: false, steps: [
+      st({ stepId: 's1', kind: 'action', actionId: a0 }), st({ stepId: 's2', kind: 'delay', delayMs: 1500 }),
+      st({ stepId: 's3', kind: 'condition', condition: { field: 'time.hour', op: 'ge', value: 18 }, then: [st({ stepId: 's4', kind: 'page', pageId: 'media' })], else: [st({ stepId: 's5', kind: 'log', message: '낮 방송' })] }),
+      st({ stepId: 's6', kind: 'loop', count: 3, body: [st({ stepId: 's7', kind: 'action', actionId: a1 }), st({ stepId: 's8', kind: 'delay', delayMs: 500 })] }),
+      st({ stepId: 's9', kind: 'confirm', message: '녹화를 시작할까요?' })] }];
+  }
   const tk = (o) => ({ background: '#11151F', surface: '#1A2030', surfaceAlt: '#232B3E', text: '#F2F5FA', textDim: '#9AA6BD', accent: '#4F7EFF', success: '#3CCB7F', warning: '#F5B23C', danger: '#F2545B', radius: 18, spacing: 10, shadow: 2, glow: false, rgb: false, outline: false, fontScale: 1, light: false, ...o });
-  const themes = [
+  const themes = window.__THEMES__ || [
     { themeId: 'classic', name: 'CLASSIC DARK', tokens: tk({ textDim: '#98A3B8' }), motion: { pageTransition: 'slide', durationMs: 220, pressScale: .96 } },
     { themeId: 'white', name: 'PREMIUM WHITE', tokens: tk({ background: '#F4F6FA', surface: '#FFFFFF', surfaceAlt: '#EBEEF5', text: '#141A26', textDim: '#5E6A80', accent: '#4276E5', success: '#1FA463', warning: '#D98A00', danger: '#D93A42', radius: 22, light: true }), motion: { pageTransition: 'spring', durationMs: 240, pressScale: .97 } },
     { themeId: 'rgb', name: 'EXTREME RGB', tokens: tk({ background: '#160F28', surface: '#21173A', surfaceAlt: '#2C1F4D', text: '#F7F2FF', textDim: '#B5A6D6', accent: '#B15CFF', radius: 16, glow: true, rgb: true, outline: true }), motion: { pageTransition: 'parallax', durationMs: 260, pressScale: .95 } },

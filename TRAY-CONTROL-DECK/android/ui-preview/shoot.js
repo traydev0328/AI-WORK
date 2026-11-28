@@ -22,6 +22,8 @@ const srv = http.createServer((q, r) => { const u = decodeURIComponent(new URL(q
     ['phone-app-main', 's=deck&form=phone', { width: 412, height: 915, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, 3000],
     ['phone-app-media', 's=deck&form=phone&page=media', { width: 412, height: 915, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, 3000],
     ['phone-app-system', 's=deck&form=phone&page=system', { width: 412, height: 915, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, 3000],
+    ['widgets-tablet', 's=deck&page=widgets', { width: 1333, height: 800, deviceScaleFactor: 1.5, hasTouch: true }, 3000],
+    ['widgets-phone', 's=deck&form=phone&page=widgets', { width: 412, height: 915, deviceScaleFactor: 2, isMobile: true, hasTouch: true }, 3000],
     ['deck-offline-tablet', 's=offline', { width: 1333, height: 800, deviceScaleFactor: 1.5, hasTouch: true }, 3000],
     ['splash', 's=pair', { width: 1333, height: 800, deviceScaleFactor: 1.5 }, 900],
   ];
@@ -33,6 +35,7 @@ const srv = http.createServer((q, r) => { const u = decodeURIComponent(new URL(q
     p.on('pageerror', e => errors.push(`${name}: ${e.message}`)); p.on('console', m => { if (m.type() === 'error') errors.push(`${name}: ${m.text()}`); });
     await p.goto(`http://127.0.0.1:${port}/index.html?${q}`); await p.waitForTimeout(wait);
     await p.screenshot({ path: path.join(out, name + '.png') });
+    if (name === 'widgets-tablet') { await p.click('#deck .page[data-page="widgets"] .tile.timer .tm-go >> nth=0'); await p.waitForTimeout(2200); await p.screenshot({ path: path.join(out, 'widgets-timer-running.png') }); }
     if (name === 'deck-main-tablet') {
       // interaction checks: tap a button → success burst; open settings sheet; open page picker
       await p.click('.tile.act >> nth=0'); await p.waitForTimeout(150); await p.screenshot({ path: path.join(out, 'deck-tap-feedback.png') });

@@ -114,3 +114,11 @@
 .gfx-saver [data-td] .tdt { backdrop-filter: none !important; -webkit-backdrop-filter: none !important; }
 .gfx-saver [data-td] .tdt, .gfx-saver [data-td] .tdt::before, .gfx-saver [data-td] .tdt::after, .gfx-saver .tdt > .tdidle, .gfx-saver .tdfx-overlay { animation: none !important; }
 .gfx-saver [data-td-surface="glass"] .tdt, .gfx-saver [data-td-surface="holo"] .tdt { background: var(--tbg, var(--td-surface)); }
+
+/* per-tile idle override (tile style.idle) — beats the theme-level idle */
+[data-td] .tdt[data-idle="none"] { animation: none; }
+[data-td] .tdt[data-idle="float"] { animation: tdFloat 6s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -.7s); }
+[data-td] .tdt[data-idle="breathe"] { animation: tdBreathe 5s ease-in-out infinite; animation-delay: calc(var(--i, 0) * -.45s); }
+[data-td] .tdt[data-idle="pulse"] { animation: tdPulse 2.8s ease-in-out infinite; }
+[data-td] .tdt[data-idle="shimmer"] > .tdidle { position: absolute; inset: 0; pointer-events: none; z-index: 2; background: linear-gradient(115deg, transparent 35%, rgba(255,255,255,.16) 50%, transparent 65%); background-size: 300% 100%; animation: tdShimmer 4.5s ease-in-out infinite; }
+[data-td] .tdt[data-idle="scan"] > .tdidle { position: absolute; inset: 0; pointer-events: none; z-index: 2; background: linear-gradient(180deg, transparent 0, var(--td-accent-soft) 48%, var(--ta, var(--td-accent-a)) 50%, transparent 52%); background-size: 100% 300%; animation: tdScan 3.6s linear infinite; opacity: .55; }

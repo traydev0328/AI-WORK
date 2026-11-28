@@ -42,7 +42,7 @@ export async function refreshCache() {
 // ───────────────────────── draft document ─────────────────────────
 export const doc = {
   P: null, pageId: null, dirty: false, saving: false, applied: 0, ack: 0, issues: [],
-  undoStack: [], redoStack: [], subs: new Set(), statusSubs: new Set(),
+  undoStack: [], redoStack: [], undoLabels: [], redoLabels: [], subs: new Set(), statusSubs: new Set(),
   onChange(fn) { this.subs.add(fn); return () => this.subs.delete(fn); },
   emit() { for (const fn of this.subs) { try { fn(); } catch (e) { console.error(e); } } },
   status(s) { for (const fn of this.statusSubs) fn(s); },
@@ -53,16 +53,16 @@ export const doc = {
     const st = await E('status.get');
     this.applied = st?.revision || 0;
     if (this.P && (!this.pageId || !this.P.pages.some(p => p.pageId === this.pageId))) this.pageId = this.pagesSorted()[0]?.pageId || null;
-    this.undoStack = []; this.redoStack = []; this.dirty = false;
+    this.undoStack = []; this.redoStack = []; this.undoLabels = []; this.redoLabels = []; this.dirty = false;
     await this.validateNow();
     this.emit();
   },
   /** Every edit goes through here so it is undoable and autosaved (meaningful units, 100 deep). */
   mutate(what, fn) {
     if (!this.P) return;
-    this.undoStack.push(JSON.stringify(this.P));
-    if (this.undoStack.length > 100) this.undoStack.shift();
-    this.redoStack = [];
+    this.undoStack.push(JSON.stringify(this.P)); this.undoLabels.push(what);
+    if (this.undoStack.length > 100) { this.undoStack.shift(); this.undoLabels.shift(); }
+    this.redoStack = []; this.redoLabels = [];
     fn(this.P);
     this.touch(what);
   },
@@ -75,8 +75,10 @@ export const doc = {
   },
   get canUndo() { return this.undoStack.length > 0; },
   get canRedo() { return this.redoStack.length > 0; },
-  undo() { if (!this.canUndo) return; this.redoStack.push(JSON.stringify(this.P)); this.P = JSON.parse(this.undoStack.pop()); this.touch('실행 취소'); },
-  redo() { if (!this.canRedo) return; this.undoStack.push(JSON.stringify(this.P)); this.P = JSON.parse(this.redoStack.pop()); this.touch('다시 실행'); },
+  undo() { if (!this.canUndo) return; const l = this.undoLabels.pop(); this.redoStack.push(JSON.stringify(this.P)); this.redoLabels.push(l); this.P = JSON.parse(this.undoStack.pop()); this.touch('실행 취소: ' + (l || '')); },
+  redo() { if (!this.canRedo) return; const l = this.redoLabels.pop(); this.undoStack.push(JSON.stringify(this.P)); this.undoLabels.push(l); this.P = JSON.parse(this.redoStack.pop()); this.touch('다시 실행: ' + (l || '')); },
+  /** Jump back n steps at once (history panel). */
+  undoSteps(n) { for (let i = 0; i < n && this.canUndo; i++) { const l = this.undoLabels.pop(); this.redoStack.push(JSON.stringify(this.P)); this.redoLabels.push(l); this.P = JSON.parse(this.undoStack.pop()); } this.touch(`${n}단계 되돌림`); },
   async validateNow() {
     if (!this.P) { this.issues = []; return; }
     try { this.issues = await host('profile.validate', { profile: this.P }) || []; } catch { /* keep previous */ }

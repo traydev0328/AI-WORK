@@ -69,6 +69,7 @@ public sealed partial class EngineHost : IDeckEngine, IDeckHostServices, IMacroH
     private readonly ConcurrentDictionary<string, TaskCompletionSource<bool>> _confirmations = new();
     private readonly ConcurrentDictionary<string, byte[]> _thumbs = new();
     private readonly EngineSensorProvider _engineSensors;
+    public WeatherProvider Weather { get; }
     private int _reconnects;
 
     public EngineHost(IPlatform platform, EngineOptions options)
@@ -95,7 +96,8 @@ public sealed partial class EngineHost : IDeckEngine, IDeckHostServices, IMacroH
         Auth = new DeviceAuthenticator(Identity, Devices);
         Server = new DeckServer(this);
         _engineSensors = new EngineSensorProvider(this);
-        Sensors = new SensorHub([.. platform.SensorProviders, _engineSensors], (c, d) => Log.Warn("sensors", c, d));
+        Weather = new WeatherProvider(() => new WeatherConfig(Settings.Get("weather.enabled", false), Settings.Get<double?>("weather.lat", null), Settings.Get<double?>("weather.lon", null), Settings.Get<string?>("weather.place", null)));
+        Sensors = new SensorHub([.. platform.SensorProviders, _engineSensors, Weather], (c, d) => Log.Warn("sensors", c, d));
         Dispatcher = new ActionDispatcher(platform, this, Log);
         Macros = new MacroEngine(this, Ledger, Log);
         Rules = new RuleEngine(this) { Paused = Settings.Get("automation.paused", false), ManualGrace = TimeSpan.FromSeconds(Settings.Get("automation.manualGraceSec", 30)) };
@@ -458,7 +460,10 @@ public sealed partial class EngineHost : IDeckEngine, IDeckHostServices, IMacroH
         if (profileId != _active.ProfileId || revision != _active.Revision) { Reject(ErrorCodes.RevisionStale); return; }
         var tile = _active.Pages.SelectMany(p => p.Tiles).FirstOrDefault(t => t.TileId == tileId);
         if (tile is null) { Reject(ErrorCodes.TileNotFound); return; }
-        if (!tile.Bindings.TryGetValue(gesture, out var binding)) { Reject(ErrorCodes.TileNotFound, "이 제스처에 연결된 동작이 없습니다"); return; }
+        // timer widgets run on the tablet; when a countdown/pomodoro phase ends the tablet may request the configured PC action
+        Binding? binding = gesture == "timerEnd" && tile.Kind == TileKinds.Timer && tile.Widget?.OnFinishActionId is { } fin ? new Binding { ActionId = fin }
+            : tile.Bindings.TryGetValue(gesture, out var b0) ? b0 : null;
+        if (binding is null) { Reject(ErrorCodes.TileNotFound, "이 제스처에 연결된 동작이 없습니다"); return; }
         var action = _active.Actions.FirstOrDefault(a => a.ActionId == binding.ActionId);
         if (action is null) { Reject(ErrorCodes.TileNotFound); return; }
         if (!action.Enabled) { Reject(ErrorCodes.ActionDisabled); return; }
@@ -565,7 +570,7 @@ public sealed partial class EngineHost : IDeckEngine, IDeckHostServices, IMacroH
 
     public void OnRunChanged(MacroRun run)
     {
-        var body = new JsonObject { ["executionId"] = run.ExecutionId, ["macroId"] = run.MacroId, ["name"] = run.Name, ["state"] = run.State, ["completed"] = run.CompletedSteps, ["total"] = run.TotalSteps };
+        var body = new JsonObject { ["executionId"] = run.ExecutionId, ["macroId"] = run.MacroId, ["name"] = run.Name, ["state"] = run.State, ["completed"] = run.CompletedSteps, ["total"] = run.TotalSteps, ["currentStep"] = run.CurrentStep };
         Server.Broadcast(MessageTypes.AutomationState, new JsonObject { ["macro"] = body });
         Emit("macro.state", body);
     }

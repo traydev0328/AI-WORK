@@ -10,7 +10,7 @@
     <AssemblyName>TrayControlDeck.Studio</AssemblyName>
     <RootNamespace>TrayDeck.Studio</RootNamespace>
     <ApplicationIcon>..\..\..\assets\icons\traydeck.ico</ApplicationIcon>
-    <Version>1.2.0</Version>
+    <Version>1.3.0</Version>
     <Product>TRAY Control Deck Studio</Product>
     <Company>TRAY</Company>
     <NoWarn>$(NoWarn);CA1416</NoWarn>
@@ -27,5 +27,7 @@
   <ItemGroup>
     <!-- HTML Studio UI (served from a WebView2 virtual host; no network) -->
     <None Include="ui\**\*" CopyToOutputDirectory="PreserveNewest" />
+    <!-- shared theme runtime (same files the tablet app bundles) -->
+    <None Include="..\..\..\themes\runtime\themefx.js;..\..\..\themes\runtime\themefx.css" Link="ui\fx\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

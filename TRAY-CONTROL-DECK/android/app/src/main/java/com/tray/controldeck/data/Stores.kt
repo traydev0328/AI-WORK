@@ -141,9 +141,13 @@ fun Profile.assetHashes(): Set<String> {
             add(t.media?.assetHash); add(t.media?.posterHash); add(t.style.imageHash)
             if (t.iconRef?.startsWith("asset:") == true) add(t.iconRef.substring(6))
             t.style.states?.values?.forEach { if (it.iconRef?.startsWith("asset:") == true) add(it.iconRef.substring(6)) }
+            // slideshow widget photos (must match the engine's ProfileValidator.CollectAssetHashes, or prune would delete them)
+            (t.widget?.get("assetHashes") as? kotlinx.serialization.json.JsonArray)?.forEach { add((it as? kotlinx.serialization.json.JsonPrimitive)?.content) }
         }
     }
     ambient.photoHashes.forEach { add(it) }
     add(ambient.videoHash)
+    // theme background images/videos (themes are passed through as JSON)
+    for (th in themes) ((th["fx"] as? kotlinx.serialization.json.JsonObject)?.get("assetHash") as? kotlinx.serialization.json.JsonPrimitive)?.let { if (it.isString) add(it.content) }
     return s
 }

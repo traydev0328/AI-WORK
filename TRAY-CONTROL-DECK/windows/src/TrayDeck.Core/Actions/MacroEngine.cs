@@ -165,6 +165,7 @@ public sealed class MacroEngine(IMacroHost host, CommandLedger ledger, Diagnosti
     {
         ctx.Cancel.ThrowIfCancellationRequested();
         run.CurrentStep = s.StepId;
+        host.OnRunChanged(run); // lets the Studio flow editor highlight the running step
         int stepTimeout = s.TimeoutMs > 0 ? s.TimeoutMs : DefaultStepTimeoutMs;
         switch (s.Kind)
         {

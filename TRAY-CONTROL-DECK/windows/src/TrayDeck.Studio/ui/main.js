@@ -2,11 +2,15 @@
 import { host, onHost, onEngine, E, T, S, doc, h, ic, $, btn, toast, modal, ask, info, refreshCache } from './core.js';
 import { VIEWS } from './views.js';
 import { EditorView } from './editor.js';
+import { ThemeStudio } from './themestudio.js';
+import { MacroFlow } from './macroflow.js';
 
 VIEWS.editor = { title: '조작대 편집', icon: 'grid', render: EditorView };
+VIEWS.themes = { title: '테마 스튜디오', icon: 'palette', render: ThemeStudio };
+VIEWS.macros = { title: '매크로', icon: 'zap', render: MacroFlow };
 const NAV = [
   ['home', '홈 · 연결 상태', 'home'], ['editor', '조작대 편집', 'grid'], ['library', '버튼 라이브러리', 'layers'], ['sensors', '센서', 'chip'],
-  ['media', '미디어', 'image'], ['macros', '매크로', 'zap'], ['automation', '자동화', 'refresh'], ['themes', '테마', 'palette'], ['ambient', '대기 화면', 'moon'],
+  ['media', '미디어', 'image'], ['macros', '매크로', 'zap'], ['automation', '자동화', 'refresh'], ['themes', '테마 스튜디오', 'palette'], ['ambient', '대기 화면', 'moon'],
   '-', ['connect', '연결 · 기기', 'link'], ['data', '데이터 · 백업', 'database'], ['logs', '진단 · 로그', 'list'], ['settings', '설정', 'settings'],
 ];
 let current = null, scope = null;

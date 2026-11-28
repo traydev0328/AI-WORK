@@ -145,11 +145,13 @@ public sealed class TestDeckClient : IAsyncDisposable
                 Inbox.Enqueue(o); _signal.Release();
             }
         }
-        catch { }
+        catch (Exception ex) { CloseReason = ex.GetType().Name + ": " + ex.Message; }
+        CloseReason ??= $"socket {Ws?.State} status={Ws?.CloseStatus} desc={Ws?.CloseStatusDescription}";
         Closed = true; _signal.Release();
     }
 
     public bool Closed { get; private set; }
+    public string? CloseReason { get; private set; }
 
     public async Task<JsonObject> WaitFor(string type, Func<JsonObject, bool>? pred = null, int timeoutMs = 8000)
     {
@@ -166,7 +168,7 @@ public sealed class TestDeckClient : IAsyncDisposable
             await _signal.WaitAsync(200);
         }
         foreach (var s in seen) Inbox.Enqueue(s);
-        throw new TimeoutException($"no {type}; saw: {string.Join(",", seen.Select(s => s["type"] + ":" + s["body"]?["code"]))}");
+        throw new TimeoutException($"no {type}; saw: {string.Join(",", seen.Select(s => s["type"] + ":" + s["body"]?["code"]))}; closed={Closed} reason={CloseReason}");
     }
 
     public async ValueTask DisposeAsync()

@@ -19,6 +19,16 @@ TRAY Control Deck 1.0.0은 다음 오픈소스 구성요소를 포함하거나 �
 MPL-2.0 구성요소(LibreHardwareMonitorLib)는 수정 없이 바이너리로 사용하며, 소스 코드는 위 저장소에서 받을 수 있습니다.
 NVIDIA NVML(nvml.dll)은 포함하지 않으며, 설치된 NVIDIA 드라이버의 파일을 실행 시 호출합니다.
 
+## 외부 데이터 (선택 기능)
+
+| 서비스 | 라이선스 | 용도 |
+|---|---|---|
+| Open-Meteo 날씨·지오코딩 API (https://open-meteo.com) | 데이터 CC BY 4.0, 비상업 무료 사용 | 사용자가 Studio 설정에서 날씨를 켠 경우에만 PC 엔진이 15분마다 현재 날씨를 요청합니다. 좌표는 0.01° 단위로 반올림해 보냅니다. 출처 표기: "Weather data by Open-Meteo.com" |
+
+## 공식 영상 테마팩
+
+`themes/tools/make-video-packs.cjs`로 TRAY themefx 엔진에서 직접 생성한 오리지널 영상입니다. CC BY 4.0 (저작자: TRAY)으로 배포하며, 각 팩의 LICENSE.txt에 같은 내용이 들어 있습니다.
+
 ## Android APK (TRAY_Control_Deck.apk)
 
 | 구성요소 | 라이선스 |

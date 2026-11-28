@@ -64,8 +64,10 @@ public static class TileKinds
 {
     public const string Action = "action", Sensor = "sensor", Slider = "slider", Dial = "dial", Joystick = "joystick",
         Touchpad = "touchpad", Video = "video", Image = "image", Clock = "clock", NowPlaying = "nowPlaying",
-        Visualizer = "visualizer", Label = "label";
-    public static readonly string[] All = [Action, Sensor, Slider, Dial, Joystick, Touchpad, Video, Image, Clock, NowPlaying, Visualizer, Label];
+        Visualizer = "visualizer", Label = "label", Timer = "timer", Note = "note", Weather = "weather", Calendar = "calendar", Slideshow = "slideshow";
+    public static readonly string[] All = [Action, Sensor, Slider, Dial, Joystick, Touchpad, Video, Image, Clock, NowPlaying, Visualizer, Label, Timer, Note, Weather, Calendar, Slideshow];
+    /// <summary>Widgets that run entirely on the tablet (no PC command): they keep working while the PC is offline.</summary>
+    public static readonly string[] Widgets = [Timer, Note, Weather, Calendar, Slideshow];
     public static readonly string[] Controls = [Slider, Dial, Joystick, Touchpad];
 }
 
@@ -85,6 +87,8 @@ public sealed class Tile
     public SensorTileConfig? Sensor { get; set; }
     public ControlConfig? Control { get; set; }
     public MediaTileConfig? Media { get; set; }
+    /// <summary>Config for widget tiles (timer, note, weather, calendar, slideshow).</summary>
+    public WidgetConfig? Widget { get; set; }
     public int DebounceMs { get; set; } = 250;
     /// <summary>Optional sensor/app state binding shown as ACTIVE/INACTIVE (e.g. "audio.master.mute").</summary>
     public string? StateKey { get; set; }
@@ -107,6 +111,23 @@ public sealed class TileStyle
     public string Animation { get; set; } = "default"; // default|none|glow|rgb|pulse
     public bool ShowLabel { get; set; } = true;
     public Dictionary<string, StateStyle>? States { get; set; } // ACTIVE, FAILED ...
+    // ── advanced per-tile look (v1.3). null/-1 = follow the theme ──
+    /// <summary>Second background colour → linear gradient with <see cref="GradientAngle"/>.</summary>
+    public string? Background2 { get; set; }
+    public int GradientAngle { get; set; } = 135;
+    public string? BorderColor { get; set; }
+    public double BorderWidth { get; set; } = -1;
+    public int Radius { get; set; } = -1;
+    public double IconScale { get; set; } = 1.0;
+    /// <summary>center | top | bottom</summary>
+    public string LabelPos { get; set; } = "center";
+    /// <summary>400–900</summary>
+    public int FontWeight { get; set; } = 700;
+    /// <summary>Small corner badge text (≤ 8 chars), e.g. "NEW", "F13".</summary>
+    public string? Badge { get; set; }
+    /// <summary>Per-tile overrides of the theme's touch effect / idle motion (null = theme).</summary>
+    public string? Press { get; set; }
+    public string? Idle { get; set; }
 }
 
 public sealed class StateStyle
@@ -150,6 +171,32 @@ public sealed class MediaTileConfig
     public string Mode { get; set; } = "tileLoop"; // tileLoop|tapPlay|player
     public bool Muted { get; set; } = true;
     public bool Loop { get; set; } = true;
+}
+
+public sealed class WidgetConfig
+{
+    // timer
+    /// <summary>countdown | stopwatch | pomodoro</summary>
+    public string? TimerMode { get; set; }
+    public int DurationSec { get; set; } = 300;
+    public int WorkMin { get; set; } = 25;
+    public int BreakMin { get; set; } = 5;
+    public int LongBreakMin { get; set; } = 15;
+    public int Rounds { get; set; } = 4;
+    /// <summary>Optional action run on the PC when a countdown / pomodoro phase ends (e.g. a notification macro).</summary>
+    public string? OnFinishActionId { get; set; }
+    // note
+    public string? Text { get; set; }
+    public string Align { get; set; } = "left"; // left|center
+    // weather
+    public string WeatherStyle { get; set; } = "detail"; // compact|detail
+    // calendar
+    public int FirstDay { get; set; } // 0 = Sunday, 1 = Monday
+    // slideshow
+    public List<string> AssetHashes { get; set; } = [];
+    public int IntervalSec { get; set; } = 8;
+    public string Fit { get; set; } = "cover"; // cover|contain
+    public string Transition { get; set; } = "kenburns"; // fade|kenburns|slide
 }
 
 public static class RiskClass

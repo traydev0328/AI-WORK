@@ -251,7 +251,10 @@ public static class EngineIpc
         ipc.Register("audit.recent", p => J(e.Audit.Recent(p["n"]?.GetValue<int>() ?? 200, p["category"]?.ToString(), p["search"]?.ToString())));
         ipc.Register("ledger.recent", p => J(e.Ledger.Recent(p["n"]?.GetValue<int>() ?? 100).Select(l => new { l.RequestId, l.State, l.ResultJson, l.Ts })));
         ipc.Register("settings.get", p => e.Settings.Get(Req(p, "key")) is { } v ? JsonNode.Parse(v) : null);
-        ipc.Register("settings.set", p => { e.Settings.Set(Req(p, "key"), p["value"]); return JsonValue.Create(true); });
+        ipc.Register("settings.set", p => { var k = Req(p, "key"); e.Settings.Set(k, p["value"]); if (k.StartsWith("weather.")) e.Weather.ForceRefresh(); return JsonValue.Create(true); });
+        // weather (opt-in, Open-Meteo, no key) — place search runs only when the user presses search in Studio
+        ipc.Register("weather.geocode", async p => await e.Weather.GeocodeAsync(Req(p, "query"), CancellationToken.None));
+        ipc.Register("weather.refresh", _ => { e.Weather.ForceRefresh(); return JsonValue.Create(true); });
         ipc.Register("network.diagnostics", _ => new JsonObject
         {
             ["port"] = e.Server.Port, ["serverError"] = e.Server.StartError, ["addresses"] = new JsonArray(NetUtil.LanAddresses().Select(a => (JsonNode)a).ToArray()),

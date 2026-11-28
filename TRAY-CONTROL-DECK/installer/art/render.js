@@ -14,7 +14,7 @@ const side = `<style>${base.replace('W', '164px').replace('H', '314px')}</style>
 <div style="font-size:10.5px;letter-spacing:.24em;color:#9fb6ff;margin-top:2px;font-weight:700">CONTROL DECK</div>
 <div style="width:34px;height:3px;border-radius:3px;margin-top:12px;background:linear-gradient(90deg,#5b8cff,#b26bff)"></div>
 <div style="font-size:10px;color:#93a0bb;margin-top:12px;line-height:1.55">PC ↔ 태블릿<br>스트림덱 · 실시간 모니터</div></div>
-<div style="position:absolute;left:22px;bottom:18px;font-size:9px;color:#6c7894;letter-spacing:.12em">VERSION 1.2.0</div>`;
+<div style="position:absolute;left:22px;bottom:18px;font-size:9px;color:#6c7894;letter-spacing:.12em">VERSION 1.3.0</div>`;
 const header = `<style>${base.replace('W', '150px').replace('H', '57px')}body{background:#fff}</style>
 <div style="position:absolute;right:12px;top:11px;display:flex;align-items:center;gap:8px">${logo(30, 3, '#1c2540')}<div><div style="font-size:13px;font-weight:800;letter-spacing:.18em;color:#121826">TRAY</div><div style="font-size:7.5px;letter-spacing:.16em;color:#4673f0;font-weight:700">CONTROL DECK</div></div></div>`;
 (async () => {

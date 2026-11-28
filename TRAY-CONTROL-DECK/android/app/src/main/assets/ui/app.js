@@ -126,6 +126,7 @@ function onLink(was) {
   if ($('#pair').dataset.mode === 'working' && S.link.paired) { /* paired → deck */ }
   if (!S.profile) { renderWaiting(); show('pair'); return; }
   show('deck'); drawTop(); drawOffline();
+  if (was && was.canControl !== S.link.canControl && richFx()) { const tb = $('#deck .topbar'); if (tb) { tb.classList.remove('linkflash', 'ok', 'bad'); void tb.offsetWidth; tb.classList.add('linkflash', S.link.canControl ? 'ok' : 'bad'); } }
   if (S.link.state === 'REVOKED' && !S.link.paired) dialog({ title: '연결이 해제되었습니다', body: 'PC에서 이 기기의 연결을 해제했습니다. 다시 사용하려면 새로 페어링해 주세요.', okText: '새로 페어링', cancelText: '닫기' }).then(v => { if (v) { call('unpair'); S.profile = null; renderPair(); show('pair'); } });
   if (was && !was.canControl && S.link.canControl) refreshAllTiles();
   if (was && was.canControl && !S.link.canControl) refreshAllTiles();
@@ -197,6 +198,8 @@ function themeOf(id) {
 }
 const lowPower = () => !!(S.prefs.reduceMotion || (S.device.thermal ?? 0) >= 3 || (!S.device.charging && (S.device.battery ?? 100) <= 15));
 let pageFx = null;
+/** Rich motion allowed? (not reduced-motion, not graphics saver, animation level not none/light) */
+const richFx = () => !document.documentElement.classList.contains('rm') && !document.documentElement.classList.contains('gfx-saver') && !['none', 'light'].includes(S.profile?.settings?.animationLevel);
 // performance guard: the fx controller reports its level; saver/static also turns off blur + CSS loops
 function onGfx(level, stats) {
   S.gfx = { level, ...stats };
@@ -215,6 +218,13 @@ function startPageFx(i) {
   (el.querySelector('.scroller') || el.querySelector('.grid'))?.before(pageFx.layer);
   pageFx.start();
 }
+// gyro parallax: the animated background drifts opposite to the device tilt (rich motion only)
+let gyro = { x: 0, y: 0, raf: 0 };
+window.addEventListener('deviceorientation', e => {
+  if (!richFx() || e.beta == null) return;
+  gyro.x = Math.max(-1, Math.min(1, (e.gamma || 0) / 25)); gyro.y = Math.max(-1, Math.min(1, ((e.beta || 0) - 40) / 25));
+  if (!gyro.raf) gyro.raf = requestAnimationFrame(() => { gyro.raf = 0; const d = document.getElementById('deck'); d?.style.setProperty('--gx', gyro.x.toFixed(3)); d?.style.setProperty('--gy', gyro.y.toFixed(3)); });
+}, { passive: true });
 document.addEventListener('visibilitychange', () => { if (document.hidden) pageFx?.stop(); else if (!S.ambient) pageFx?.start(); });
 let PHONE = new URLSearchParams(location.search).get('form') === 'phone'; // set from the native build flavour at boot (?form= only for previews)
 if (PHONE) document.documentElement.classList.add('phone');
@@ -230,6 +240,7 @@ function buildDeck() {
   applyMotion(); lastPortrait = portrait();
   const el = $('#deck'); el.innerHTML = '';
   for (const [, set] of listeners.tele) set.clear();
+  for (const r of tileRegistry.values()) clearInterval(r.timer); // widget/clock intervals of the previous build
   tileRegistry.clear();
   if (!S.profile) return;
   el.append(h('div', 'topbar glass', ''), h('div', 'offline hidden', ''), h('div', 'syncbar hidden', '<i></i>'));
@@ -295,6 +306,29 @@ function buildPhonePage(page, pg, t, grid) {
   return page;
 }
 
+/** Success confetti in the theme's colours (DOM particles, auto-removed). */
+function confetti(el) {
+  const th = el.closest('.page')?._theme, cols = th ? [th.tokens.accent, th.tokens.accent2 || '#fff', th.tokens.accent3 || th.tokens.success, '#ffffff'] : ['#5b8cff', '#3fd6e0', '#b26bff', '#fff'];
+  const box = h('div', 'confetti');
+  for (let k = 0; k < 22; k++) { const i = h('i'); const a = Math.random() * Math.PI * 2, d = 40 + Math.random() * 90;
+    i.style.cssText = `--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d - 30}px;--r:${Math.random() * 720 - 360}deg;background:${cols[k % cols.length]};animation-delay:${Math.random() * 60}ms;width:${4 + Math.random() * 5}px;height:${6 + Math.random() * 8}px`; box.append(i); }
+  el.append(box); setTimeout(() => box.remove(), 1200);
+}
+
+/** Advanced per-tile look (v1.3): gradient, border, radius, icon size, label position/weight, badge, idle override. */
+function applyTileLook(el, st) {
+  const S2 = el.style;
+  if (st.background2) S2.setProperty('--tbg', `linear-gradient(${st.gradientAngle ?? 135}deg, ${st.background || 'var(--td-surface, var(--surface-solid))'}, ${st.background2})`);
+  if (st.borderColor || (st.borderWidth ?? -1) >= 0) { S2.borderStyle = 'solid'; if (st.borderColor) S2.borderColor = st.borderColor; if ((st.borderWidth ?? -1) >= 0) S2.borderWidth = st.borderWidth + 'px'; }
+  if ((st.radius ?? -1) >= 0) S2.borderRadius = st.radius + 'px';
+  S2.setProperty('--is', st.iconScale ?? 1); S2.setProperty('--tfw', st.fontWeight ?? 700);
+  el.classList.toggle('lp-top', st.labelPos === 'top'); el.classList.toggle('lp-bottom', st.labelPos === 'bottom');
+  if (st.idle) el.dataset.idle = st.idle;
+  if (st.badge) el.append(Object.assign(h('span', 'tbadge'), { textContent: st.badge.slice(0, 8) }));
+}
+/** Theme with the tile's press override applied (for press effects). */
+function tileTheme(el, tile) { const th = el.closest('.page')?._theme; return th && tile?.style?.press ? { ...th, motion: { ...th.motion, press: tile.style.press } } : th; }
+
 function tileShell(tile, i) {
   const el = h('div', 'tile tdt'); el.style.setProperty('--i', i); fxEnter(el, i);
   el.append(h('span', 'tdidle'));
@@ -302,6 +336,7 @@ function tileShell(tile, i) {
   if (tile.style?.background) el.style.setProperty('--tbg', tile.style.background);
   if (tile.style?.foreground) el.style.setProperty('--tfg', tile.style.foreground);
   el.style.setProperty('--tfs', tile.style?.fontScale ?? 1);
+  applyTileLook(el, tile.style || {});
   el.setAttribute('aria-label', tile.a11yLabel || tile.label);
   const inn = h('div', 'in'); el.append(inn);
   return { el, inn };
@@ -321,6 +356,11 @@ function buildTile(tile, i, theme) {
     case 'video': buildVideo(reg, inn); break;
     case 'image': buildImage(reg, inn); break;
     case 'clock': buildClock(reg, inn); break;
+    case 'timer': buildTimer(reg, inn); break;
+    case 'note': buildNote(reg, inn); break;
+    case 'weather': buildWeather(reg, inn); break;
+    case 'calendar': buildCalendar(reg, inn); break;
+    case 'slideshow': buildSlideshow(reg, inn); break;
     case 'nowPlaying': buildNowPlaying(reg, inn); break;
     case 'visualizer': buildVisualizer(reg, inn); break;
     default: inn.innerHTML = `<div class="empty">${esc(tile.label)}</div>`;
@@ -349,17 +389,25 @@ function buildAction(reg, inn) {
     const tap = action(tile.bindings?.tap?.actionId);
     const local = tap && ['deck.page', 'deck.ambient', 'pc.wake'].includes(tap.type);
     el.classList.toggle('disabled', !S.link.canControl && !local);
-    el.classList.toggle('active', stateActive(tile.stateKey));
+    const act = stateActive(tile.stateKey); el.classList.toggle('active', act);
+    const ss = tile.style?.states?.ACTIVE;
+    if (ss) { // state-driven look: colour, icon and label swap while ACTIVE (e.g. muted → red mic-off)
+      el.style.setProperty('--ta', act && ss.accent ? ss.accent : (tile.style?.accent || ''));
+      if (!tile.style?.accent && !(act && ss.accent)) el.style.removeProperty('--ta');
+      if (ss.background) el.style.setProperty('--tbg', act ? ss.background : (tile.style?.background || '')), (!act && !tile.style?.background) && el.style.removeProperty('--tbg');
+      const ic = el.querySelector('.ico'); if (ic && ss.iconRef && !ic.querySelector('img')) ic.innerHTML = icon(act ? ss.iconRef : (tile.iconRef || ''));
+      const lb = el.querySelector('.lbl'); if (lb && ss.label) lb.textContent = act ? ss.label : tile.label;
+    }
     const run = S.runs[tile.tileId];
     if (run === lastRun) return; lastRun = run;
     el.classList.remove('running', 'fail'); status.innerHTML = ''; el.querySelector('.err')?.remove();
     if (!run) return;
     if (run.state === 'PENDING') status.innerHTML = '<div class="spin"></div>';
     else if (run.state === 'RUNNING') { el.classList.add('running'); status.innerHTML = '<div class="spin"></div>'; }
-    else if (run.state === 'SUCCESS') { status.innerHTML = icon('ok'); const b = h('div', 'burst'); el.append(b); setTimeout(() => b.remove(), 800); call('haptic', 'confirm'); }
+    else if (run.state === 'SUCCESS') { status.innerHTML = icon('ok'); const b = h('div', 'burst'); el.append(b); setTimeout(() => b.remove(), 800); call('haptic', 'confirm'); if (richFx()) confetti(el); }
     else if (run.state === 'FAILED' || run.state === 'UNKNOWN') {
       status.innerHTML = icon(run.state === 'FAILED' ? 'fail' : 'unknown');
-      void el.offsetWidth; el.classList.add('fail');
+      void el.offsetWidth; el.classList.add('fail'); if (richFx()) { el.classList.remove('tdp-glitching'); void el.offsetWidth; el.classList.add('tdp-glitching'); setTimeout(() => el.classList.remove('tdp-glitching'), 420); }
       el.append(h('div', `err ${run.state === 'UNKNOWN' ? 'warn' : ''}`, esc((run.message || run.code || '').split('\n')[0])));
       call('haptic', 'reject');
     }
@@ -374,19 +422,21 @@ function gestures(el, tile, cb) {
   el.addEventListener('pointerdown', e => {
     if (pager.swiping) return;
     down = { x: e.clientX, y: e.clientY, id: e.pointerId, fired: false };
+    if (richFx()) { const r = el.getBoundingClientRect(); el.style.setProperty('--rx', (((e.clientY - r.top) / r.height - .5) * -14).toFixed(1) + 'deg'); el.style.setProperty('--ry', (((e.clientX - r.left) / r.width - .5) * 14).toFixed(1) + 'deg'); }
     el.classList.add('pressed');
-    const th = el.closest('.page')?._theme; if (th) fxPress(el, e.clientX, e.clientY, th); pageFx?.touch(e.clientX, e.clientY);
+    if (hasLong && richFx()) { el.querySelector('.lpring')?.remove(); const ring = h('span', 'lpring'); ring.style.setProperty('--lp', LP + 'ms'); el.append(ring); }
+    const th = tileTheme(el, tile); if (th) fxPress(el, e.clientX, e.clientY, th); pageFx?.touch(e.clientX, e.clientY);
     if (waitSecond) { clearTimeout(waitSecond); waitSecond = null; down.second = true; }
-    if (hasLong) lpTimer = setTimeout(() => { if (down) { down.fired = true; el.classList.remove('pressed'); call('haptic', 'long'); cb('longPress', e); } }, LP);
+    if (hasLong) lpTimer = setTimeout(() => { if (down) { down.fired = true; el.classList.remove('pressed'); el.querySelector('.lpring')?.classList.add('full'); setTimeout(() => el.querySelector('.lpring')?.remove(), 450); call('haptic', 'long'); cb('longPress', e); } }, LP);
   });
-  const cancel = () => { clearTimeout(lpTimer); el.classList.remove('pressed'); down = null; };
+  const cancel = () => { clearTimeout(lpTimer); el.classList.remove('pressed'); el.querySelector('.lpring')?.remove(); down = null; };
   el.addEventListener('pointermove', e => { if (down && Math.hypot(e.clientX - down.x, e.clientY - down.y) > 12) cancel(); });
   el.addEventListener('pointercancel', cancel);
   el.addEventListener('pointerleave', cancel);
   el._cancelPress = cancel;
   el.addEventListener('pointerup', e => {
     if (!down) return;
-    clearTimeout(lpTimer); el.classList.remove('pressed');
+    clearTimeout(lpTimer); el.classList.remove('pressed'); if (!down.fired) el.querySelector('.lpring')?.remove();
     const d = down; down = null;
     if (d.fired) return;
     if (d.second) { cb('doubleTap', e); return; }
@@ -462,6 +512,7 @@ function buildSensor(reg, inn) {
   let shown = null;
   reg.update = () => {
     const v = S.tele[id] || { v: null, s: S.catalog[id] ? 'WAITING' : (Object.keys(S.catalog).length ? 'UNSUPPORTED' : 'WAITING') };
+    reg.el.classList.toggle('warnhot', tile.sensor?.warn != null && v.v != null && v.v >= tile.sensor.warn);
     const status = v.s || 'OK'; const meta = S.catalog[id] || {}; const unit = c.unit ?? meta.unit ?? '';
     const warn = c.warn != null && status === 'OK' && v.v != null && v.v >= c.warn;
     st.innerHTML = status === 'STALE' || status === 'DISCONNECTED' ? icon('clock') : '';
@@ -523,7 +574,7 @@ function buildSlider(reg, inn) {
     const f = v == null ? 0 : clamp((v - c.min) / (c.max - c.min), 0, 1);
     ctl.querySelector('.fill').style[vert ? 'height' : 'width'] = f * 100 + '%';
     const k = ctl.querySelector('.knobline'); k.style[vert ? 'bottom' : 'left'] = `calc(${f * 100}% - 2px)`;
-    inn.querySelector('.sv').textContent = v == null ? '—' : Math.round(v);
+    const svEl = inn.querySelector('.sv'), nv = v == null ? '—' : String(Math.round(v)); if (svEl.textContent !== nv) { svEl.textContent = nv; if (richFx()) { svEl.classList.remove('bump'); void svEl.offsetWidth; svEl.classList.add('bump'); } }
   };
   const valAt = e => { const r = ctl.getBoundingClientRect(); const f = vert ? 1 - (e.clientY - r.top) / r.height : (e.clientX - r.left) / r.width; let v = c.min + clamp(f, 0, 1) * (c.max - c.min); if (c.step > 0) v = c.min + Math.round((v - c.min) / c.step) * c.step; return v; };
   captureDrag(ctl, {
@@ -611,6 +662,118 @@ function buildClock(reg, inn) {
   const tick = () => { const d = new Date(); const s = d.toTimeString().slice(0, 5); if (s !== prev) { inn.querySelector('.hm').innerHTML = digits(s, prev); prev = s; } inn.querySelector('.dt').textContent = d.toLocaleDateString('ko-KR', { month: 'long', day: 'numeric', weekday: 'long' }); };
   tick(); reg.timer = setInterval(tick, 1000);
 }
+// ───────────────────────── widgets (run on the tablet; work while the PC is offline) ─────────────────────────
+// Timer state survives page rebuilds (profile sync) but not an app restart — it is a local convenience, not PC state.
+const TIMERS = new Map();
+function buildTimer(reg, inn) {
+  const { tile, el } = reg, w = tile.widget || {}, mode = w.timerMode || 'countdown';
+  el.classList.add('widget', 'timer');
+  const work = (w.workMin || 25) * 60, brk = (w.breakMin || 5) * 60, lbrk = (w.longBreakMin || 15) * 60, rounds = w.rounds || 4;
+  const st = TIMERS.get(tile.tileId) || { running: false, base: 0, at: 0, phase: 'work', round: 1 };
+  TIMERS.set(tile.tileId, st);
+  const total = () => mode === 'stopwatch' ? 0 : mode === 'pomodoro' ? (st.phase === 'work' ? work : st.phase === 'long' ? lbrk : brk) : (w.durationSec || 300);
+  const elapsed = () => st.base + (st.running ? (Date.now() - st.at) / 1000 : 0);
+  const R = 46, C = 2 * Math.PI * R;
+  inn.innerHTML = `<div class="tm-ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="${R}"/><circle class="fg" cx="50" cy="50" r="${R}" stroke-dasharray="${C}"/></svg>
+    <div class="tm-mid"><div class="tm-time"></div><div class="tm-sub"></div></div></div>
+    <div class="tm-btns"><button class="ctl tm-go"></button><button class="ctl tm-reset">${icon('refresh')}</button></div>`;
+  const $t = inn.querySelector('.tm-time'), $s = inn.querySelector('.tm-sub'), $fg = inn.querySelector('.fg'), $go = inn.querySelector('.tm-go');
+  const fmtT = sec => { sec = Math.max(0, Math.round(sec)); const h = Math.floor(sec / 3600), m = Math.floor(sec % 3600 / 60), x = sec % 60; return (h ? h + ':' + String(m).padStart(2, '0') : String(m).padStart(2, '0')) + ':' + String(x).padStart(2, '0'); };
+  const draw = () => {
+    const T = total(), e = elapsed();
+    if (T && e >= T && st.running) finish();
+    const left = T ? Math.max(0, T - elapsed()) : elapsed();
+    $t.textContent = fmtT(left);
+    $s.textContent = mode === 'stopwatch' ? '스톱워치' : mode === 'pomodoro' ? `${st.phase === 'work' ? '집중' : st.phase === 'long' ? '긴 휴식' : '휴식'} · ${st.round}/${rounds}` : '타이머';
+    $fg.style.strokeDashoffset = T ? C * (elapsed() / T) : C * (1 - (elapsed() % 60) / 60);
+    $go.innerHTML = icon(st.running ? 'pause' : 'play');
+    el.classList.toggle('running-timer', st.running); el.classList.toggle('brk', mode === 'pomodoro' && st.phase !== 'work');
+  };
+  function finish() {
+    st.running = false; st.base = total();
+    el.classList.remove('tm-done'); void el.offsetWidth; el.classList.add('tm-done'); setTimeout(() => el.classList.remove('tm-done'), 3200);
+    call('haptic', 'confirm'); setTimeout(() => call('haptic', 'confirm'), 350); setTimeout(() => call('haptic', 'confirm'), 700);
+    const th = el.closest('.page')?._theme; if (th) fxPress(el, null, null, th);
+    if (mode === 'pomodoro') {
+      const next = st.phase === 'work' ? (st.round % rounds === 0 ? 'long' : 'break') : 'work';
+      if (next === 'work') st.round = st.round % rounds + 1;
+      toast(next === 'work' ? '휴식 끝 — 다시 집중!' : next === 'long' ? `${rounds}라운드 완료 — 긴 휴식` : '집중 끝 — 잠깐 쉬세요');
+      st.phase = next; st.base = 0; st.running = true; st.at = Date.now(); // phases chain automatically
+    } else toast(`${tile.label || '타이머'} 완료`);
+    if (w.onFinishActionId && S.link.canControl) call('invoke', tile.tileId, 'timerEnd', false);
+  }
+  $go.onclick = e => { e.stopPropagation(); if (st.running) { st.base = elapsed(); st.running = false; } else { if (total() && st.base >= total()) st.base = 0; st.at = Date.now(); st.running = true; } call('haptic', 'tick'); draw(); };
+  inn.querySelector('.tm-reset').onclick = e => { e.stopPropagation(); Object.assign(st, { running: false, base: 0, phase: 'work', round: 1 }); call('haptic', 'tick'); draw(); };
+  for (const b of inn.querySelectorAll('.tm-btns button')) b.addEventListener('pointerdown', e => e.stopPropagation());
+  draw(); reg.timer = setInterval(draw, 250);
+}
+function buildNote(reg, inn) {
+  const w = reg.tile.widget || {};
+  reg.el.classList.add('widget', 'note');
+  // tiny, safe markdown: # heading, - bullet, [ ] / [x] checklist, **bold** (text is escaped first)
+  const html = esc(w.text || '').split('\n').map(l => {
+    l = l.replace(/\*\*(.+?)\*\*/g, '<b>$1</b>');
+    if (/^#\s/.test(l)) return `<h4>${l.slice(2)}</h4>`;
+    if (/^- \[( |x)\]\s/.test(l)) return `<div class="ck ${l[3] === 'x' ? 'on' : ''}"><i></i><span>${l.slice(6)}</span></div>`;
+    if (/^-\s/.test(l)) return `<div class="li">${l.slice(2)}</div>`;
+    return l ? `<p>${l}</p>` : '<br>';
+  }).join('');
+  inn.innerHTML = `${reg.tile.label ? `<div class="nt-title">${icon('paste')}<span>${esc(reg.tile.label)}</span></div>` : ''}<div class="nt-body" style="text-align:${w.align === 'center' ? 'center' : 'left'}">${html || '<p class="dimtx">(빈 메모)</p>'}</div>`;
+}
+const WEATHER_IDS = ['weather.temp', 'weather.feels', 'weather.humidity', 'weather.wind', 'weather.code', 'weather.isDay', 'weather.max', 'weather.min'];
+function wxIcon(code, day) {
+  if (code == null) return 'cloudoff';
+  if (code === 0 || code === 1) return day ? 'sun' : 'moon';
+  if (code === 2 || code === 3 || code === 45 || code === 48) return 'wxcloud';
+  if (code >= 95) return 'bolt';
+  if ((code >= 71 && code <= 77) || code === 85 || code === 86) return 'wxsnow';
+  return 'wxrain';
+}
+function buildWeather(reg, inn) {
+  const { el, tile } = reg, compact = tile.widget?.weatherStyle === 'compact';
+  el.classList.add('widget', 'weather');
+  reg.update = () => {
+    const g = id => S.tele[id] || {}, temp = g('weather.temp'), code = g('weather.code');
+    const ok = temp.s === 'OK' || (temp.v != null && !temp.s);
+    if (!ok) { inn.innerHTML = `<div class="wx-off">${icon('cloudoff')}<b>날씨 꺼짐</b><span>${S.link.canControl ? 'PC Studio 설정 › 날씨에서 위치를 켜 주세요' : 'PC 연결 후 표시'}</span></div>`; return; }
+    const day = g('weather.isDay').v !== 0, c = code.v, kind = wxIcon(c, day);
+    el.dataset.wx = kind;
+    inn.innerHTML = `<div class="wx-sky"></div><div class="wx-main"><span class="wx-ic">${icon(kind)}</span><div><div class="wx-t">${Math.round(temp.v)}°</div><div class="wx-d">${esc(code.t || '')}</div></div></div>` +
+      (compact ? '' : `<div class="wx-row"><span>${esc(temp.t || '')}</span><span>최고 ${fmtNum(g('weather.max').v)}° · 최저 ${fmtNum(g('weather.min').v)}°</span><span>체감 ${fmtNum(g('weather.feels').v)}° · 습도 ${fmtNum(g('weather.humidity').v)}% · 바람 ${fmtNum(g('weather.wind').v)}km/h</span></div><div class="wx-src">Open‑Meteo</div>`);
+  };
+  for (const sid of WEATHER_IDS) { if (!listeners.tele.has(sid)) listeners.tele.set(sid, new Set()); listeners.tele.get(sid).add(reg.update); }
+}
+const fmtNum = v => v == null ? '—' : Math.round(v);
+function buildCalendar(reg, inn) {
+  const { el, tile } = reg, first = tile.widget?.firstDay === 1 ? 1 : 0;
+  el.classList.add('widget', 'cal');
+  let shown = '';
+  const draw = () => {
+    const now = new Date(), key = now.toDateString(); if (key === shown) return; shown = key;
+    const y = now.getFullYear(), m = now.getMonth(), start = (new Date(y, m, 1).getDay() - first + 7) % 7, days = new Date(y, m + 1, 0).getDate();
+    const names = ['일', '월', '화', '수', '목', '금', '토']; const head = [...names.slice(first), ...names.slice(0, first)];
+    let cells = '';
+    for (let i = 0; i < start; i++) cells += '<i></i>';
+    for (let d = 1; d <= days; d++) { const wd = (start + d - 1) % 7, real = (wd + first) % 7; cells += `<i class="${d === now.getDate() ? 'today' : ''} ${real === 0 ? 'sun' : real === 6 ? 'sat' : ''}" style="--i:${d}">${d}</i>`; }
+    inn.innerHTML = `<div class="cal-h"><b>${m + 1}월</b><span>${y}</span></div><div class="cal-g">${head.map((n, i) => `<u class="${(i + first) % 7 === 0 ? 'sun' : (i + first) % 7 === 6 ? 'sat' : ''}">${n}</u>`).join('')}${cells}</div>`;
+  };
+  draw(); reg.timer = setInterval(draw, 30000);
+}
+function buildSlideshow(reg, inn) {
+  const { el, tile } = reg, w = tile.widget || {}, list = (w.assetHashes || []).filter(Boolean);
+  el.classList.add('widget', 'slides', 'tr-' + (w.transition || 'kenburns'));
+  if (!list.length) { inn.innerHTML = `<div class="empty">${icon('image')}<span>사진 없음</span></div>`; return; }
+  let i = 0;
+  const show = () => {
+    const img = h('img', 'sl'); img.src = '/files/' + list[i % list.length]; img.style.objectFit = w.fit === 'contain' ? 'contain' : 'cover';
+    img.onload = () => { el.querySelectorAll('img.sl.on').forEach(o => { o.classList.remove('on'); o.classList.add('off'); setTimeout(() => o.remove(), 1400); }); requestAnimationFrame(() => img.classList.add('on')); };
+    el.prepend(img); i++;
+  };
+  show();
+  if (list.length > 1) reg.timer = setInterval(() => { if (!document.hidden && el.isConnected) show(); }, Math.max(2, w.intervalSec || 8) * 1000);
+  if (tile.label && tile.style?.showLabel !== false) inn.innerHTML = `<div class="lbl tdl" style="margin-top:auto;color:#fff;text-shadow:0 2px 8px #000">${esc(tile.label)}</div>`;
+}
+
 function buildNowPlaying(reg, inn) {
   inn.classList.add('np');
   inn.innerHTML = `<div class="art"></div><div class="meta"><div class="title"></div><div class="artist"></div><div class="prog"><i></i></div><div class="time"></div></div>`;
@@ -692,6 +855,7 @@ function goTo(i, anim = true) {
   const n = pages().length; if (!n) return;
   if (loop()) i = (i + n) % n; else i = clamp(i, 0, n - 1);
   const changed = i !== S.page; S.page = i;
+  if (changed && anim && richFx()) pageSplash(pages()[i]?.name, themeOf(pages()[i].themeId));
   const t = themeOf(pages()[i].themeId);
   track.style.setProperty('--dur', (t.dur || 300) + 'ms');
   track.classList.toggle('anim', anim);
@@ -714,6 +878,12 @@ function goTo(i, anim = true) {
   if (changed || !pageFx) startPageFx(i);
   const pg = pages()[i]; S.prefs.lastPage = pg.pageId; call('setPref', 'lastPage', pg.pageId); call('pageSelected', pg.pageId, true);
   drawTop(); resubscribe();
+}
+function pageSplash(name, t) {
+  if (!name) return;
+  $('#deck .pgsplash')?.remove();
+  const sp = h('div', 'pgsplash'); sp.textContent = name; sp.style.setProperty('--sa', t.accent);
+  $('#deck').append(sp); setTimeout(() => sp.remove(), 1300);
 }
 function goToId(id) { const i = pages().findIndex(p => p.pageId === id); if (i >= 0) goTo(i); }
 function attachPager() {
@@ -738,7 +908,7 @@ function attachPager() {
 // ───────────────────────── subscriptions & idle ─────────────────────────
 function resubscribe() {
   const ps = pages(); const ids = new Set(); let spectrum = false;
-  for (const k of [S.page - 1, S.page, S.page + 1]) { const pg = ps[k]; if (!pg) continue; for (const t of pg.tiles) { (t.sensor?.sensorIds || []).forEach(x => ids.add(x)); if (t.kind === 'visualizer' && k === S.page) spectrum = true; } }
+  for (const k of [S.page - 1, S.page, S.page + 1]) { const pg = ps[k]; if (!pg) continue; for (const t of pg.tiles) { (t.sensor?.sensorIds || []).forEach(x => ids.add(x)); if (t.kind === 'weather') WEATHER_IDS.forEach(x => ids.add(x)); if (t.kind === 'visualizer' && k === S.page) spectrum = true; } }
   if (S.ambient) { (S.profile?.ambient?.sensorIds || []).forEach(x => ids.add(x)); if (S.profile?.ambient?.mode === 'media') spectrum = true; }
   call('subscribe', [...ids], spectrum);
 }
@@ -756,7 +926,7 @@ function isNight(a) { try { const n = new Date(); const m = n.getHours() * 60 + 
 function enterAmbient() {
   if (S.ambient || !S.profile) return;
   S.ambient = true; call('reportAmbient', 'enter'); resubscribe();
-  const el = $('#ambient'); el.classList.remove('hidden'); el.innerHTML = '';
+  const el = $('#ambient'); el.classList.remove('hidden'); el.innerHTML = ''; if (richFx()) { el.style.animation = 'ambIn 1.1s cubic-bezier(.16,1,.3,1) both'; setTimeout(() => el.style.animation = '', 1150); }
   el.append(h('div', 'aurora', '<i></i><i></i><i></i>'), h('div', 'content'), h('div', 'amb-status'));
   pageFx?.stop();
   const at = themeOf(S.profile.ambient.themeId); applyTheme(el, at);
@@ -773,7 +943,7 @@ function exitAmbient() {
   if (!S.ambient) return;
   S.ambient = false; clearInterval(ambTimer); clearInterval(shiftTimer); clearInterval(slideTimer);
   ambFx?.destroy(); ambFx = null; pageFx?.start();
-  const el = $('#ambient'); el.style.animation = 'fade .25s reverse both'; setTimeout(() => { el.classList.add('hidden'); el.style.animation = ''; el.innerHTML = ''; }, 240);
+  const el = $('#ambient'); el.style.animation = richFx() ? 'ambOut .45s cubic-bezier(.16,1,.3,1) both' : 'fade .25s reverse both'; setTimeout(() => { el.classList.add('hidden'); el.style.animation = ''; el.innerHTML = ''; }, richFx() ? 440 : 240);
   call('setScreen', false, -1); call('reportAmbient', 'exit'); resubscribe(); armIdle(); setOverlay(-1);
 }
 function drawAmbient() {

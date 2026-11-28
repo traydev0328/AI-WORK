@@ -1,15 +1,17 @@
 // Deck editor: page list (drag to reorder), tablet canvas (drag/resize/marquee/arrow keys, collision ghost),
 // properties panel (tile / action / sensor / control / media / page). Every edit goes through doc.mutate (undoable).
-import { S, doc, E, T, h, ic, btn, field, text, num, select, toggle, color, dim, toast, ask, info, popover, keepFocus, mk, newId, freeCell, assetUrl, refreshCache, host } from './core.js';
+import { createFx, applyTheme } from './fx/themefx.js';
+import { S, doc, E, T, h, ic, btn, field, text, num, select, toggle, color, dim, toast, ask, info, modal, popover, keepFocus, mk, newId, freeCell, assetUrl, refreshCache, host } from './core.js';
 
 export const ICONS = ['globe', 'folder', 'activity', 'settings', 'terminal', 'volume', 'mute', 'mic', 'play', 'next', 'prev', 'copy', 'paste', 'chip', 'rewind', 'clock',
   'youtube', 'music', 'code', 'hammer', 'check', 'gamepad', 'record', 'video', 'camera', 'lock', 'moon', 'refresh', 'power', 'x', 'zap', 'monitor', 'sun', 'sun-dim', 'home', 'open', 'keyboard', 'mouse', 'star', 'app'];
 const KINDS = [['action', '버튼', 'app'], ['sensor', '센서', 'chip'], ['slider', '슬라이더', 'sliders'], ['dial', '다이얼', 'dial'], ['joystick', '조이스틱', 'joystick'], ['touchpad', '터치패드', 'touchpad'],
-  ['video', '영상', 'video'], ['image', '이미지/GIF', 'image'], ['clock', '시계', 'clock'], ['nowPlaying', '현재 재생', 'nowplaying'], ['visualizer', '음악 시각화', 'wave'], ['label', '라벨', 'type']];
+  ['video', '영상', 'video'], ['image', '이미지/GIF', 'image'], ['clock', '시계', 'clock'], ['nowPlaying', '현재 재생', 'nowplaying'], ['visualizer', '음악 시각화', 'wave'], ['label', '라벨', 'type'],
+  ['timer', '타이머·포모도로', 'timer'], ['note', '메모', 'note'], ['weather', '날씨', 'wxcloud'], ['calendar', '달력', 'calendar'], ['slideshow', '사진 슬라이드', 'image']];
 const KIND_ICON = Object.fromEntries(KINDS.map(k => [k[0], k[2]]));
 const RATIOS = [[[2000, 1200], '갤럭시 탭 S6 Lite 가로 (2000×1200)'], [[2560, 1600], '2560×1600 가로'], [[1920, 1200], '1920×1200 가로'], [[1280, 800], '1280×800 가로'], [[1200, 2000], 'S6 Lite 세로 (1200×2000)']];
 
-const ed = { sel: new Set(), primary: null, ratio: [2000, 1200], swap: true, clip: null, seen: new Set(), lastPage: null };
+const ed = { sel: new Set(), primary: null, ratio: [2000, 1200], swap: true, clip: null, styleClip: null, seen: new Set(), lastPage: null, fx: false, fxCtl: null, fxKey: '', grid: true };
 const P = () => doc.P;
 const page = () => doc.page;
 const themeOf = pg => (P().themes || []).find(t => t.themeId === pg.themeId) || S.catalog.themes.find(t => t.themeId === pg.themeId) || S.catalog.themes[0];
@@ -41,8 +43,14 @@ export async function EditorView(root, scope) {
     h('span', { class: 'tsep' }), addBtn,
     btn('', copy, { cls: 'sm icon', icon: 'copy', tip: '복사 (Ctrl+C)' }), btn('', paste, { cls: 'sm icon', icon: 'paste', tip: '붙여넣기 (Ctrl+V)' }),
     btn('', () => { copy(); paste(); }, { cls: 'sm icon', icon: 'dup', tip: '복제 (Ctrl+D)' }), btn('', deleteSel, { cls: 'sm icon danger', icon: 'trash', tip: '삭제 (Delete)' }),
+    h('span', { class: 'tsep' }), btn('', copyStyle, { cls: 'sm icon', icon: 'palette', tip: '스타일 복사 (Ctrl+Shift+C)' }), btn('', pasteStyle, { cls: 'sm icon', icon: 'sparkle', tip: '스타일 붙여넣기 — 선택한 모든 타일 (Ctrl+Shift+V)' }),
+    h('span', { class: 'tsep' }), (() => { const b = btn('목록', () => tileList(b), { cls: 'sm', icon: 'list', tip: '이 페이지의 타일 목록 · 검색' }); return b; })(),
+    (() => { const b = btn('기록', () => historyPanel(b), { cls: 'sm', icon: 'backup', tip: '편집 기록 — 원하는 지점으로 되돌리기' }); return b; })(),
+    btn('폰 미리보기', phonePreview, { cls: 'sm', icon: 'tablet', tip: '폰 전용 앱에서 이 페이지가 재배치되는 모습' }),
+    toggle('효과', ed.fx, v => { ed.fx = v; ed.fxKey = ''; renderStage(); }), toggle('격자', ed.grid, v => { ed.grid = v; renderStage(); }),
     h('span', { class: 'tsep' }), btn('실행 테스트', testSelected, { cls: 'sm', icon: 'test', tip: '선택한 버튼의 탭 동작을 PC에서 실제로 실행 (확인 후)' }),
     h('span', { class: 'tsep' }), toggle('충돌 시 자리 교체', ed.swap, v => ed.swap = v));
+  scope.add(() => { ed.fxCtl?.destroy(); ed.fxCtl = null; ed.fxKey = ''; });
 
   function openAdd(anchor, at) {
     const close = popover(anchor, h('div', { class: 'pop-grid' }, KINDS.map(([k, l, i]) => h('button', { class: 'pop-item', onclick: () => { close(); addKind(k, at); } }, ic(i), l))));
@@ -53,6 +61,8 @@ export async function EditorView(root, scope) {
     if (/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) || document.querySelector('.scrim')) return;
     const k = e.key;
     if (k === 'Delete') { deleteSel(); e.preventDefault(); }
+    else if (e.ctrlKey && e.shiftKey && k.toLowerCase() === 'c') { copyStyle(); e.preventDefault(); }
+    else if (e.ctrlKey && e.shiftKey && k.toLowerCase() === 'v') { pasteStyle(); e.preventDefault(); }
     else if (e.ctrlKey && k.toLowerCase() === 'c') { copy(); e.preventDefault(); }
     else if (e.ctrlKey && k.toLowerCase() === 'v') { paste(); e.preventDefault(); }
     else if (e.ctrlKey && k.toLowerCase() === 'd') { copy(); paste(); e.preventDefault(); }
@@ -134,12 +144,17 @@ export async function EditorView(root, scope) {
   const sel = () => page()?.tiles.find(t => t.tileId === ed.primary) || null;
   function addKind(kind, at) {
     const pg = page(); if (!pg) return;
-    const label = { action: '새 버튼', sensor: 'CPU', slider: '볼륨', dial: '다이얼', joystick: '방향키', touchpad: '터치패드', video: '영상', image: '이미지', clock: '시계', nowPlaying: '현재 재생', visualizer: 'PC 오디오' }[kind] || '라벨';
+    const label = { timer: '타이머', note: '메모', weather: '날씨', calendar: '', slideshow: '사진', action: '새 버튼', sensor: 'CPU', slider: '볼륨', dial: '다이얼', joystick: '방향키', touchpad: '터치패드', video: '영상', image: '이미지', clock: '시계', nowPlaying: '현재 재생', visualizer: 'PC 오디오' }[kind] || '라벨';
     const t = mk.tile({ kind, label });
     if (['slider', 'dial', 'joystick', 'touchpad'].includes(kind)) t.control = mk.control({ target: kind === 'joystick' ? 'arrows' : kind === 'touchpad' ? 'mouse' : 'audio.master', vertical: kind === 'slider' });
     if (kind === 'slider' || kind === 'dial') t.stateKey = 'audio.master.volume';
     if (kind === 'sensor') t.sensor = mk.sensor({ sensorIds: ['cpu.usage.total'], display: 'gauge', min: 0, max: 100 });
     if (kind === 'video') { const v = assets('video/')[0]; if (!v) return info('영상 타일', "먼저 '미디어' 화면에서 영상 파일을 가져와 주세요.", { icon: 'video' }); t.media = mk.media({ assetHash: v.hash }); }
+    if (kind === 'timer') t.widget = { timerMode: 'pomodoro', durationSec: 300, workMin: 25, breakMin: 5, longBreakMin: 15, rounds: 4 };
+    if (kind === 'note') t.widget = { text: '# 메모\n- [ ] 할 일', align: 'left' };
+    if (kind === 'weather') t.widget = { weatherStyle: 'detail' };
+    if (kind === 'calendar') t.widget = { firstDay: 0 };
+    if (kind === 'slideshow') { const ims = assets('image/').slice(0, 12); if (!ims.length) return info('사진 슬라이드', "먼저 '미디어' 화면에서 사진을 가져와 주세요.", { icon: 'image' }); t.widget = { assetHashes: ims.map(x => x.hash), intervalSec: 8, fit: 'cover', transition: 'kenburns' }; }
     if (kind === 'image') { const im = assets('image/')[0]; if (im) t.style = mk.style({ imageHash: im.hash, imageMode: 'fill', showLabel: false }); }
     const act = kind === 'action' ? mk.action({ type: 'url.open', name: '새 동작', args: { url: 'https://www.google.com/' } }) : null;
     const pid = pg.pageId;
@@ -202,10 +217,17 @@ export async function EditorView(root, scope) {
     if (ed.lastPage !== pg.pageId) { ed.seen.clear(); ed.lastPage = pg.pageId; }
     const g = geo = metrics();
     device.style.width = g.sw + 28 + 'px'; device.style.height = g.sh + 28 + 'px';
-    const th = themeOf(pg).tokens;
+    const thFull = themeOf(pg), th = thFull.tokens;
     screen.innerHTML = '';
+    applyTheme(screen, thFull); // same CSS the tablet uses: surfaces, shapes, glow/RGB, idle motion
     screen.style.background = pg.background?.color || th.background;
     screen.style.color = th.text;
+    screen.classList.toggle('nogrid', !ed.grid);
+    if (ed.fx) { // live animated background (same runtime as the tablet), reused across re-renders
+      const key = pg.pageId + JSON.stringify(thFull.fx || {}) + thFull.themeId + g.sw;
+      if (ed.fxKey !== key) { ed.fxCtl?.destroy(); ed.fxCtl = createFx(screen, thFull, { quality: 'balanced', maxFps: 40, assetUrl, isVideo: h => (S.assets.find(a => a.hash === h)?.mime || '').startsWith('video/') }); ed.fxKey = key; ed.fxCtl.start(); }
+      else screen.prepend(ed.fxCtl.layer);
+    } else if (ed.fxCtl) { ed.fxCtl.destroy(); ed.fxCtl = null; ed.fxKey = ''; }
     const bh = pg.background?.assetHash, ba = bh && S.assets.find(a => a.hash === bh);
     if (ba) screen.append(ba.mime.startsWith('video/') ? h('video', { class: 'bgimg', src: assetUrl(bh), muted: true, autoplay: true, loop: true, playsInline: true }) : h('img', { class: 'bgimg', src: assetUrl(bh), alt: '' }), h('div', { class: 'bgdim', style: { background: `rgba(0,0,0,${pg.background.dim ?? .35})` } }));
     const cells = h('div', { class: 'cells' });
@@ -226,6 +248,10 @@ export async function EditorView(root, scope) {
       case 'sensor': return { s: (t.sensor?.sensorIds || []).join(', ') + ' · ' + (t.sensor?.display || '') };
       case 'slider': case 'dial': case 'joystick': case 'touchpad': return { s: t.control?.target || '' };
       case 'video': return { s: '영상 ' + (t.media?.mode || '') };
+      case 'timer': return { s: { countdown: '카운트다운', stopwatch: '스톱워치', pomodoro: '포모도로' }[t.widget?.timerMode || 'countdown'] };
+      case 'note': return { s: (t.widget?.text || '').split('\n')[0].replace(/^#\s*/, '').slice(0, 30) || '메모' };
+      case 'slideshow': return { s: `사진 ${t.widget?.assetHashes?.length || 0}장 · ${t.widget?.intervalSec || 8}초`, bad: !(t.widget?.assetHashes?.length) };
+      case 'weather': return { s: '날씨 (설정에서 위치 지정)' };
       default: return { s: t.kind };
     }
   }
@@ -233,8 +259,15 @@ export async function EditorView(root, scope) {
     const st = t.style || {};
     const accent = st.accent || th.accent, bg = st.background || th.surface;
     const selected = ed.sel.has(t.tileId);
-    const el = h('div', { class: 'etile' + (selected ? ' sel' : '') + (ed.seen.has(t.tileId) ? '' : ' new') + (th.rgb && st.animation !== 'none' ? ' rgb' : ''), title: `${t.label} (${t.kind}) r${t.row} c${t.col} ${t.rowSpan}×${t.colSpan}`,
-      style: { '--i': i, '--tbg': bg, background: bg, color: st.foreground || th.text, borderRadius: Math.min(th.radius, 22) * g.k + 'px', boxShadow: th.glow || th.outline ? `0 0 0 1.5px ${accent}88${th.glow ? `, 0 0 ${18 * g.k}px -4px ${accent}` : ''}` : `0 ${6 * g.k}px ${18 * g.k}px -8px rgba(0,0,0,.6)` } });
+    const el = h('div', { class: 'etile tdt' + (selected ? ' sel' : '') + (ed.seen.has(t.tileId) ? '' : ' new') + (st.labelPos === 'top' ? ' lp-top' : st.labelPos === 'bottom' ? ' lp-bottom' : ''), title: `${t.label} (${t.kind}) r${t.row} c${t.col} ${t.rowSpan}×${t.colSpan}`,
+      style: { '--i': i, '--ta': accent, '--is': st.iconScale ?? 1, color: st.foreground || th.text, fontWeight: st.fontWeight || 700 } });
+    if (st.background2) el.style.setProperty('--tbg', `linear-gradient(${st.gradientAngle ?? 135}deg, ${st.background || th.surface}, ${st.background2})`);
+    else if (st.background) el.style.setProperty('--tbg', st.background);
+    if (st.borderColor) { el.style.borderColor = st.borderColor; el.style.borderStyle = 'solid'; }
+    if ((st.borderWidth ?? -1) >= 0) el.style.borderWidth = st.borderWidth * g.k + 'px';
+    if ((st.radius ?? -1) >= 0) el.style.borderRadius = st.radius * g.k + 'px';
+    if (st.idle) el.dataset.idle = st.idle;
+    if (st.badge) el.append(h('span', { class: 'tbadge' }, st.badge));
     place(el, posOf(g, t.row, t.col, t.rowSpan, t.colSpan));
     if (st.imageHash && st.imageMode !== 'icon') el.append(h('img', { class: 'tbg', src: assetUrl(st.imageHash), alt: '', style: { objectFit: st.imageMode === 'fit' ? 'contain' : 'cover', opacity: st.imageOpacity ?? 1 } }));
     if (t.kind === 'video' && t.media?.assetHash) el.append(h('video', { class: 'tbg', src: assetUrl(t.media.assetHash), muted: true, autoplay: t.media.mode === 'tileLoop', loop: true, playsInline: true, style: { objectFit: 'cover' } }));
@@ -374,18 +407,103 @@ export async function EditorView(root, scope) {
     if (t.kind === 'sensor') sensorProps(t);
     if (['slider', 'dial', 'joystick', 'touchpad'].includes(t.kind)) controlProps(t);
     if (t.kind === 'video') mediaProps(t);
+    if (['timer', 'note', 'weather', 'calendar', 'slideshow'].includes(t.kind)) widgetProps(t);
     const images = [[null, '(없음)'], ...assets('image/').map(a => [a.hash, `${a.name} (${a.mime.slice(6)})`])];
-    props.append(sec('모양', 'palette', 3,
-      field('액센트 색', color(st.accent, v => editTile('액센트', x => x.style.accent = v))),
-      field('배경 색', color(st.background, v => editTile('배경', x => x.style.background = v))),
-      field('글자 색', color(st.foreground, v => editTile('글자색', x => x.style.foreground = v))),
-      field('이미지/GIF', select(images, st.imageHash ?? null, v => editTile('이미지', x => x.style.imageHash = v))),
-      field('이미지 방식', select([['icon', '아이콘 크기'], ['fill', '꽉 채우기'], ['fit', '맞추기']], st.imageMode, v => editTile('이미지 방식', x => x.style.imageMode = v))),
-      field('이미지 투명도', num(st.imageOpacity, v => editTile('투명도', x => x.style.imageOpacity = clamp(v ?? 1, .05, 1)))),
-      field('글자 크기 배율', num(st.fontScale, v => editTile('글자 크기', x => x.style.fontScale = clamp(v ?? 1, .6, 2.5)))),
-      field('애니메이션', select([['default', '테마 기본'], ['none', '없음'], ['glow', '글로우'], ['rgb', 'RGB'], ['pulse', '펄스']], st.animation || 'default', v => editTile('애니메이션', x => x.style.animation = v))),
-      field('라벨 표시', toggle('', st.showLabel !== false, v => editTile('라벨 표시', x => x.style.showLabel = v))),
-      field('터치 디바운스 ms', num(t.debounceMs, v => editTile('디바운스', x => x.debounceMs = Math.round(clamp(v ?? 250, 0, 5000)))))));
+    const multi = ed.sel.size > 1 ? ` · 선택 ${ed.sel.size}개에 적용` : '';
+    props.append(sec('모양' + multi, 'palette', 3,
+      field('액센트 색', color(st.accent, v => editStyle('액센트', x => x.style.accent = v))),
+      field('배경 색', color(st.background, v => editStyle('배경', x => x.style.background = v))),
+      field('배경 색 2', color(st.background2, v => editStyle('그라디언트', x => x.style.background2 = v))),
+      st.background2 ? rangeF('그라디언트 각도', st.gradientAngle ?? 135, 0, 360, 5, v => editStyle('그라디언트 각도', x => x.style.gradientAngle = v), v => v + '°') : null,
+      field('글자 색', color(st.foreground, v => editStyle('글자색', x => x.style.foreground = v))),
+      field('이미지/GIF', select(images, st.imageHash ?? null, v => editStyle('이미지', x => x.style.imageHash = v))),
+      field('이미지 방식', select([['icon', '아이콘 크기'], ['fill', '꽉 채우기'], ['fit', '맞추기']], st.imageMode, v => editStyle('이미지 방식', x => x.style.imageMode = v))),
+      rangeF('이미지 투명도', st.imageOpacity ?? 1, .05, 1, .05, v => editStyle('투명도', x => x.style.imageOpacity = v), v => Math.round(v * 100) + '%'),
+      field('라벨 표시', toggle('', st.showLabel !== false, v => editStyle('라벨 표시', x => x.style.showLabel = v))),
+      field('터치 디바운스 ms', num(t.debounceMs, v => editStyle('디바운스', x => x.debounceMs = Math.round(clamp(v ?? 250, 0, 5000)))))));
+    props.append(sec('고급 스타일' + multi, 'sliders', 4,
+      rangeF('아이콘 크기', st.iconScale ?? 1, .3, 2, .05, v => editStyle('아이콘 크기', x => x.style.iconScale = v), v => Math.round(v * 100) + '%'),
+      rangeF('글자 크기', st.fontScale ?? 1, .6, 2.5, .05, v => editStyle('글자 크기', x => x.style.fontScale = v), v => Math.round(v * 100) + '%'),
+      rangeF('글자 굵기', st.fontWeight ?? 700, 300, 900, 100, v => editStyle('글자 굵기', x => x.style.fontWeight = v)),
+      field('라벨 위치', select([['center', '가운데 (아이콘 아래)'], ['top', '위 (아이콘 위)'], ['bottom', '아래 끝']], st.labelPos || 'center', v => editStyle('라벨 위치', x => x.style.labelPos = v))),
+      field('배지', text(st.badge, v => editStyle('배지', x => x.style.badge = v.trim().slice(0, 8) || null), { placeholder: '예: NEW, F13 (8자)' })),
+      field('테두리 색', color(st.borderColor, v => editStyle('테두리 색', x => x.style.borderColor = v))),
+      rangeF('테두리 두께', st.borderWidth ?? -1, -1, 12, .5, v => editStyle('테두리 두께', x => x.style.borderWidth = v), v => v < 0 ? '테마' : v + 'px'),
+      rangeF('모서리', st.radius ?? -1, -1, 64, 1, v => editStyle('모서리', x => x.style.radius = v), v => v < 0 ? '테마' : v + 'px'),
+      field('터치 효과', select([[null, '테마 기본'], ...['scale', 'ripple', 'burst', 'shockwave', 'glitch', 'web', 'spark', 'pixel'].map(v => [v, { scale: '눌림만', ripple: '물결', burst: '폭발', shockwave: '충격파', glitch: '글리치', web: '거미줄', spark: '스파크', pixel: '픽셀' }[v]])], st.press ?? null, v => editStyle('터치 효과', x => x.style.press = v))),
+      field('대기 모션', select([[null, '테마 기본'], ...['none', 'float', 'breathe', 'shimmer', 'scan', 'pulse'].map(v => [v, { none: '없음', float: '둥실', breathe: '숨쉬기', shimmer: '반짝임', scan: '스캔', pulse: '맥동' }[v]])], st.idle ?? null, v => editStyle('대기 모션', x => x.style.idle = v))),
+      field('효과 (구형)', select([['default', '테마 기본'], ['none', '없음'], ['glow', '글로우'], ['rgb', 'RGB'], ['pulse', '펄스']], st.animation || 'default', v => editStyle('애니메이션', x => x.style.animation = v))),
+      h('div', { class: 'row', style: { marginTop: '6px' } }, btn('스타일 복사', copyStyle, { cls: 'xs', icon: 'palette' }), btn('붙여넣기', pasteStyle, { cls: 'xs', icon: 'sparkle' }), btn('스타일 초기화', () => editStyle('스타일 초기화', x => { const keep = { imageHash: x.style.imageHash, imageMode: x.style.imageMode, showLabel: x.style.showLabel }; x.style = { imageOpacity: 1, fontScale: 1, animation: 'default', ...keep }; }), { cls: 'xs danger' }))));
+    if (t.kind === 'action' || t.stateKey) {
+      const a = st.states?.ACTIVE || {};
+      const es = (what, f) => editStyle(what, x => { x.style.states ||= {}; x.style.states.ACTIVE ||= {}; f(x.style.states.ACTIVE); if (!Object.values(x.style.states.ACTIVE).some(v => v != null && v !== '')) { delete x.style.states.ACTIVE; if (!Object.keys(x.style.states).length) x.style.states = null; } });
+      props.append(sec('활성 상태 스타일', 'zap', 5,
+        dim(t.stateKey ? `'상태 연동'(${t.stateKey})이 켜져 있을 때 적용됩니다. 예: 마이크 음소거 → 빨간색 + 다른 아이콘 + "음소거됨"` : "먼저 기본 섹션의 '상태 연동'을 선택하세요. 상태가 켜질 때 아래 모양으로 바뀝니다."),
+        field('활성 액센트', color(a.accent, v => es('활성 액센트', o => o.accent = v))),
+        field('활성 배경', color(a.background, v => es('활성 배경', o => o.background = v))),
+        field('활성 라벨', text(a.label, v => es('활성 라벨', o => o.label = v.slice(0, 80) || null), { placeholder: '비우면 그대로' })),
+        field('활성 아이콘', select([[null, '(그대로)'], ...ICONS.map(n => ['builtin:' + n, n])], a.iconRef ?? null, v => es('활성 아이콘', o => o.iconRef = v)))));
+    }
+  }
+
+  // ───────── bulk editing / style clipboard / panels ─────────
+  /** Style edits apply to every selected tile on the page (multi-select bulk edit). */
+  function editStyle(what, f) {
+    const pid = page()?.pageId; if (!pid) return;
+    const ids = ed.sel.size > 1 && ed.sel.has(ed.primary) ? [...ed.sel] : [ed.primary];
+    doc.mutate(ids.length > 1 ? `${what} (${ids.length}개)` : what, p => { for (const t of p.pages.find(x => x.pageId === pid).tiles.filter(x => ids.includes(x.tileId))) { t.style ||= mk.style(); f(t); } });
+  }
+  function rangeF(label, val, min, max, step, onDone, fmt = v => v) {
+    const out = h('span', { class: 'mono small', style: { width: '52px', textAlign: 'right', color: 'var(--dim)' } }, fmt(val));
+    const r = h('input', { type: 'range', min, max, step, style: { flex: 1, accentColor: 'var(--accent)' } }); r.value = val;
+    r.addEventListener('input', () => out.textContent = fmt(+r.value));
+    r.addEventListener('change', () => onDone(+r.value));
+    return field(label, h('div', { class: 'row', style: { flexWrap: 'nowrap' } }, r, out));
+  }
+  function copyStyle() { const t = sel(); if (!t) return toast('스타일을 복사할 타일을 선택하세요', 'info', 1800); ed.styleClip = structuredClone(t.style || {}); toast('스타일 복사됨 — 다른 타일들을 선택하고 붙여넣기', 'info', 2000); }
+  function pasteStyle() {
+    if (!ed.styleClip) return toast('먼저 스타일을 복사하세요 (Ctrl+Shift+C)', 'info', 1800);
+    const pid = page()?.pageId, ids = [...ed.sel]; if (!ids.length) return;
+    doc.mutate(`스타일 붙여넣기 (${ids.length}개)`, p => { for (const t of p.pages.find(x => x.pageId === pid).tiles.filter(x => ids.includes(x.tileId))) t.style = structuredClone(ed.styleClip); });
+  }
+  function tileList(anchor) {
+    const pg = page(); if (!pg) return;
+    const q = h('input', { class: 'inp', placeholder: '타일 검색 (라벨·종류·동작)' });
+    const list = h('div', { class: 'list', style: { maxHeight: '360px', overflow: 'auto', marginTop: '6px' } });
+    const fill = () => {
+      list.innerHTML = ''; const s = q.value.trim().toLowerCase();
+      for (const t of [...pg.tiles].sort((a, b) => a.row - b.row || a.col - b.col)) {
+        const sub = subOf(t).s; if (s && !`${t.label} ${t.kind} ${sub}`.toLowerCase().includes(s)) continue;
+        list.append(h('div', { class: 'li' + (ed.sel.has(t.tileId) ? ' on' : ''), onclick: e => { if (e.ctrlKey) ed.sel.add(t.tileId); else ed.sel = new Set([t.tileId]); ed.primary = t.tileId; renderSelectionMarks(); keepFocus(props, renderProps); fill(); } },
+          h('span', { class: 'ic' }, ic((t.iconRef || '').replace('builtin:', '') || KIND_ICON[t.kind] || 'app')), h('span', { class: 'tx' }, h('strong', null, t.label || '(이름 없음)'), h('small', null, `${KINDS.find(k => k[0] === t.kind)?.[1] || t.kind} · ${t.row + 1}행 ${t.col + 1}열 · ${sub}`))));
+      }
+      if (!list.children.length) list.append(dim('일치하는 타일이 없습니다'));
+    };
+    q.addEventListener('input', fill); fill();
+    popover(anchor, h('div', { style: { width: '360px', padding: '6px' } }, q, list)); setTimeout(() => q.focus(), 30);
+  }
+  function historyPanel(anchor) {
+    const labels = [...doc.undoLabels].reverse();
+    const close = popover(anchor, h('div', { style: { width: '320px', padding: '6px', maxHeight: '420px', overflow: 'auto' } },
+      h('div', { class: 'dim small', style: { padding: '4px 6px 8px' } }, labels.length ? '항목을 누르면 그 편집 이전 상태로 돌아갑니다 (다시 실행 가능)' : '편집 기록이 없습니다'),
+      labels.map((l, i) => h('div', { class: 'li', onclick: () => { close(); doc.undoSteps(i + 1); } }, h('span', { class: 'ic' }, ic('undo')), h('span', { class: 'tx' }, h('strong', null, l || '편집'), h('small', null, i === 0 ? '가장 최근' : `${i + 1}단계 전`))))));
+  }
+  function phonePreview() {
+    const pg = page(); if (!pg) return;
+    const th = themeOf(pg), wrap = h('div', { class: 'phone-prev' }), scr = h('div', { class: 'phone-scr' }); applyTheme(scr, th);
+    scr.style.background = pg.background?.color || th.tokens.background;
+    const g = h('div', { class: 'phone-grid' });
+    const WIDE = new Set(['sensor', 'nowPlaying', 'visualizer', 'video', 'touchpad', 'joystick', 'clock']);
+    for (const t of [...pg.tiles].sort((a, b) => a.row - b.row || a.col - b.col)) {
+      const wide = WIDE.has(t.kind) || t.colSpan > 1, rs = t.kind === 'slider' && !t.control?.vertical ? 1 : Math.min(2, Math.max(t.rowSpan, t.kind === 'slider' || t.kind === 'touchpad' ? 2 : 1));
+      const st = t.style || {};
+      const el = h('div', { class: 'tdt', style: { gridColumn: `span ${wide ? 3 : 1}`, gridRow: `span ${rs}`, '--ta': st.accent || th.tokens.accent, color: st.foreground || th.tokens.text } },
+        h('span', { class: 'tdi' }, ic((t.iconRef || '').replace('builtin:', '') || KIND_ICON[t.kind] || 'app')), st.showLabel !== false && t.label ? h('span', { class: 'tdl' }, t.label) : null);
+      if (st.background) el.style.setProperty('--tbg', st.background);
+      g.append(el);
+    }
+    scr.append(g); wrap.append(h('div', { class: 'phone-frame' }, scr));
+    modal({ title: `폰 미리보기 — ${pg.name}`, icon: 'tablet', body: h('div', null, dim('폰 전용 앱(세로)은 타일을 읽는 순서대로 3열로 재배치하고, 넓은 타일은 한 줄 전체를 씁니다. 스크롤로 아래 타일을 봅니다.'), wrap), buttons: [{ label: '닫기', value: true, cls: 'primary' }], wide: true });
   }
 
   function actionProps(t) {
@@ -484,6 +602,42 @@ export async function EditorView(root, scope) {
     } else {
       s.append(field('감도', num(c.sensitivity, v => editTile('감도', x => x.control.sensitivity = clamp(v ?? 1, .1, 10)))));
       if (t.kind === 'joystick') s.append(field('데드존 (0~0.9)', num(c.deadZone, v => editTile('데드존', x => x.control.deadZone = clamp(v ?? .15, 0, .9)))));
+    }
+    props.append(s);
+  }
+
+  /** Widget tiles run on the tablet and keep working while the PC is offline. */
+  function widgetProps(t) {
+    const w = t.widget || (t.widget = {});
+    const ew = (what, f) => editTile(what, x => { x.widget ||= {}; f(x.widget); });
+    const s = sec('위젯', KIND_ICON[t.kind], 1);
+    if (t.kind === 'timer') {
+      s.append(field('방식', select([['pomodoro', '포모도로 (집중/휴식 자동 반복)'], ['countdown', '카운트다운'], ['stopwatch', '스톱워치']], w.timerMode || 'countdown', v => ew('타이머 방식', x => x.timerMode = v))));
+      if ((w.timerMode || 'countdown') === 'countdown') s.append(field('시간(초)', num(w.durationSec ?? 300, v => ew('타이머 시간', x => x.durationSec = Math.round(clamp(v ?? 300, 1, 86400))))));
+      if (w.timerMode === 'pomodoro') s.append(
+        field('집중(분)', num(w.workMin ?? 25, v => ew('집중', x => x.workMin = Math.round(clamp(v ?? 25, 1, 240))))),
+        field('휴식(분)', num(w.breakMin ?? 5, v => ew('휴식', x => x.breakMin = Math.round(clamp(v ?? 5, 1, 120))))),
+        field('긴 휴식(분)', num(w.longBreakMin ?? 15, v => ew('긴 휴식', x => x.longBreakMin = Math.round(clamp(v ?? 15, 1, 180))))),
+        field('라운드', num(w.rounds ?? 4, v => ew('라운드', x => x.rounds = Math.round(clamp(v ?? 4, 1, 12))))));
+      if (w.timerMode !== 'stopwatch') s.append(field('끝나면 PC 동작', select([[null, '(없음 — 태블릿 진동·알림만)'], ...P().actions.map(a => [a.actionId, `${a.name || a.actionId} · ${a.type}`])], w.onFinishActionId ?? null, v => ew('종료 동작', x => x.onFinishActionId = v))),
+        dim('PC가 연결되어 있을 때만 실행됩니다. 태블릿 타이머는 PC가 꺼져 있어도 동작합니다.'));
+    }
+    if (t.kind === 'note') s.append(field('내용', text(w.text ?? '', v => ew('메모', x => x.text = v.slice(0, 4000)), { multi: true }), 'top'),
+      dim('# 제목 · - 목록 · - [ ] 체크 · - [x] 완료 · **굵게** (최대 4000자)'),
+      field('정렬', select([['left', '왼쪽'], ['center', '가운데']], w.align || 'left', v => ew('정렬', x => x.align = v))));
+    if (t.kind === 'weather') s.append(field('표시', select([['detail', '자세히'], ['compact', '간단히']], w.weatherStyle || 'detail', v => ew('날씨 표시', x => x.weatherStyle = v))),
+      dim('위치와 켜기/끄기는 설정 › 날씨에서 지정합니다 (Open‑Meteo, 무료·키 불필요, 켠 경우에만 PC가 인터넷에 요청).'),
+      btn('날씨 설정 열기', () => window.studioNavigate('settings'), { cls: 'sm', icon: 'settings' }));
+    if (t.kind === 'calendar') s.append(field('주 시작', select([[0, '일요일'], [1, '월요일']], w.firstDay ?? 0, v => ew('주 시작', x => x.firstDay = v))));
+    if (t.kind === 'slideshow') {
+      const sel = new Set(w.assetHashes || []);
+      const grid = h('div', { class: 'photos', style: { gridTemplateColumns: 'repeat(4, 1fr)', marginBottom: '10px' } });
+      for (const im of assets('image/')) grid.append(h('div', { class: 'photo' + (sel.has(im.hash) ? ' on' : ''), onclick: () => ew('사진 선택', x => { const l = x.assetHashes ||= []; const i = l.indexOf(im.hash); i >= 0 ? l.splice(i, 1) : l.push(im.hash); }) },
+        h('img', { src: assetUrl(im.hash), alt: '', loading: 'lazy' }), h('span', { class: 'check' + (sel.has(im.hash) ? ' on' : '') })));
+      s.append(dim(`선택 ${sel.size}장 (사진을 눌러 넣고 빼기)`), grid,
+        field('간격(초)', num(w.intervalSec ?? 8, v => ew('간격', x => x.intervalSec = Math.round(clamp(v ?? 8, 2, 3600))))),
+        field('전환', select([['kenburns', '켄 번스 (천천히 확대)'], ['fade', '페이드'], ['slide', '슬라이드']], w.transition || 'kenburns', v => ew('전환', x => x.transition = v))),
+        field('맞춤', select([['cover', '꽉 채우기'], ['contain', '전체 보이기']], w.fit || 'cover', v => ew('맞춤', x => x.fit = v))));
     }
     props.append(s);
   }

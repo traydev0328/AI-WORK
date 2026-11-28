@@ -14,3 +14,4 @@ signing/
 TestResults/
 dist/*.tmp
 windows/out/
+dist/packs/
