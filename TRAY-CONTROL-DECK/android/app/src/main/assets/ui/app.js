@@ -28,7 +28,7 @@ function callAsync(method, ...args) {
 const S = {
   link: { state: 'OFFLINE', ko: '오프라인', canControl: false, error: null, host: 'PC', paired: false },
   profile: null, appState: null, media: null, mediaThumb: null, spectrum: null, runs: {}, readback: {},
-  catalog: {}, tele: {}, hist: {}, prefs: { reduceMotion: false, showRtt: true, haptics: true, keepOn: 'charging', loopPages: null, ambientSec: -1, pinned: false, lastPage: null },
+  catalog: {}, tele: {}, hist: {}, prefs: { reduceMotion: false, showRtt: true, haptics: true, gfx: 'auto', keepOn: 'charging', loopPages: null, ambientSec: -1, pinned: false, lastPage: null },
   device: {}, sync: null, rtt: null, page: 0, ambient: false, info: {},
 };
 const listeners = { tele: new Map() }; // sensorId → Set(fn)
@@ -49,7 +49,7 @@ window.deck = {
       case 'tele': for (const [id, v] of Object.entries(p)) { S.tele[id] = v; pushHist(id, v); fire(id); } break;
       case 'teleHist': for (const [id, arr] of Object.entries(p)) { S.hist[id] = arr.slice(-900); fire(id); } break;
       case 'rtt': S.rtt = p; drawTop(); break;
-      case 'device': S.device = p; drawTop(); break;
+      case 'device': S.device = p; drawTop(); pageFx?.setLowPower(lowPower()); break;
       case 'pairStatus': { const el = $('#pairStatus'); if (el) el.textContent = p.text; break; }
       case 'event': onEvent(p); break;
       case 'back': onBack(); break;
@@ -197,12 +197,21 @@ function themeOf(id) {
 }
 const lowPower = () => !!(S.prefs.reduceMotion || (S.device.thermal ?? 0) >= 3 || (!S.device.charging && (S.device.battery ?? 100) <= 15));
 let pageFx = null;
+// performance guard: the fx controller reports its level; saver/static also turns off blur + CSS loops
+function onGfx(level, stats) {
+  S.gfx = { level, ...stats };
+  document.documentElement.classList.toggle('gfx-saver', level === 'saver' || level === 'static' || S.prefs.gfx === 'saver');
+  const el = document.getElementById('gfxNow'); if (el) el.textContent = gfxText();
+}
+const GFX_KO = { max: '최고', balanced: '균형', saver: '절전', static: '정지 화면' };
+function gfxText() { const g = S.gfx; return g ? `현재 ${GFX_KO[g.level] || g.level}${g.fps ? ` · ${g.fps} FPS · 그리기 ${g.cost} ms` : ''}` : '배경 효과가 없는 테마는 측정하지 않습니다'; }
 function startPageFx(i) {
   pageFx?.destroy(); pageFx = null;
   const el = track?.children[i]; if (!el || !el._theme) return;
   const t = el._theme;
   if (t.fx.background === 'none' && !t.fx.assetHash && t.fx.overlay === 'none') return;
-  pageFx = createFx(el, t, { assetUrl: h => '/files/' + h, isVideo: h => (S.profile?.assetMime?.[h] || '').startsWith('video/'), lowPower: lowPower(), reduced: document.documentElement.classList.contains('rm'), maxFps: 45 });
+  pageFx = createFx(el, t, { assetUrl: h => '/files/' + h, isVideo: h => (S.profile?.assetMime?.[h] || '').startsWith('video/'), lowPower: lowPower(), reduced: document.documentElement.classList.contains('rm'),
+    quality: S.prefs.gfx || 'auto', onQuality: onGfx });
   (el.querySelector('.scroller') || el.querySelector('.grid'))?.before(pageFx.layer);
   pageFx.start();
 }
@@ -824,6 +833,9 @@ function openSettings() {
   b.append(
     row('화면 켜짐 유지', '앱이 화면에 있을 때만 적용', seg([['always', '항상'], ['charging', '충전 중'], ['never', '시스템']], S.prefs.keepOn, v => set('keepOn', v))),
     row('애니메이션 줄이기', '저모션 — 정보와 조작은 그대로', sw(S.prefs.reduceMotion, v => { set('reduceMotion', v); applyMotion(); })),
+    (() => { const r = row('그래픽 품질', '자동: 실제 FPS를 재서 버벅이면 효과를 낮추고, 여유가 생기면 다시 올립니다. 배터리 15% 이하·과열 시에는 절전으로 제한됩니다.',
+      seg([['auto', '자동'], ['max', '최고'], ['balanced', '균형'], ['saver', '절전']], S.prefs.gfx || 'auto', v => { set('gfx', v); startPageFx(S.page); onGfx(pageFx?.level?.() || v, pageFx?.stats?.() || {}); }));
+      const now = h('span'); now.id = 'gfxNow'; now.textContent = gfxText(); r.querySelector('small').prepend(now, h('br')); return r; })(),
     row('RTT 표시', '상태 표시줄의 응답 시간', sw(S.prefs.showRtt, v => { set('showRtt', v); drawTop(); })),
     row('터치 햅틱', null, sw(S.prefs.haptics, v => set('haptics', v))),
     row('페이지 순환', '마지막 → 첫 페이지', sw(!!loop(), v => set('loopPages', v))),

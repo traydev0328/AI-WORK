@@ -96,6 +96,8 @@ class LocalPrefs(ctx: Context) {
     var pinned: Boolean get() = sp.getBoolean("pinned", false); set(v) = sp.edit().putBoolean("pinned", v).apply()
     var lastPage: String? get() = sp.getString("lastPage", null); set(v) = sp.edit().putString("lastPage", v).apply()
     var haptics: Boolean get() = sp.getBoolean("haptics", true); set(v) = sp.edit().putBoolean("haptics", v).apply()
+    /** Graphics quality: auto | max | balanced | saver (performance guard in themefx). */
+    var gfx: String get() = sp.getString("gfx", "auto") ?: "auto"; set(v) = sp.edit().putString("gfx", v).apply()
 }
 
 /** AES-256-GCM key in AndroidKeyStore (non-exportable). Seals the device token. */

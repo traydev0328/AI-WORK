@@ -145,7 +145,7 @@ class DeckBridge(private val app: DeckApp, private val web: WebView, private val
     private fun catalogJson() = buildJsonObject { client.telemetry.catalog.value.forEach { (k, m) -> put(k, jsonOf("name" to m.name, "unit" to m.unit, "group" to m.group, "status" to m.status)) } }
     private fun runsJson() = buildJsonObject { client.tileRuns.value.forEach { (k, r) -> put(k, jsonOf("state" to r.state.name, "message" to r.message, "code" to r.code, "progress" to r.progress)) } }
     private fun deviceJson() = jsonOf("battery" to DeviceStatus.battery.value, "charging" to DeviceStatus.charging.value, "thermal" to DeviceStatus.thermal.value)
-    private fun prefsJson() = with(app.prefs) { jsonOf("keepOn" to keepScreenOn, "loopPages" to (loopPages ?: JsonNull), "reduceMotion" to reduceMotion, "showRtt" to showRtt, "ambientSec" to ambientOverrideSec, "pinned" to pinned, "lastPage" to lastPage, "haptics" to haptics) }
+    private fun prefsJson() = with(app.prefs) { jsonOf("keepOn" to keepScreenOn, "loopPages" to (loopPages ?: JsonNull), "reduceMotion" to reduceMotion, "showRtt" to showRtt, "ambientSec" to ambientOverrideSec, "pinned" to pinned, "lastPage" to lastPage, "haptics" to haptics, "gfx" to gfx) }
     private fun valueJson(v: TelemetryStore.Value) = jsonOf("v" to v.v, "s" to v.status.takeIf { it != "OK" }, "ts" to v.ts, "t" to v.text)
 
     /** Start pushing state to the page. */
@@ -250,6 +250,7 @@ class DeckBridge(private val app: DeckApp, private val web: WebView, private val
                 "pinned" -> pinned = p?.booleanOrNull ?: false
                 "lastPage" -> lastPage = p?.contentOrNull
                 "haptics" -> haptics = p?.booleanOrNull ?: true
+                "gfx" -> gfx = p?.contentOrNull?.takeIf { it in setOf("auto", "max", "balanced", "saver") } ?: "auto"
             }
         }
     }

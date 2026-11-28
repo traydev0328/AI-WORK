@@ -90,7 +90,7 @@ function glow(color, size = 64, hard = .25) {
   g.addColorStop(0, rgba(color, 1)); g.addColorStop(hard, rgba(color, .55)); g.addColorStop(1, rgba(color, 0));
   x.fillStyle = g; x.fillRect(0, 0, size, size); spriteCache.set(key, c); return c;
 }
-const count = (s, per100k, min = 6, max = 400) => Math.max(min, Math.min(max, Math.round(s.w * s.h / 1e5 * per100k * (.35 + s.i))));
+const count = (s, per100k, min = 6, max = 400) => Math.max(Math.ceil(min * (s.q ?? 1)), Math.min(max, Math.round(s.w * s.h / 1e5 * per100k * (.35 + s.i) * (s.q ?? 1))));
 
 const FX = {
   aurora: {
@@ -477,8 +477,19 @@ function bolt(x1, y1, x2, y2, depth, dpr) {
 
 /**
  * Creates the animated background inside `host` (position:relative container). Returns a controller.
- * opts: { assetUrl(hash) → url, maxFps (default 60), dpr cap (default 1.5), reduced (bool), lowPower (bool) }
+ * opts: { assetUrl(hash) → url, maxFps, dpr, reduced (bool), lowPower (bool), quality ('auto'|'max'|'balanced'|'saver'), onQuality(level, stats) }
+ *
+ * Performance guard: with quality 'auto' the controller measures the real frame rate and the CPU time spent drawing,
+ * steps down max → balanced → saver → static when the device cannot keep up, and steps back up after a sustained
+ * period of headroom. lowPower (battery/thermal) caps the level at 'saver'. Levels never exceed the user's choice.
  */
+export const QUALITY = {
+  max: { fps: 60, dpr: 2, q: 1 },
+  balanced: { fps: 45, dpr: 1.25, q: .75 },
+  saver: { fps: 24, dpr: 1, q: .45 },
+  static: { fps: 0, dpr: 1, q: .45 },
+};
+const LEVELS = ['max', 'balanced', 'saver', 'static'];
 export function createFx(host, theme, opts = {}) {
   const layer = document.createElement('div'); layer.className = 'tdfx';
   const media = document.createElement('div'); media.className = 'tdfx-media';
@@ -488,7 +499,34 @@ export function createFx(host, theme, opts = {}) {
   const ctx = canvas.getContext('2d');
   let t = normalizeTheme(theme), s = null, raf = 0, running = false, last = 0, time = R(100), effect = null, ripples = [];
   const reduced = () => opts.reduced ?? matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fpsCap = () => opts.lowPower ? 30 : (opts.maxFps || 60);
+  const userQ = opts.quality || 'auto';
+  const ceiling = () => { let c = userQ === 'auto' ? 'max' : userQ; if (opts.lowPower && LEVELS.indexOf(c) < 2) c = 'saver'; return c; };
+  let level = userQ === 'auto' ? (opts.lowPower ? 'saver' : 'balanced') : ceiling();
+  const L = () => QUALITY[level];
+  const fpsCap = () => Math.min(L().fps || 1, opts.maxFps || 60);
+  // governor state
+  let win = { frames: 0, cost: 0, t0: 0 }, goodFor = 0, lastStats = { fps: 0, cost: 0, level };
+  function govern(now) {
+    if (!win.t0) { win.t0 = now; win.warm = true; return; }
+    const span = now - win.t0; if (span < 2000) return;
+    if (win.warm) { win = { frames: 0, cost: 0, t0: now }; return; } // first 2 s after (re)start = warm-up, not judged
+    const fps = win.frames * 1000 / span, cost = win.cost / Math.max(1, win.frames);
+    lastStats = { fps: Math.round(fps), cost: +cost.toFixed(2), level };
+    win = { frames: 0, cost: 0, t0: now };
+    if (userQ !== 'auto') { opts.onQuality?.(level, lastStats); return; }
+    const target = fpsCap(), i = LEVELS.indexOf(level);
+    const slow = fps < target * .78 || cost > 1000 / target * .45;
+    if (slow && i < LEVELS.length - 1) { setLevel(LEVELS[i + 1]); goodFor = 0; return; }
+    const ok = fps >= target * .95 && cost < 1000 / target * .2;
+    goodFor = ok ? goodFor + span : 0;
+    if (goodFor > 12000 && i > LEVELS.indexOf(ceiling())) { setLevel(LEVELS[i - 1]); goodFor = 0; }
+    opts.onQuality?.(level, lastStats);
+  }
+  function setLevel(lv) {
+    if (lv === level) return;
+    level = lv; setup(); opts.onQuality?.(level, lastStats);
+    if (level === 'static') { cancelAnimationFrame(raf); raf = 0; draw(0); }
+  }
 
   function setupMedia() {
     media.innerHTML = '';
@@ -500,11 +538,11 @@ export function createFx(host, theme, opts = {}) {
     const dim = document.createElement('i'); dim.style.background = `rgba(0,0,0,${t.fx.assetDim})`; media.append(dim);
   }
   function setup() {
-    const r = host.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, opts.dpr || 1.5);
+    const r = host.getBoundingClientRect(), dpr = Math.min(window.devicePixelRatio || 1, opts.dpr || L().dpr);
     const w = Math.max(1, Math.round(r.width * dpr)), h = Math.max(1, Math.round(r.height * dpr));
     canvas.width = w; canvas.height = h;
     effect = FX[t.fx.background] || null;
-    s = { ctx, w, h, dpr, c: palette(t), i: t.fx.intensity, sp: t.fx.speed, pointer: null };
+    s = { ctx, w, h, dpr, c: palette(t), i: t.fx.intensity, sp: t.fx.speed, pointer: null, q: L().q };
     effect?.init(s);
     overlay.dataset.ov = t.fx.overlay;
     canvas.style.display = effect || t.fx.interactive ? '' : 'none';
@@ -513,8 +551,11 @@ export function createFx(host, theme, opts = {}) {
     raf = requestAnimationFrame(frame);
     const minDt = 1000 / fpsCap();
     if (now - last < minDt - 1) return;
+    // a long gap means the page was paused/hidden — restart the measurement window instead of counting it as slowness
+    if (last && now - last > 500) win = { frames: 0, cost: 0, t0: now, warm: true };
     const dt = Math.min(.05, (now - (last || now)) / 1000); last = now; time += dt;
-    draw(dt);
+    const c0 = performance.now(); draw(dt); win.cost += performance.now() - c0; win.frames++;
+    govern(now);
   }
   function draw(dt) {
     if (!s) return;
@@ -533,8 +574,12 @@ export function createFx(host, theme, opts = {}) {
   }
   const api = {
     theme: () => t,
-    start() { if (running) return; running = true; if (!s) setup(); if (reduced()) { draw(0); return; } last = 0; raf = requestAnimationFrame(frame); media.querySelector('video')?.play().catch(() => { }); },
-    stop() { running = false; cancelAnimationFrame(raf); media.querySelector('video')?.pause(); },
+    start() { if (running) return; running = true; if (!s) setup(); win = { frames: 0, cost: 0, t0: 0 }; if (reduced() || level === 'static') { draw(0); return; } last = 0; raf = requestAnimationFrame(frame); media.querySelector('video')?.play().catch(() => { }); },
+    /** {fps, cost(ms per frame), level} measured over the last 2 s. */
+    stats: () => ({ ...lastStats, level }),
+    level: () => level,
+    setLowPower(v) { if (!!opts.lowPower === !!v) return; opts.lowPower = !!v; const c = ceiling(); if (LEVELS.indexOf(level) < LEVELS.indexOf(c)) setLevel(c); },
+    stop() { running = false; cancelAnimationFrame(raf); raf = 0; media.querySelector('video')?.pause(); },
     setTheme(nt) { t = normalizeTheme(nt); setupMedia(); setup(); if (running && reduced()) draw(0); },
     resize() { setup(); if (reduced()) draw(0); },
     /** Background reaction at page coordinates (clientX/clientY). */
@@ -543,7 +588,7 @@ export function createFx(host, theme, opts = {}) {
       const r = canvas.getBoundingClientRect(), x = (cx - r.left) / r.width * s.w, y = (cy - r.top) / r.height * s.h, c = palette(t);
       s.pointer = { x, y, at: performance.now() };
       ripples.push({ x, y, t: 0, col: c[0], sp: Array.from({ length: 10 }, () => ({ a: R(TAU), v: R(60, 180), col: pickc(c) })) });
-      if (reduced()) draw(0);
+      if (reduced() || level === 'static') draw(0);
     },
     destroy() { api.stop(); ro?.disconnect(); layer.remove(); },
     canvas, layer,
