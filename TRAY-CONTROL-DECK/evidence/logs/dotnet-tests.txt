@@ -1,0 +1,1 @@
+14:Passed!  - Failed:     0, Passed:    57, Skipped:     0, Total:    57, Duration: 7 s - TrayDeck.Tests.dll (net10.0)

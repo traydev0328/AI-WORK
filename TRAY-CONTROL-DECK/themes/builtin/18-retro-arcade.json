@@ -1,0 +1,58 @@
+{
+  "themeId": "retro-arcade",
+  "name": "RETRO ARCADE",
+  "formatVersion": 2,
+  "author": "TRAY",
+  "description": "8비트 오락실, 픽셀이 부서지는 터치.",
+  "tags": [
+    "레트로",
+    "게이밍"
+  ],
+  "tokens": {
+    "background": "#0B0B1E",
+    "surface": "#17173A",
+    "surfaceAlt": "#20204D",
+    "text": "#FFFFFF",
+    "textDim": "#A0A0D0",
+    "accent": "#FFD700",
+    "accent2": "#FF4D6D",
+    "accent3": "#4DFFB8",
+    "success": "#3CCB7F",
+    "warning": "#F5B23C",
+    "danger": "#F2545B",
+    "radius": 0,
+    "spacing": 10,
+    "shadow": 0,
+    "glow": false,
+    "rgb": false,
+    "outline": false,
+    "fontScale": 1.0,
+    "light": false,
+    "font": "mono",
+    "labelCase": "upper"
+  },
+  "motion": {
+    "pageTransition": "slide",
+    "durationMs": 160,
+    "pressScale": 0.92,
+    "press": "pixel",
+    "idle": "none",
+    "stagger": true
+  },
+  "fx": {
+    "background": "stars",
+    "intensity": 0.5,
+    "speed": 1.0,
+    "colors": [],
+    "overlay": "crt",
+    "assetDim": 0.35,
+    "interactive": true
+  },
+  "tile": {
+    "surface": "solid",
+    "shape": "sharp",
+    "border": 2,
+    "iconStyle": "tint",
+    "blur": 14
+  }
+}

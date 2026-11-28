@@ -1,0 +1,412 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "traydeck/actions.schema.json",
+ "title": "Action definitions",
+ "type": "object",
+ "required": [
+  "actionId",
+  "type"
+ ],
+ "properties": {
+  "actionId": {
+   "type": "string",
+   "pattern": "^[A-Za-z0-9._-]{1,64}$"
+  },
+  "type": {
+   "enum": [
+    "app.launch",
+    "app.focus",
+    "app.close",
+    "process.terminate",
+    "url.open",
+    "file.open",
+    "folder.open",
+    "keyboard.hotkey",
+    "keyboard.text",
+    "mouse.move",
+    "mouse.click",
+    "mouse.scroll",
+    "system.screenshot",
+    "audio.master.set",
+    "audio.master.step",
+    "audio.master.mute",
+    "audio.mic.mute",
+    "audio.app.set",
+    "audio.app.mute",
+    "audio.device.select",
+    "media.toggle",
+    "media.play",
+    "media.pause",
+    "media.stop",
+    "media.next",
+    "media.previous",
+    "media.seek",
+    "media.rate",
+    "media.open",
+    "media.playlist",
+    "obs.scene",
+    "obs.record",
+    "obs.stream",
+    "discord.mute",
+    "discord.deafen",
+    "script.run",
+    "macro.run",
+    "macro.cancel",
+    "automation.pause",
+    "deck.page",
+    "deck.profile",
+    "deck.ambient",
+    "display.brightness",
+    "display.off",
+    "pc.lock",
+    "pc.sleep",
+    "pc.hibernate",
+    "pc.shutdown",
+    "pc.restart",
+    "pc.abort",
+    "pc.schedule",
+    "pc.wake"
+   ]
+  },
+  "name": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "args": {
+   "type": "object"
+  },
+  "enabled": {
+   "type": "boolean"
+  },
+  "riskClass": {
+   "enum": [
+    "low",
+    "medium",
+    "high"
+   ]
+  },
+  "confirm": {
+   "type": "boolean"
+  },
+  "countdownSec": {
+   "type": "integer",
+   "minimum": 0
+  }
+ },
+ "x-catalog": [
+  {
+   "type": "app.launch",
+   "category": "앱",
+   "nameKo": "프로그램 실행",
+   "risk": "low"
+  },
+  {
+   "type": "app.focus",
+   "category": "앱",
+   "nameKo": "창 활성화",
+   "risk": "low"
+  },
+  {
+   "type": "app.close",
+   "category": "앱",
+   "nameKo": "정상 종료 요청",
+   "risk": "medium"
+  },
+  {
+   "type": "process.terminate",
+   "category": "앱",
+   "nameKo": "프로세스 강제 종료",
+   "risk": "high"
+  },
+  {
+   "type": "url.open",
+   "category": "앱",
+   "nameKo": "URL 열기",
+   "risk": "low"
+  },
+  {
+   "type": "file.open",
+   "category": "파일",
+   "nameKo": "파일 열기",
+   "risk": "low"
+  },
+  {
+   "type": "folder.open",
+   "category": "파일",
+   "nameKo": "폴더 열기",
+   "risk": "low"
+  },
+  {
+   "type": "keyboard.hotkey",
+   "category": "입력",
+   "nameKo": "단축키",
+   "risk": "low"
+  },
+  {
+   "type": "keyboard.text",
+   "category": "입력",
+   "nameKo": "텍스트 입력",
+   "risk": "low"
+  },
+  {
+   "type": "mouse.move",
+   "category": "입력",
+   "nameKo": "마우스 이동",
+   "risk": "low"
+  },
+  {
+   "type": "mouse.click",
+   "category": "입력",
+   "nameKo": "마우스 클릭",
+   "risk": "low"
+  },
+  {
+   "type": "mouse.scroll",
+   "category": "입력",
+   "nameKo": "마우스 휠",
+   "risk": "low"
+  },
+  {
+   "type": "system.screenshot",
+   "category": "시스템",
+   "nameKo": "화면 캡처 저장",
+   "risk": "low"
+  },
+  {
+   "type": "audio.master.set",
+   "category": "오디오",
+   "nameKo": "마스터 볼륨 설정",
+   "risk": "low"
+  },
+  {
+   "type": "audio.master.step",
+   "category": "오디오",
+   "nameKo": "마스터 볼륨 증감",
+   "risk": "low"
+  },
+  {
+   "type": "audio.master.mute",
+   "category": "오디오",
+   "nameKo": "마스터 음소거",
+   "risk": "low"
+  },
+  {
+   "type": "audio.mic.mute",
+   "category": "오디오",
+   "nameKo": "마이크 음소거",
+   "risk": "low"
+  },
+  {
+   "type": "audio.app.set",
+   "category": "오디오",
+   "nameKo": "앱별 볼륨 설정",
+   "risk": "low"
+  },
+  {
+   "type": "audio.app.mute",
+   "category": "오디오",
+   "nameKo": "앱별 음소거",
+   "risk": "low"
+  },
+  {
+   "type": "audio.device.select",
+   "category": "오디오",
+   "nameKo": "출력 장치 설정 열기",
+   "risk": "low"
+  },
+  {
+   "type": "media.toggle",
+   "category": "미디어",
+   "nameKo": "재생/일시정지",
+   "risk": "low"
+  },
+  {
+   "type": "media.play",
+   "category": "미디어",
+   "nameKo": "재생",
+   "risk": "low"
+  },
+  {
+   "type": "media.pause",
+   "category": "미디어",
+   "nameKo": "일시정지",
+   "risk": "low"
+  },
+  {
+   "type": "media.stop",
+   "category": "미디어",
+   "nameKo": "정지",
+   "risk": "low"
+  },
+  {
+   "type": "media.next",
+   "category": "미디어",
+   "nameKo": "다음 트랙",
+   "risk": "low"
+  },
+  {
+   "type": "media.previous",
+   "category": "미디어",
+   "nameKo": "이전 트랙",
+   "risk": "low"
+  },
+  {
+   "type": "media.seek",
+   "category": "미디어",
+   "nameKo": "위치 이동",
+   "risk": "low"
+  },
+  {
+   "type": "media.rate",
+   "category": "미디어",
+   "nameKo": "재생 속도",
+   "risk": "low"
+  },
+  {
+   "type": "media.open",
+   "category": "미디어",
+   "nameKo": "영상/음악 열기 (PC)",
+   "risk": "low"
+  },
+  {
+   "type": "media.playlist",
+   "category": "미디어",
+   "nameKo": "재생목록 열기 (PC)",
+   "risk": "low"
+  },
+  {
+   "type": "obs.scene",
+   "category": "방송",
+   "nameKo": "OBS 장면 전환",
+   "risk": "low"
+  },
+  {
+   "type": "obs.record",
+   "category": "방송",
+   "nameKo": "OBS 녹화 토글",
+   "risk": "medium"
+  },
+  {
+   "type": "obs.stream",
+   "category": "방송",
+   "nameKo": "OBS 방송 토글",
+   "risk": "high"
+  },
+  {
+   "type": "discord.mute",
+   "category": "방송",
+   "nameKo": "Discord 마이크(단축키)",
+   "risk": "low"
+  },
+  {
+   "type": "discord.deafen",
+   "category": "방송",
+   "nameKo": "Discord 헤드셋(단축키)",
+   "risk": "low"
+  },
+  {
+   "type": "script.run",
+   "category": "자동화",
+   "nameKo": "승인된 스크립트 실행",
+   "risk": "high"
+  },
+  {
+   "type": "macro.run",
+   "category": "자동화",
+   "nameKo": "매크로 실행",
+   "risk": "medium"
+  },
+  {
+   "type": "macro.cancel",
+   "category": "자동화",
+   "nameKo": "매크로 취소",
+   "risk": "low"
+  },
+  {
+   "type": "automation.pause",
+   "category": "자동화",
+   "nameKo": "자동화 일시정지 토글",
+   "risk": "low"
+  },
+  {
+   "type": "deck.page",
+   "category": "조작대",
+   "nameKo": "페이지 이동",
+   "risk": "low"
+  },
+  {
+   "type": "deck.profile",
+   "category": "조작대",
+   "nameKo": "프로필 전환",
+   "risk": "low"
+  },
+  {
+   "type": "deck.ambient",
+   "category": "조작대",
+   "nameKo": "대기 화면 시작",
+   "risk": "low"
+  },
+  {
+   "type": "display.brightness",
+   "category": "모니터",
+   "nameKo": "모니터 밝기",
+   "risk": "low"
+  },
+  {
+   "type": "display.off",
+   "category": "모니터",
+   "nameKo": "모니터 끄기",
+   "risk": "medium"
+  },
+  {
+   "type": "pc.lock",
+   "category": "전원",
+   "nameKo": "PC 잠금",
+   "risk": "medium"
+  },
+  {
+   "type": "pc.sleep",
+   "category": "전원",
+   "nameKo": "절전",
+   "risk": "high"
+  },
+  {
+   "type": "pc.hibernate",
+   "category": "전원",
+   "nameKo": "최대 절전",
+   "risk": "high"
+  },
+  {
+   "type": "pc.shutdown",
+   "category": "전원",
+   "nameKo": "종료",
+   "risk": "high"
+  },
+  {
+   "type": "pc.restart",
+   "category": "전원",
+   "nameKo": "재부팅",
+   "risk": "high"
+  },
+  {
+   "type": "pc.abort",
+   "category": "전원",
+   "nameKo": "예약 종료 취소",
+   "risk": "low"
+  },
+  {
+   "type": "pc.schedule",
+   "category": "전원",
+   "nameKo": "예약 종료/재부팅",
+   "risk": "high"
+  },
+  {
+   "type": "pc.wake",
+   "category": "전원",
+   "nameKo": "PC 켜기 (Wake-on-LAN)",
+   "risk": "medium"
+  }
+ ]
+}

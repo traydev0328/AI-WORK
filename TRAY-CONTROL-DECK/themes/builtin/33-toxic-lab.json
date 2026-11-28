@@ -1,0 +1,61 @@
+{
+  "themeId": "toxic-lab",
+  "name": "TOXIC LAB",
+  "formatVersion": 2,
+  "author": "TRAY",
+  "description": "형광 연구소의 끓어오르는 기포.",
+  "tags": [
+    "SF",
+    "강렬"
+  ],
+  "tokens": {
+    "background": "#060E06",
+    "surface": "#0F1E10",
+    "surfaceAlt": "#152817",
+    "text": "#F0FFE8",
+    "textDim": "#8CB38A",
+    "accent": "#7CFF2E",
+    "accent2": "#B026FF",
+    "accent3": "#E8FF2E",
+    "success": "#7CFF2E",
+    "warning": "#F5B23C",
+    "danger": "#F2545B",
+    "radius": 12,
+    "spacing": 10,
+    "shadow": 2,
+    "glow": true,
+    "rgb": false,
+    "outline": false,
+    "fontScale": 1.0,
+    "light": false,
+    "font": "system",
+    "labelCase": "none"
+  },
+  "motion": {
+    "pageTransition": "zoom",
+    "durationMs": 240,
+    "pressScale": 0.96,
+    "press": "burst",
+    "idle": "pulse",
+    "stagger": true
+  },
+  "fx": {
+    "background": "bubbles",
+    "intensity": 0.75,
+    "speed": 1.2,
+    "colors": [
+      "#7CFF2E",
+      "#B026FF"
+    ],
+    "overlay": "vignette",
+    "assetDim": 0.35,
+    "interactive": true
+  },
+  "tile": {
+    "surface": "neon",
+    "shape": "rounded",
+    "border": 1.0,
+    "iconStyle": "tint",
+    "blur": 14
+  }
+}

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuite name="com.tray.controldeck.ProtocolTest" tests="10" skipped="0" failures="0" errors="0" timestamp="2026-11-28T00:15:18.182Z" hostname="vm" time="0.236">
+  <properties/>
+  <testcase name="envelopesRoundTrip" classname="com.tray.controldeck.ProtocolTest" time="0.059"/>
+  <testcase name="assetCacheVerifiesHash" classname="com.tray.controldeck.ProtocolTest" time="0.017"/>
+  <testcase name="defaultProfileFixtureParses" classname="com.tray.controldeck.ProtocolTest" time="0.054"/>
+  <testcase name="backoffScheduleWithJitter" classname="com.tray.controldeck.ProtocolTest" time="0.012"/>
+  <testcase name="assetHashesCollected" classname="com.tray.controldeck.ProtocolTest" time="0.014"/>
+  <testcase name="rttStats" classname="com.tray.controldeck.ProtocolTest" time="0.003"/>
+  <testcase name="fingerprintMatchesDotNet" classname="com.tray.controldeck.ProtocolTest" time="0.001"/>
+  <testcase name="wolMagicPacket" classname="com.tray.controldeck.ProtocolTest" time="0.001"/>
+  <testcase name="qrPayloadParsesAndRejectsGarbage" classname="com.tray.controldeck.ProtocolTest" time="0.003"/>
+  <testcase name="profileCacheRejectsBadHashKeepsPrevious" classname="com.tray.controldeck.ProtocolTest" time="0.069"/>
+  <system-out><![CDATA[]]></system-out>
+  <system-err><![CDATA[]]></system-err>
+</testsuite>

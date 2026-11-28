@@ -1,0 +1,58 @@
+{
+  "themeId": "mono-minimal",
+  "name": "MONO MINIMAL",
+  "formatVersion": 2,
+  "author": "TRAY",
+  "description": "흑백 선만 남긴 극단적 미니멀.",
+  "tags": [
+    "미니멀",
+    "다크"
+  ],
+  "tokens": {
+    "background": "#000000",
+    "surface": "#0A0A0A",
+    "surfaceAlt": "#141414",
+    "text": "#FFFFFF",
+    "textDim": "#8A8A8A",
+    "accent": "#FFFFFF",
+    "accent2": "#BBBBBB",
+    "accent3": "#666666",
+    "success": "#3CCB7F",
+    "warning": "#F5B23C",
+    "danger": "#F2545B",
+    "radius": 2,
+    "spacing": 10,
+    "shadow": 0,
+    "glow": false,
+    "rgb": false,
+    "outline": false,
+    "fontScale": 1.0,
+    "light": false,
+    "font": "system",
+    "labelCase": "none"
+  },
+  "motion": {
+    "pageTransition": "fade",
+    "durationMs": 180,
+    "pressScale": 0.97,
+    "press": "scale",
+    "idle": "none",
+    "stagger": true
+  },
+  "fx": {
+    "background": "none",
+    "intensity": 0.6,
+    "speed": 1.0,
+    "colors": [],
+    "overlay": "none",
+    "assetDim": 0.35,
+    "interactive": true
+  },
+  "tile": {
+    "surface": "outline",
+    "shape": "sharp",
+    "border": 1.0,
+    "iconStyle": "mono",
+    "blur": 14
+  }
+}

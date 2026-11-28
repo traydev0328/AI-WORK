@@ -1,0 +1,58 @@
+{
+  "themeId": "hologram",
+  "name": "HOLOGRAM",
+  "formatVersion": 2,
+  "author": "TRAY",
+  "description": "무지갯빛 홀로그램 패널과 헥사 그리드.",
+  "tags": [
+    "SF",
+    "홀로"
+  ],
+  "tokens": {
+    "background": "#050B14",
+    "surface": "#0B1726",
+    "surfaceAlt": "#102035",
+    "text": "#E9FBFF",
+    "textDim": "#8FB0C8",
+    "accent": "#4DF3FF",
+    "accent2": "#FF5CE1",
+    "accent3": "#B8FF5C",
+    "success": "#3CCB7F",
+    "warning": "#F5B23C",
+    "danger": "#F2545B",
+    "radius": 16,
+    "spacing": 10,
+    "shadow": 2,
+    "glow": true,
+    "rgb": false,
+    "outline": false,
+    "fontScale": 1.0,
+    "light": false,
+    "font": "system",
+    "labelCase": "none"
+  },
+  "motion": {
+    "pageTransition": "flip",
+    "durationMs": 300,
+    "pressScale": 0.96,
+    "press": "shockwave",
+    "idle": "shimmer",
+    "stagger": true
+  },
+  "fx": {
+    "background": "hex",
+    "intensity": 0.6,
+    "speed": 1.0,
+    "colors": [],
+    "overlay": "none",
+    "assetDim": 0.35,
+    "interactive": true
+  },
+  "tile": {
+    "surface": "holo",
+    "shape": "rounded",
+    "border": 1.0,
+    "iconStyle": "tint",
+    "blur": 10
+  }
+}

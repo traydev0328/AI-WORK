@@ -1,0 +1,58 @@
+{
+  "themeId": "deep-space",
+  "name": "DEEP SPACE",
+  "formatVersion": 2,
+  "author": "TRAY",
+  "description": "광속 워프로 날아가는 우주.",
+  "tags": [
+    "우주",
+    "SF"
+  ],
+  "tokens": {
+    "background": "#02030A",
+    "surface": "#0C1022",
+    "surfaceAlt": "#141A33",
+    "text": "#EEF3FF",
+    "textDim": "#8D98B8",
+    "accent": "#7AA2FF",
+    "accent2": "#C38BFF",
+    "accent3": "#5CE1E6",
+    "success": "#3CCB7F",
+    "warning": "#F5B23C",
+    "danger": "#F2545B",
+    "radius": 20,
+    "spacing": 10,
+    "shadow": 2,
+    "glow": false,
+    "rgb": false,
+    "outline": false,
+    "fontScale": 1.0,
+    "light": false,
+    "font": "system",
+    "labelCase": "none"
+  },
+  "motion": {
+    "pageTransition": "zoom",
+    "durationMs": 320,
+    "pressScale": 0.96,
+    "press": "shockwave",
+    "idle": "none",
+    "stagger": true
+  },
+  "fx": {
+    "background": "warp",
+    "intensity": 0.7,
+    "speed": 1.2,
+    "colors": [],
+    "overlay": "none",
+    "assetDim": 0.35,
+    "interactive": true
+  },
+  "tile": {
+    "surface": "glass",
+    "shape": "rounded",
+    "border": 1.0,
+    "iconStyle": "tint",
+    "blur": 12
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "themeId": "deep-ocean",
+  "name": "DEEP OCEAN",
+  "formatVersion": 2,
+  "author": "TRAY",
+  "description": "깊은 바다 속 떠오르는 물방울.",
+  "tags": [
+    "자연",
+    "바다"
+  ],
+  "tokens": {
+    "background": "#021226",
+    "surface": "#06223F",
+    "surfaceAlt": "#0A2E52",
+    "text": "#E6F6FF",
+    "textDim": "#86A9C6",
+    "accent": "#2EC5FF",
+    "accent2": "#2E7BFF",
+    "accent3": "#7CFFE4",
+    "success": "#3CCB7F",
+    "warning": "#F5B23C",
+    "danger": "#F2545B",
+    "radius": 24,
+    "spacing": 10,
+    "shadow": 2,
+    "glow": false,
+    "rgb": false,
+    "outline": false,
+    "fontScale": 1.0,
+    "light": false,
+    "font": "system",
+    "labelCase": "none"
+  },
+  "motion": {
+    "pageTransition": "slide",
+    "durationMs": 300,
+    "pressScale": 0.96,
+    "press": "ripple",
+    "idle": "float",
+    "stagger": true
+  },
+  "fx": {
+    "background": "bubbles",
+    "intensity": 0.6,
+    "speed": 1.0,
+    "colors": [],
+    "overlay": "none",
+    "assetDim": 0.35,
+    "interactive": true
+  },
+  "tile": {
+    "surface": "glass",
+    "shape": "rounded",
+    "border": 1.0,
+    "iconStyle": "tint",
+    "blur": 14
+  }
+}
