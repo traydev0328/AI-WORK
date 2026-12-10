@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cleartext is disabled everywhere. The PC uses a self-signed certificate that is trusted ONLY through the
+     SPKI pin obtained from the QR code (custom pinned trust manager scoped to that host); system trust is unchanged. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="false" />
+</network-security-config>

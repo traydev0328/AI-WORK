@@ -1,0 +1,47 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "traydeck/envelope.schema.json",
+ "title": "Control Deck message envelope v1",
+ "type": "object",
+ "required": [
+  "protocolVersion",
+  "type",
+  "messageId"
+ ],
+ "properties": {
+  "protocolVersion": {
+   "const": 1
+  },
+  "type": {
+   "type": "string",
+   "maxLength": 64
+  },
+  "messageId": {
+   "type": "string",
+   "minLength": 1,
+   "maxLength": 64
+  },
+  "sessionId": {
+   "type": [
+    "string",
+    "null"
+   ],
+   "maxLength": 64
+  },
+  "seq": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "sentAt": {
+   "type": "string",
+   "maxLength": 40
+  },
+  "body": {
+   "type": "object"
+  }
+ },
+ "x-limits": {
+  "maxBytes": 65536,
+  "maxDepth": 16
+ }
+}

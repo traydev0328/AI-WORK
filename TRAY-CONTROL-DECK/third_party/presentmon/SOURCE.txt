@@ -1,0 +1,1 @@
+PresentMon 2.4.1 x64 — https://github.com/GameTechDev/PresentMon/releases/tag/v2.4.1 — SHA256 d74183e7ae630f72cd3690be0373ecbfdc6cbb86578148aab8fa2a7166068f34

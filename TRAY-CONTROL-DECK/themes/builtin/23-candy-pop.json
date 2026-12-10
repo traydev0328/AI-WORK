@@ -1,0 +1,63 @@
+{
+  "themeId": "candy-pop",
+  "name": "CANDY POP",
+  "formatVersion": 2,
+  "author": "TRAY",
+  "description": "파스텔 사탕과 말랑한 버블.",
+  "tags": [
+    "귀여움",
+    "라이트",
+    "파스텔"
+  ],
+  "tokens": {
+    "background": "#FFF0FA",
+    "surface": "#FFFFFF",
+    "surfaceAlt": "#FFE1F3",
+    "text": "#3B2147",
+    "textDim": "#8E6A9E",
+    "accent": "#FF5CAD",
+    "accent2": "#7C6CFF",
+    "accent3": "#3EC6FF",
+    "success": "#21B07A",
+    "warning": "#E0901A",
+    "danger": "#E5486A",
+    "radius": 28,
+    "spacing": 10,
+    "shadow": 2,
+    "glow": false,
+    "rgb": false,
+    "outline": false,
+    "fontScale": 1.0,
+    "light": true,
+    "font": "rounded",
+    "labelCase": "none"
+  },
+  "motion": {
+    "pageTransition": "spring",
+    "durationMs": 320,
+    "pressScale": 0.92,
+    "press": "burst",
+    "idle": "breathe",
+    "stagger": true
+  },
+  "fx": {
+    "background": "bubbles",
+    "intensity": 0.5,
+    "speed": 1.0,
+    "colors": [
+      "#FFB3DA",
+      "#B3C6FF",
+      "#B3F0FF"
+    ],
+    "overlay": "none",
+    "assetDim": 0.35,
+    "interactive": true
+  },
+  "tile": {
+    "surface": "gradient",
+    "shape": "pill",
+    "border": 1.0,
+    "iconStyle": "tint",
+    "blur": 14
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "themeId": "gold-luxe",
+  "name": "GOLD LUXE",
+  "formatVersion": 2,
+  "author": "TRAY",
+  "description": "블랙과 골드의 고급스러운 금속 질감.",
+  "tags": [
+    "고급",
+    "다크"
+  ],
+  "tokens": {
+    "background": "#0B0906",
+    "surface": "#17130C",
+    "surfaceAlt": "#211B11",
+    "text": "#FFF7E6",
+    "textDim": "#B8A88A",
+    "accent": "#E6B84D",
+    "accent2": "#FFDF8A",
+    "accent3": "#B88A2E",
+    "success": "#7FC97F",
+    "warning": "#F5B23C",
+    "danger": "#F2545B",
+    "radius": 10,
+    "spacing": 10,
+    "shadow": 2,
+    "glow": false,
+    "rgb": false,
+    "outline": false,
+    "fontScale": 1.0,
+    "light": false,
+    "font": "serif",
+    "labelCase": "upper"
+  },
+  "motion": {
+    "pageTransition": "fade",
+    "durationMs": 320,
+    "pressScale": 0.96,
+    "press": "spark",
+    "idle": "shimmer",
+    "stagger": true
+  },
+  "fx": {
+    "background": "bokeh",
+    "intensity": 0.45,
+    "speed": 0.5,
+    "colors": [
+      "#E6B84D",
+      "#FFDF8A",
+      "#8A6A2E"
+    ],
+    "overlay": "none",
+    "assetDim": 0.35,
+    "interactive": true
+  },
+  "tile": {
+    "surface": "metal",
+    "shape": "rounded",
+    "border": 1.0,
+    "iconStyle": "tint",
+    "blur": 14
+  }
+}

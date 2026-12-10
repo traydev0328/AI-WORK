@@ -1,0 +1,17 @@
+bin/
+obj/
+*.user
+.vs/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+android/.kotlin/
+*.keystore
+*.jks
+keystore.properties
+signing/
+TestResults/
+dist/*.tmp
+windows/out/
+dist/packs/

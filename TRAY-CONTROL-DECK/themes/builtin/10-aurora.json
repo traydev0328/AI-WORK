@@ -1,0 +1,58 @@
+{
+  "themeId": "aurora",
+  "name": "NORTHERN AURORA",
+  "formatVersion": 2,
+  "author": "TRAY",
+  "description": "밤하늘에 흐르는 오로라 커튼.",
+  "tags": [
+    "자연",
+    "몽환"
+  ],
+  "tokens": {
+    "background": "#03101A",
+    "surface": "#0B1F2E",
+    "surfaceAlt": "#12293B",
+    "text": "#EAFBFF",
+    "textDim": "#8FB3C4",
+    "accent": "#3DFFB4",
+    "accent2": "#5B8CFF",
+    "accent3": "#B26BFF",
+    "success": "#3CCB7F",
+    "warning": "#F5B23C",
+    "danger": "#F2545B",
+    "radius": 22,
+    "spacing": 10,
+    "shadow": 2,
+    "glow": false,
+    "rgb": false,
+    "outline": false,
+    "fontScale": 1.0,
+    "light": false,
+    "font": "system",
+    "labelCase": "none"
+  },
+  "motion": {
+    "pageTransition": "spring",
+    "durationMs": 300,
+    "pressScale": 0.96,
+    "press": "ripple",
+    "idle": "none",
+    "stagger": true
+  },
+  "fx": {
+    "background": "aurora",
+    "intensity": 0.85,
+    "speed": 0.7,
+    "colors": [],
+    "overlay": "none",
+    "assetDim": 0.35,
+    "interactive": true
+  },
+  "tile": {
+    "surface": "glass",
+    "shape": "rounded",
+    "border": 1.0,
+    "iconStyle": "tint",
+    "blur": 16
+  }
+}

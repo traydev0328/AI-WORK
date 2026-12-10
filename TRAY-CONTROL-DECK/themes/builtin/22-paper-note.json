@@ -1,0 +1,60 @@
+{
+  "themeId": "paper-note",
+  "name": "PAPER NOTE",
+  "formatVersion": 2,
+  "author": "TRAY",
+  "description": "종이 위 등고선, 따뜻한 라이트 테마.",
+  "tags": [
+    "라이트",
+    "미니멀"
+  ],
+  "tokens": {
+    "background": "#F5F0E6",
+    "surface": "#FFFDF8",
+    "surfaceAlt": "#EDE6D8",
+    "text": "#2B2620",
+    "textDim": "#7A6F60",
+    "accent": "#D9572B",
+    "accent2": "#2B6CB0",
+    "accent3": "#3A8F5C",
+    "success": "#3A8F5C",
+    "warning": "#B7791F",
+    "danger": "#C53030",
+    "radius": 14,
+    "spacing": 10,
+    "shadow": 3,
+    "glow": false,
+    "rgb": false,
+    "outline": false,
+    "fontScale": 1.0,
+    "light": true,
+    "font": "serif",
+    "labelCase": "none"
+  },
+  "motion": {
+    "pageTransition": "slide",
+    "durationMs": 240,
+    "pressScale": 0.96,
+    "press": "ripple",
+    "idle": "none",
+    "stagger": true
+  },
+  "fx": {
+    "background": "topo",
+    "intensity": 0.45,
+    "speed": 0.5,
+    "colors": [
+      "#D9C9AE"
+    ],
+    "overlay": "none",
+    "assetDim": 0.35,
+    "interactive": true
+  },
+  "tile": {
+    "surface": "paper",
+    "shape": "rounded",
+    "border": 1.0,
+    "iconStyle": "tint",
+    "blur": 14
+  }
+}

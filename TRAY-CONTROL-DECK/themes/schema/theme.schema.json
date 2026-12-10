@@ -1,0 +1,353 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/traydev0328/AI-WORK/TRAY-CONTROL-DECK/themes/schema/theme.schema.json",
+  "title": "TRAY Control Deck theme (format v2)",
+  "type": "object",
+  "required": [
+    "themeId",
+    "name"
+  ],
+  "description": "Unknown properties are allowed and preserved (for forks that extend the renderer). Unknown effect names fall back to defaults with a warning.",
+  "properties": {
+    "themeId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._-]{1,64}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 60
+    },
+    "formatVersion": {
+      "const": 2
+    },
+    "author": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 80
+    },
+    "description": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "maxLength": 500
+    },
+    "tags": {
+      "type": "array",
+      "maxItems": 20,
+      "items": {
+        "type": "string",
+        "maxLength": 24
+      }
+    },
+    "tokens": {
+      "type": "object",
+      "properties": {
+        "background": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+        },
+        "surface": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+        },
+        "surfaceAlt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+        },
+        "text": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+        },
+        "textDim": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+        },
+        "accent": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+        },
+        "accent2": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+        },
+        "accent3": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+        },
+        "success": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+        },
+        "warning": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+        },
+        "danger": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+        },
+        "radius": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 48
+        },
+        "spacing": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 32
+        },
+        "shadow": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "glow": {
+          "type": "boolean"
+        },
+        "rgb": {
+          "type": "boolean"
+        },
+        "outline": {
+          "type": "boolean"
+        },
+        "light": {
+          "type": "boolean"
+        },
+        "fontScale": {
+          "type": "number",
+          "minimum": 0.6,
+          "maximum": 2
+        },
+        "font": {
+          "enum": [
+            "system",
+            "rounded",
+            "mono",
+            "condensed",
+            "serif",
+            "display"
+          ]
+        },
+        "labelCase": {
+          "enum": [
+            "none",
+            "upper"
+          ]
+        }
+      }
+    },
+    "motion": {
+      "type": "object",
+      "properties": {
+        "pageTransition": {
+          "enum": [
+            "slide",
+            "fade",
+            "spring",
+            "flip",
+            "parallax",
+            "zoom",
+            "cube",
+            "glitch"
+          ]
+        },
+        "durationMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 1200
+        },
+        "pressScale": {
+          "type": "number",
+          "minimum": 0.8,
+          "maximum": 1
+        },
+        "press": {
+          "enum": [
+            "scale",
+            "ripple",
+            "burst",
+            "shockwave",
+            "glitch",
+            "web",
+            "spark",
+            "pixel"
+          ]
+        },
+        "idle": {
+          "enum": [
+            "none",
+            "float",
+            "breathe",
+            "shimmer",
+            "scan",
+            "pulse"
+          ]
+        },
+        "stagger": {
+          "type": "boolean"
+        }
+      }
+    },
+    "fx": {
+      "type": "object",
+      "properties": {
+        "background": {
+          "enum": [
+            "none",
+            "aurora",
+            "stars",
+            "warp",
+            "particles",
+            "web",
+            "grid",
+            "matrix",
+            "rain",
+            "snow",
+            "sakura",
+            "embers",
+            "bubbles",
+            "waves",
+            "hex",
+            "circuit",
+            "nebula",
+            "lightning",
+            "plasma",
+            "bokeh",
+            "fireflies",
+            "sunset",
+            "glitch",
+            "topo"
+          ]
+        },
+        "intensity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "speed": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "colors": {
+          "type": "array",
+          "maxItems": 8,
+          "items": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "pattern": "^#([0-9A-Fa-f]{6}|[0-9A-Fa-f]{8})$"
+          }
+        },
+        "overlay": {
+          "enum": [
+            "none",
+            "scanlines",
+            "vignette",
+            "noise",
+            "crt",
+            "halftone"
+          ]
+        },
+        "assetHash": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "assetDim": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.95
+        },
+        "interactive": {
+          "type": "boolean"
+        }
+      }
+    },
+    "tile": {
+      "type": "object",
+      "properties": {
+        "surface": {
+          "enum": [
+            "solid",
+            "glass",
+            "gradient",
+            "outline",
+            "neon",
+            "holo",
+            "metal",
+            "paper",
+            "comic"
+          ]
+        },
+        "shape": {
+          "enum": [
+            "rounded",
+            "pill",
+            "cut",
+            "sharp",
+            "blob"
+          ]
+        },
+        "border": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "iconStyle": {
+          "enum": [
+            "tint",
+            "glow",
+            "duotone",
+            "mono"
+          ]
+        },
+        "blur": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 40
+        }
+      }
+    }
+  }
+}

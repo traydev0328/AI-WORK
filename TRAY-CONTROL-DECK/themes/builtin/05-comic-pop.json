@@ -1,0 +1,63 @@
+{
+  "themeId": "comic-pop",
+  "name": "COMIC POP",
+  "formatVersion": 2,
+  "author": "TRAY",
+  "description": "하프톤 점과 굵은 외곽선의 만화책 감성.",
+  "tags": [
+    "코믹",
+    "팝",
+    "라이트"
+  ],
+  "tokens": {
+    "background": "#FFE45C",
+    "surface": "#FFFFFF",
+    "surfaceAlt": "#FFF4B8",
+    "text": "#111111",
+    "textDim": "#4A4A4A",
+    "accent": "#E8222F",
+    "accent2": "#1E6BFF",
+    "accent3": "#111111",
+    "success": "#3CCB7F",
+    "warning": "#F5B23C",
+    "danger": "#F2545B",
+    "radius": 8,
+    "spacing": 10,
+    "shadow": 0,
+    "glow": false,
+    "rgb": false,
+    "outline": false,
+    "fontScale": 1.0,
+    "light": true,
+    "font": "display",
+    "labelCase": "upper"
+  },
+  "motion": {
+    "pageTransition": "spring",
+    "durationMs": 260,
+    "pressScale": 0.93,
+    "press": "burst",
+    "idle": "breathe",
+    "stagger": true
+  },
+  "fx": {
+    "background": "bokeh",
+    "intensity": 0.25,
+    "speed": 1.0,
+    "colors": [
+      "#FF3B3B",
+      "#1E6BFF",
+      "#FFFFFF"
+    ],
+    "overlay": "halftone",
+    "assetDim": 0.35,
+    "interactive": true
+  },
+  "tile": {
+    "surface": "comic",
+    "shape": "sharp",
+    "border": 3,
+    "iconStyle": "mono",
+    "blur": 14
+  }
+}

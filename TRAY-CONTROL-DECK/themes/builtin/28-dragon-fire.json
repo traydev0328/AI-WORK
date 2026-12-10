@@ -1,0 +1,62 @@
+{
+  "themeId": "dragon-fire",
+  "name": "DRAGON FIRE",
+  "formatVersion": 2,
+  "author": "TRAY",
+  "description": "붉은 비늘과 황금빛 불꽃.",
+  "tags": [
+    "판타지",
+    "강렬"
+  ],
+  "tokens": {
+    "background": "#140404",
+    "surface": "#2A0A0A",
+    "surfaceAlt": "#360F0F",
+    "text": "#FFF2E0",
+    "textDim": "#C9A07A",
+    "accent": "#FF3B1F",
+    "accent2": "#FFB01F",
+    "accent3": "#FFE08A",
+    "success": "#3CCB7F",
+    "warning": "#F5B23C",
+    "danger": "#F2545B",
+    "radius": 8,
+    "spacing": 10,
+    "shadow": 2,
+    "glow": true,
+    "rgb": false,
+    "outline": false,
+    "fontScale": 1.0,
+    "light": false,
+    "font": "display",
+    "labelCase": "upper"
+  },
+  "motion": {
+    "pageTransition": "zoom",
+    "durationMs": 240,
+    "pressScale": 0.96,
+    "press": "burst",
+    "idle": "pulse",
+    "stagger": true
+  },
+  "fx": {
+    "background": "embers",
+    "intensity": 0.95,
+    "speed": 1.3,
+    "colors": [
+      "#FF3B1F",
+      "#FFB01F",
+      "#FFE08A"
+    ],
+    "overlay": "vignette",
+    "assetDim": 0.35,
+    "interactive": true
+  },
+  "tile": {
+    "surface": "metal",
+    "shape": "cut",
+    "border": 1.0,
+    "iconStyle": "tint",
+    "blur": 14
+  }
+}

@@ -1,0 +1,23 @@
+{
+ "protocolVersion": 1,
+ "type": "telemetry.delta",
+ "messageId": "00000000-0000-0000-0000-000000000005",
+ "sessionId": null,
+ "seq": 1,
+ "sentAt": "2026-11-27T14:00:00Z",
+ "body": {
+  "samples": [
+   {
+    "id": "cpu.usage.total",
+    "v": 12.5,
+    "ts": 1795788000000
+   },
+   {
+    "id": "gpu.nv.0.temp",
+    "v": null,
+    "s": "UNSUPPORTED",
+    "ts": 1795788000000
+   }
+  ]
+ }
+}

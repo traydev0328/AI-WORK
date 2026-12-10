@@ -1,0 +1,61 @@
+{
+  "themeId": "shadow-ninja",
+  "name": "SHADOW NINJA",
+  "formatVersion": 2,
+  "author": "TRAY",
+  "description": "어둠 속 붉은 일섬, 빠르고 날카롭게.",
+  "tags": [
+    "액션",
+    "다크"
+  ],
+  "tokens": {
+    "background": "#050505",
+    "surface": "#111111",
+    "surfaceAlt": "#1A1A1A",
+    "text": "#F5F5F5",
+    "textDim": "#8C8C8C",
+    "accent": "#D7263D",
+    "accent2": "#FFFFFF",
+    "accent3": "#5C5C5C",
+    "success": "#3CCB7F",
+    "warning": "#F5B23C",
+    "danger": "#F2545B",
+    "radius": 2,
+    "spacing": 10,
+    "shadow": 0,
+    "glow": false,
+    "rgb": false,
+    "outline": false,
+    "fontScale": 1.0,
+    "light": false,
+    "font": "condensed",
+    "labelCase": "upper"
+  },
+  "motion": {
+    "pageTransition": "slide",
+    "durationMs": 150,
+    "pressScale": 0.93,
+    "press": "glitch",
+    "idle": "none",
+    "stagger": true
+  },
+  "fx": {
+    "background": "particles",
+    "intensity": 0.35,
+    "speed": 1.0,
+    "colors": [
+      "#D7263D",
+      "#444444"
+    ],
+    "overlay": "none",
+    "assetDim": 0.35,
+    "interactive": true
+  },
+  "tile": {
+    "surface": "solid",
+    "shape": "cut",
+    "border": 1.5,
+    "iconStyle": "tint",
+    "blur": 14
+  }
+}

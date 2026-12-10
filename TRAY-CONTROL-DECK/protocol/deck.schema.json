@@ -1,0 +1,214 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "traydeck/deck.schema.json",
+ "title": "Profile (deck) document",
+ "type": "object",
+ "required": [
+  "schemaVersion",
+  "profileId",
+  "homePageId",
+  "pages"
+ ],
+ "properties": {
+  "schemaVersion": {
+   "const": 1
+  },
+  "profileId": {
+   "type": "string"
+  },
+  "revision": {
+   "type": "integer"
+  },
+  "name": {
+   "type": "string"
+  },
+  "homePageId": {
+   "type": "string"
+  },
+  "loopPages": {
+   "type": "boolean"
+  },
+  "pages": {
+   "type": "array",
+   "minItems": 1,
+   "maxItems": 500,
+   "items": {
+    "type": "object",
+    "required": [
+     "pageId",
+     "grid",
+     "tiles"
+    ],
+    "properties": {
+     "pageId": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "order": {
+      "type": "integer"
+     },
+     "grid": {
+      "type": "object",
+      "properties": {
+       "columns": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 12
+       },
+       "rows": {
+        "type": "integer",
+        "minimum": 1,
+        "maximum": 12
+       }
+      }
+     },
+     "themeId": {
+      "type": "string"
+     },
+     "background": {
+      "type": [
+       "object",
+       "null"
+      ]
+     },
+     "tiles": {
+      "type": "array",
+      "maxItems": 200,
+      "items": {
+       "type": "object",
+       "required": [
+        "tileId",
+        "kind",
+        "row",
+        "col"
+       ],
+       "properties": {
+        "tileId": {
+         "type": "string",
+         "pattern": "^[A-Za-z0-9._-]{1,64}$"
+        },
+        "kind": {
+         "enum": [
+          "action",
+          "sensor",
+          "slider",
+          "dial",
+          "joystick",
+          "touchpad",
+          "video",
+          "image",
+          "clock",
+          "nowPlaying",
+          "visualizer",
+          "label"
+         ]
+        },
+        "row": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "col": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "rowSpan": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "colSpan": {
+         "type": "integer",
+         "minimum": 1
+        },
+        "label": {
+         "type": "string",
+         "maxLength": 80
+        },
+        "iconRef": {
+         "type": [
+          "string",
+          "null"
+         ]
+        },
+        "bindings": {
+         "type": "object",
+         "propertyNames": {
+          "enum": [
+           "tap",
+           "longPress",
+           "doubleTap"
+          ]
+         },
+         "additionalProperties": {
+          "type": "object",
+          "required": [
+           "actionId"
+          ],
+          "properties": {
+           "actionId": {
+            "type": "string"
+           }
+          }
+         }
+        },
+        "style": {
+         "type": "object"
+        },
+        "sensor": {
+         "type": [
+          "object",
+          "null"
+         ]
+        },
+        "control": {
+         "type": [
+          "object",
+          "null"
+         ]
+        },
+        "media": {
+         "type": [
+          "object",
+          "null"
+         ]
+        },
+        "stateKey": {
+         "type": [
+          "string",
+          "null"
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  },
+  "actions": {
+   "type": "array",
+   "items": {
+    "$ref": "actions.schema.json"
+   }
+  },
+  "macros": {
+   "type": "array"
+  },
+  "rules": {
+   "type": "array"
+  },
+  "alerts": {
+   "type": "array"
+  },
+  "themes": {
+   "type": "array"
+  },
+  "ambient": {
+   "type": "object"
+  },
+  "settings": {
+   "type": "object"
+  }
+ },
+ "x-validation": "Semantic rules (overlap, references, cycles, asset presence) are enforced by ProfileValidator.cs on every apply."
+}

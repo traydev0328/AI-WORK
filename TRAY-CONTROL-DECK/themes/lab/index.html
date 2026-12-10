@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TRAY Theme Lab</title>
+<!-- Theme Lab: preview every built-in theme with the real runtime, or drop your own theme JSON to test it.
+     Run from the repo root:  node themes/tools/bundle.mjs && npx serve themes   → open /lab/  (any static server works) -->
+<link rel="stylesheet" href="../runtime/themefx.css">
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; background: #05070d; color: #e8edf8; font: 14px/1.5 system-ui, "Segoe UI", "Noto Sans KR", sans-serif; }
+  header { display: flex; gap: 16px; align-items: center; padding: 18px 24px; position: sticky; top: 0; z-index: 10; background: rgba(5,7,13,.85); backdrop-filter: blur(14px); border-bottom: 1px solid #ffffff14; }
+  header h1 { margin: 0; font-size: 18px; letter-spacing: .2em; }
+  header p { margin: 0; color: #8b96ae; font-size: 12.5px; flex: 1; }
+  header input { background: #ffffff0d; border: 1px solid #ffffff22; color: inherit; border-radius: 10px; padding: 7px 12px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(var(--card, 400px), 1fr)); gap: 18px; padding: 22px 24px 60px; }
+  .card { border-radius: 20px; overflow: hidden; background: #0b0f18; border: 1px solid #ffffff12; cursor: pointer; transition: transform .35s cubic-bezier(.2,1.3,.35,1), box-shadow .3s; }
+  .card:hover { transform: translateY(-4px); box-shadow: 0 24px 60px -30px #000; }
+  .stage { position: relative; aspect-ratio: 16/9; overflow: hidden; background: var(--td-bg); }
+  .tiles { position: absolute; inset: 7%; display: grid; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr); gap: 6%; z-index: 1; }
+  .tdt { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; font-size: 11px; font-weight: 700; user-select: none; }
+  .tdt:active { transform: scale(var(--td-press)); }
+  .tdt.wide { grid-column: span 2; }
+  .tdi svg { width: 22px; height: 22px; display: block; }
+  .tdl { font-size: 11px; }
+  .meta { padding: 12px 16px; display: flex; justify-content: space-between; gap: 10px; align-items: center; }
+  .meta strong { letter-spacing: .08em; }
+  .meta small { color: #8b96ae; display: block; font-size: 11.5px; }
+  .tags { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+  .tags span { font-size: 10.5px; padding: 1px 7px; border-radius: 8px; background: #ffffff10; color: #b9c3d8; }
+  .big { position: fixed; inset: 0; z-index: 50; background: #000c; display: grid; place-items: center; }
+  .big .card { width: min(92vw, 160vh); cursor: default; }
+  .big .tiles { font-size: 14px; } .big .tdi svg { width: 40px; height: 40px; } .big .tdl { font-size: 15px; }
+  .drop { border: 2px dashed #ffffff33; border-radius: 12px; padding: 6px 12px; color: #8b96ae; font-size: 12px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>THEME LAB</h1>
+  <p>모든 테마를 실제 런타임(themefx)으로 미리 봅니다. 타일을 누르면 터치 효과, 배경을 누르면 배경 반응이 재생됩니다. 테마 JSON 파일을 끌어다 놓으면 바로 테스트됩니다.</p>
+  <span class="drop" id="drop">여기에 .json 놓기</span>
+  <input id="q" placeholder="검색 (이름·태그)">
+</header>
+<main class="grid" id="grid"></main>
+<script type="module">
+import { createFx, applyTheme, press, normalizeTheme } from '../runtime/themefx.js';
+const ICON = { play: '<path d="M7 4.5v15l12-7.5z"/>', vol: '<path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6"/>', chip: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+  game: '<rect x="2" y="7" width="20" height="10" rx="5"/><path d="M7 10v4M5 12h4M15 11h.01M18 13h.01"/>', globe: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/>',
+  rec: '<circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3" fill="currentColor"/>', moon: '<path d="M20 15A8 8 0 1 1 9 4a6.5 6.5 0 0 0 11 11z"/>' };
+const svg = n => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${ICON[n]}</svg>`;
+const TILES = [['play', '재생'], ['vol', '볼륨'], ['chip', 'CPU 42%', 'wide'], ['game', '게임'], ['globe', '브라우저'], ['rec', '녹화'], ['moon', '절전']];
+let themes = [], fxs = [];
+const grid = document.getElementById('grid');
+
+function card(theme) {
+  const t = normalizeTheme(theme);
+  const c = document.createElement('div'); c.className = 'card';
+  const stage = document.createElement('div'); stage.className = 'stage';
+  applyTheme(stage, t);
+  const tiles = document.createElement('div'); tiles.className = 'tiles';
+  TILES.forEach(([ic, l, cls], i) => {
+    const el = document.createElement('div'); el.className = 'tdt tdin ' + (cls || ''); el.style.setProperty('--i', i);
+    el.innerHTML = `<span class="tdi">${svg(ic)}</span><span class="tdl">${l}</span>` + (t.motion.idle === 'shimmer' || t.motion.idle === 'scan' ? '<span class="tdidle"></span>' : '');
+    el.addEventListener('pointerdown', e => { e.stopPropagation(); press(el, e.clientX, e.clientY, t); fx.touch(e.clientX, e.clientY); });
+    tiles.append(el);
+  });
+  stage.append(tiles);
+  const fx = createFx(stage, t, { maxFps: 30 });
+  stage.addEventListener('pointerdown', e => fx.touch(e.clientX, e.clientY));
+  const meta = document.createElement('div'); meta.className = 'meta';
+  meta.innerHTML = `<div><strong>${t.name}</strong><small>${t.themeId} · ${t.fx.background} · ${t.tile.surface} · ${t.motion.press}</small></div><div class="tags">${(theme.tags || []).map(x => `<span>${x}</span>`).join('')}</div>`;
+  c.append(stage, meta);
+  c.onclick = e => { if (e.target.closest('.tdt')) return; open(theme); };
+  return { c, fx, stage };
+}
+function render() {
+  fxs.forEach(f => f.destroy()); fxs = []; grid.innerHTML = '';
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  for (const t of themes.filter(t => !q || (t.name + ' ' + t.themeId + ' ' + (t.tags || []).join(' ')).toLowerCase().includes(q))) {
+    const { c, fx } = card(t); grid.append(c); fxs.push(fx);
+  }
+  // only animate cards that are on screen
+  const io = new IntersectionObserver(es => es.forEach(e => { const f = fxs[[...grid.children].indexOf(e.target)]; e.isIntersecting ? f?.start() : f?.stop(); }));
+  [...grid.children].forEach(c => io.observe(c));
+}
+function open(theme) {
+  const wrap = document.createElement('div'); wrap.className = 'big';
+  const { c, fx } = card(theme); wrap.append(c); document.body.append(wrap); fx.start();
+  wrap.onclick = e => { if (e.target === wrap) { fx.destroy(); wrap.remove(); } };
+}
+document.getElementById('q').oninput = render;
+addEventListener('dragover', e => e.preventDefault());
+addEventListener('drop', async e => {
+  e.preventDefault();
+  for (const f of e.dataTransfer.files) { try { const t = JSON.parse(await f.text()); themes.unshift(t); } catch (err) { alert(f.name + ': ' + err.message); } }
+  render();
+});
+themes = await (await fetch('builtin-themes.json')).json();
+if (location.hash.startsWith('#only=')) themes = themes.filter(t => t.themeId === location.hash.slice(6));
+if (location.hash === '#big') document.documentElement.style.setProperty('--card', '640px');
+render();
+</script>
+</body>
+</html>

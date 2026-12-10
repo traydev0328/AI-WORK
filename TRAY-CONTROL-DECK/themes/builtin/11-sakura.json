@@ -1,0 +1,63 @@
+{
+  "themeId": "sakura",
+  "name": "SAKURA SPRING",
+  "formatVersion": 2,
+  "author": "TRAY",
+  "description": "흩날리는 벚꽃잎과 종이 질감.",
+  "tags": [
+    "자연",
+    "라이트",
+    "봄"
+  ],
+  "tokens": {
+    "background": "#FFF3F6",
+    "surface": "#FFFFFF",
+    "surfaceAlt": "#FFE4EC",
+    "text": "#3A2230",
+    "textDim": "#8C6878",
+    "accent": "#E86A92",
+    "accent2": "#F7A8C4",
+    "accent3": "#8BC6A0",
+    "success": "#2E9E6A",
+    "warning": "#C98200",
+    "danger": "#D63A5A",
+    "radius": 20,
+    "spacing": 10,
+    "shadow": 3,
+    "glow": false,
+    "rgb": false,
+    "outline": false,
+    "fontScale": 1.0,
+    "light": true,
+    "font": "serif",
+    "labelCase": "none"
+  },
+  "motion": {
+    "pageTransition": "fade",
+    "durationMs": 340,
+    "pressScale": 0.96,
+    "press": "spark",
+    "idle": "float",
+    "stagger": true
+  },
+  "fx": {
+    "background": "sakura",
+    "intensity": 0.6,
+    "speed": 0.8,
+    "colors": [
+      "#F7A8C4",
+      "#FFD1DF",
+      "#E86A92"
+    ],
+    "overlay": "none",
+    "assetDim": 0.35,
+    "interactive": true
+  },
+  "tile": {
+    "surface": "paper",
+    "shape": "rounded",
+    "border": 1.0,
+    "iconStyle": "tint",
+    "blur": 14
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "themeId": "crimson-ops",
+  "name": "CRIMSON OPS",
+  "formatVersion": 2,
+  "author": "TRAY",
+  "description": "붉은 전술 HUD와 레이더 그리드.",
+  "tags": [
+    "게이밍",
+    "밀리터리"
+  ],
+  "tokens": {
+    "background": "#0A0405",
+    "surface": "#170A0C",
+    "surfaceAlt": "#211013",
+    "text": "#FFECEC",
+    "textDim": "#B38A8D",
+    "accent": "#FF2E3F",
+    "accent2": "#FF8A3D",
+    "accent3": "#FFD23D",
+    "success": "#3CCB7F",
+    "warning": "#F5B23C",
+    "danger": "#F2545B",
+    "radius": 3,
+    "spacing": 10,
+    "shadow": 2,
+    "glow": true,
+    "rgb": false,
+    "outline": false,
+    "fontScale": 1.0,
+    "light": false,
+    "font": "mono",
+    "labelCase": "upper"
+  },
+  "motion": {
+    "pageTransition": "glitch",
+    "durationMs": 180,
+    "pressScale": 0.95,
+    "press": "shockwave",
+    "idle": "scan",
+    "stagger": true
+  },
+  "fx": {
+    "background": "grid",
+    "intensity": 0.6,
+    "speed": 1.0,
+    "colors": [
+      "#FF2E3F"
+    ],
+    "overlay": "scanlines",
+    "assetDim": 0.35,
+    "interactive": true
+  },
+  "tile": {
+    "surface": "outline",
+    "shape": "cut",
+    "border": 1.5,
+    "iconStyle": "tint",
+    "blur": 14
+  }
+}

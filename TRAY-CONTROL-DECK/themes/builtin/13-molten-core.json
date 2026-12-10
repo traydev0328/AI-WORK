@@ -1,0 +1,58 @@
+{
+  "themeId": "molten-core",
+  "name": "MOLTEN CORE",
+  "formatVersion": 2,
+  "author": "TRAY",
+  "description": "용암처럼 타오르는 불씨와 금속 패널.",
+  "tags": [
+    "불",
+    "강렬"
+  ],
+  "tokens": {
+    "background": "#120604",
+    "surface": "#24100A",
+    "surfaceAlt": "#2F150D",
+    "text": "#FFF1E6",
+    "textDim": "#C49A80",
+    "accent": "#FF6A1A",
+    "accent2": "#FFC21A",
+    "accent3": "#FF2D2D",
+    "success": "#3CCB7F",
+    "warning": "#F5B23C",
+    "danger": "#F2545B",
+    "radius": 12,
+    "spacing": 10,
+    "shadow": 2,
+    "glow": true,
+    "rgb": false,
+    "outline": false,
+    "fontScale": 1.0,
+    "light": false,
+    "font": "system",
+    "labelCase": "none"
+  },
+  "motion": {
+    "pageTransition": "zoom",
+    "durationMs": 240,
+    "pressScale": 0.96,
+    "press": "burst",
+    "idle": "pulse",
+    "stagger": true
+  },
+  "fx": {
+    "background": "embers",
+    "intensity": 0.8,
+    "speed": 1.1,
+    "colors": [],
+    "overlay": "none",
+    "assetDim": 0.35,
+    "interactive": true
+  },
+  "tile": {
+    "surface": "metal",
+    "shape": "cut",
+    "border": 1.0,
+    "iconStyle": "tint",
+    "blur": 14
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "themeId": "rainy-night",
+  "name": "RAINY NIGHT",
+  "formatVersion": 2,
+  "author": "TRAY",
+  "description": "창밖에 비가 내리는 조용한 밤.",
+  "tags": [
+    "날씨",
+    "차분"
+  ],
+  "tokens": {
+    "background": "#0A0E16",
+    "surface": "#141B27",
+    "surfaceAlt": "#1B2433",
+    "text": "#E3EAF5",
+    "textDim": "#8794A8",
+    "accent": "#7FA7D9",
+    "accent2": "#A9B8FF",
+    "accent3": "#6FD3C2",
+    "success": "#3CCB7F",
+    "warning": "#F5B23C",
+    "danger": "#F2545B",
+    "radius": 20,
+    "spacing": 10,
+    "shadow": 2,
+    "glow": false,
+    "rgb": false,
+    "outline": false,
+    "fontScale": 1.0,
+    "light": false,
+    "font": "system",
+    "labelCase": "none"
+  },
+  "motion": {
+    "pageTransition": "fade",
+    "durationMs": 360,
+    "pressScale": 0.96,
+    "press": "ripple",
+    "idle": "none",
+    "stagger": true
+  },
+  "fx": {
+    "background": "rain",
+    "intensity": 0.6,
+    "speed": 1.0,
+    "colors": [],
+    "overlay": "vignette",
+    "assetDim": 0.35,
+    "interactive": true
+  },
+  "tile": {
+    "surface": "glass",
+    "shape": "rounded",
+    "border": 1.0,
+    "iconStyle": "tint",
+    "blur": 20
+  }
+}

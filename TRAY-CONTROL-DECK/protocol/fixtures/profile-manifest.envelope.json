@@ -1,0 +1,23 @@
+{
+ "protocolVersion": 1,
+ "type": "profile.manifest",
+ "messageId": "00000000-0000-0000-0000-000000000006",
+ "sessionId": null,
+ "seq": 1,
+ "sentAt": "2026-11-27T14:00:00Z",
+ "body": {
+  "profileId": "default",
+  "revision": 12,
+  "snapshotHash": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "snapshotBytes": 1234,
+  "assets": [
+   {
+    "hash": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "bytes": 2048,
+    "mime": "image/png"
+   }
+  ],
+  "totalAssetBytes": 2048,
+  "homePageId": "main"
+ }
+}

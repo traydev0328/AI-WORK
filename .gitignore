@@ -25,3 +25,7 @@ evidence/artifacts/
 .wrangler-soak-state/
 .wrangler-empty-state/
 evidence/reports/.it-shared.json
+/TRAY_Control_Deck_Source_v*.zip
+/TRAY_Control_Deck_v*_Release/
+/TRAY_Control_Deck_v*_Release.zip
+/TRAY_Control_Deck_v*_ThemePacks.zip

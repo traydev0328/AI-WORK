@@ -1,0 +1,62 @@
+{
+  "themeId": "zen-garden",
+  "name": "ZEN GARDEN",
+  "formatVersion": 2,
+  "author": "TRAY",
+  "description": "잔잔한 물결과 모래, 고요한 라이트 테마.",
+  "tags": [
+    "차분",
+    "라이트",
+    "자연"
+  ],
+  "tokens": {
+    "background": "#EFEBE2",
+    "surface": "#FAF8F3",
+    "surfaceAlt": "#E4DFD3",
+    "text": "#2F2B25",
+    "textDim": "#7D766A",
+    "accent": "#5E8C61",
+    "accent2": "#B08D57",
+    "accent3": "#4F7C9A",
+    "success": "#3F7D4A",
+    "warning": "#B7791F",
+    "danger": "#B83A3A",
+    "radius": 24,
+    "spacing": 10,
+    "shadow": 2,
+    "glow": false,
+    "rgb": false,
+    "outline": false,
+    "fontScale": 1.0,
+    "light": true,
+    "font": "serif",
+    "labelCase": "none"
+  },
+  "motion": {
+    "pageTransition": "fade",
+    "durationMs": 420,
+    "pressScale": 0.98,
+    "press": "ripple",
+    "idle": "none",
+    "stagger": true
+  },
+  "fx": {
+    "background": "waves",
+    "intensity": 0.35,
+    "speed": 0.4,
+    "colors": [
+      "#D9D2C3",
+      "#CFC6B4"
+    ],
+    "overlay": "none",
+    "assetDim": 0.35,
+    "interactive": true
+  },
+  "tile": {
+    "surface": "paper",
+    "shape": "rounded",
+    "border": 1.0,
+    "iconStyle": "tint",
+    "blur": 14
+  }
+}

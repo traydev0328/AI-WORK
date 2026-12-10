@@ -1,0 +1,59 @@
+{
+  "themeId": "digital-rain",
+  "name": "DIGITAL RAIN",
+  "formatVersion": 2,
+  "author": "TRAY",
+  "description": "쏟아지는 녹색 글리프와 CRT 화면.",
+  "tags": [
+    "해커",
+    "사이버",
+    "레트로"
+  ],
+  "tokens": {
+    "background": "#010A04",
+    "surface": "#03140A",
+    "surfaceAlt": "#062010",
+    "text": "#B8FFC8",
+    "textDim": "#3FA35A",
+    "accent": "#22FF66",
+    "accent2": "#00B341",
+    "accent3": "#B8FFC8",
+    "success": "#22FF66",
+    "warning": "#F5B23C",
+    "danger": "#F2545B",
+    "radius": 4,
+    "spacing": 10,
+    "shadow": 2,
+    "glow": true,
+    "rgb": false,
+    "outline": false,
+    "fontScale": 1.0,
+    "light": false,
+    "font": "mono",
+    "labelCase": "upper"
+  },
+  "motion": {
+    "pageTransition": "glitch",
+    "durationMs": 220,
+    "pressScale": 0.96,
+    "press": "glitch",
+    "idle": "scan",
+    "stagger": true
+  },
+  "fx": {
+    "background": "matrix",
+    "intensity": 0.75,
+    "speed": 1.0,
+    "colors": [],
+    "overlay": "crt",
+    "assetDim": 0.35,
+    "interactive": true
+  },
+  "tile": {
+    "surface": "outline",
+    "shape": "sharp",
+    "border": 1.0,
+    "iconStyle": "glow",
+    "blur": 14
+  }
+}

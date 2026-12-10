@@ -1,0 +1,16 @@
+{
+ "protocolVersion": 1,
+ "type": "action.invoke",
+ "messageId": "00000000-0000-0000-0000-000000000003",
+ "sessionId": null,
+ "seq": 1,
+ "sentAt": "2026-11-27T14:00:00Z",
+ "body": {
+  "profileId": "default",
+  "revision": 12,
+  "tileId": "t-browser",
+  "gesture": "tap",
+  "requestId": "6b1f7c0e-8a4e-4f7e-9d7a-1c2b3d4e5f60",
+  "confirmed": false
+ }
+}

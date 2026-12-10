@@ -1,0 +1,58 @@
+{
+  "themeId": "starry-night",
+  "name": "STARRY NIGHT",
+  "formatVersion": 2,
+  "author": "TRAY",
+  "description": "반짝이는 별과 별똥별의 고요한 밤.",
+  "tags": [
+    "우주",
+    "차분"
+  ],
+  "tokens": {
+    "background": "#040814",
+    "surface": "#0C1326",
+    "surfaceAlt": "#131C35",
+    "text": "#EEF3FF",
+    "textDim": "#8D99B8",
+    "accent": "#FFD66B",
+    "accent2": "#8FB0FF",
+    "accent3": "#C9A2FF",
+    "success": "#3CCB7F",
+    "warning": "#F5B23C",
+    "danger": "#F2545B",
+    "radius": 20,
+    "spacing": 10,
+    "shadow": 2,
+    "glow": false,
+    "rgb": false,
+    "outline": false,
+    "fontScale": 1.0,
+    "light": false,
+    "font": "system",
+    "labelCase": "none"
+  },
+  "motion": {
+    "pageTransition": "fade",
+    "durationMs": 380,
+    "pressScale": 0.96,
+    "press": "spark",
+    "idle": "breathe",
+    "stagger": true
+  },
+  "fx": {
+    "background": "stars",
+    "intensity": 0.8,
+    "speed": 0.6,
+    "colors": [],
+    "overlay": "none",
+    "assetDim": 0.35,
+    "interactive": true
+  },
+  "tile": {
+    "surface": "glass",
+    "shape": "rounded",
+    "border": 1.0,
+    "iconStyle": "tint",
+    "blur": 12
+  }
+}

@@ -1,0 +1,53 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "traydeck/telemetry.schema.json",
+ "title": "Telemetry delta/snapshot",
+ "type": "object",
+ "properties": {
+  "samples": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "ts"
+    ],
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "v": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "s": {
+      "enum": [
+       null,
+       "STALE",
+       "UNSUPPORTED",
+       "PERMISSION_REQUIRED",
+       "UNAVAILABLE",
+       "ERROR",
+       "DISCONNECTED"
+      ]
+     },
+     "t": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "ts": {
+      "type": "integer"
+     }
+    }
+   }
+  },
+  "sensors": {
+   "type": "array"
+  }
+ },
+ "x-rule": "value is null unless status is OK; unsupported values are never 0"
+}

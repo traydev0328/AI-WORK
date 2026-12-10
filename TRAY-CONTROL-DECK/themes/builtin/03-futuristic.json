@@ -1,0 +1,58 @@
+{
+  "themeId": "futuristic",
+  "name": "FUTURISTIC",
+  "formatVersion": 2,
+  "author": "TRAY",
+  "description": "회로 기판과 스캔라인의 SF 콘솔.",
+  "tags": [
+    "SF",
+    "사이버"
+  ],
+  "tokens": {
+    "background": "#071C28",
+    "surface": "#0B2636",
+    "surfaceAlt": "#0F3245",
+    "text": "#E2FBFF",
+    "textDim": "#7FB4C2",
+    "accent": "#39CED9",
+    "accent2": "#2F8CFF",
+    "accent3": "#9BFFEA",
+    "success": "#3CCB7F",
+    "warning": "#F5B23C",
+    "danger": "#F2545B",
+    "radius": 6,
+    "spacing": 10,
+    "shadow": 2,
+    "glow": true,
+    "rgb": false,
+    "outline": true,
+    "fontScale": 1.0,
+    "light": false,
+    "font": "condensed",
+    "labelCase": "upper"
+  },
+  "motion": {
+    "pageTransition": "fade",
+    "durationMs": 200,
+    "pressScale": 0.96,
+    "press": "shockwave",
+    "idle": "scan",
+    "stagger": true
+  },
+  "fx": {
+    "background": "circuit",
+    "intensity": 0.55,
+    "speed": 1.0,
+    "colors": [],
+    "overlay": "scanlines",
+    "assetDim": 0.35,
+    "interactive": true
+  },
+  "tile": {
+    "surface": "outline",
+    "shape": "cut",
+    "border": 1.0,
+    "iconStyle": "tint",
+    "blur": 14
+  }
+}

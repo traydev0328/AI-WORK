@@ -1,0 +1,58 @@
+{
+  "themeId": "vapor-waves",
+  "name": "VAPOR WAVES",
+  "formatVersion": 2,
+  "author": "TRAY",
+  "description": "보랏빛 노을 위로 흐르는 파도.",
+  "tags": [
+    "신스웨이브",
+    "차분"
+  ],
+  "tokens": {
+    "background": "#1B0B2E",
+    "surface": "#2A1342",
+    "surfaceAlt": "#341A52",
+    "text": "#FFF0FA",
+    "textDim": "#C8A8D8",
+    "accent": "#FF71CE",
+    "accent2": "#01CDFE",
+    "accent3": "#B967FF",
+    "success": "#3CCB7F",
+    "warning": "#F5B23C",
+    "danger": "#F2545B",
+    "radius": 20,
+    "spacing": 10,
+    "shadow": 2,
+    "glow": false,
+    "rgb": false,
+    "outline": false,
+    "fontScale": 1.0,
+    "light": false,
+    "font": "system",
+    "labelCase": "none"
+  },
+  "motion": {
+    "pageTransition": "parallax",
+    "durationMs": 320,
+    "pressScale": 0.96,
+    "press": "ripple",
+    "idle": "float",
+    "stagger": true
+  },
+  "fx": {
+    "background": "waves",
+    "intensity": 0.7,
+    "speed": 0.7,
+    "colors": [],
+    "overlay": "none",
+    "assetDim": 0.35,
+    "interactive": true
+  },
+  "tile": {
+    "surface": "gradient",
+    "shape": "rounded",
+    "border": 1.0,
+    "iconStyle": "tint",
+    "blur": 14
+  }
+}

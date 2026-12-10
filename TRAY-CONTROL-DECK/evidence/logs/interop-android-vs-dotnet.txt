@@ -1,0 +1,16 @@
+# v1.1.0 build-all.sh run 2026-11-28T00:15:24Z
+    INTEROP OK rtt=2.686329 cpu=12.0 profileRev=2 assets=1
+--- devhost events ---
+video asset 1568e858f3e8 applied=True rev=2
+DevHost listening on 43884 (ok). Ctrl+C to stop.
+EVENT pairing.request {"claimId":"ca8ea1b3-99f4-4efc-a007-55e49e752e70","deviceName":"Interop Tab","model":"JVM test","address":"127.0.0.1"}
+EVENT device.connected {"deviceId":"2772f74d-26b1-42ef-bdc9-a11e829909fe","name":"Interop Tab","address":"127.0.0.1"}
+EVENT profile.ack {"deviceId":"2772f74d-26b1-42ef-bdc9-a11e829909fe","revision":2}
+EVENT action.result {"requestId":"f6554aa7-2e77-41bc-ab9f-385a35d9a8b1","tileId":"t-explorer","actionType":"app.launch","status":"FAILED","code":"CAPABILITY_UNSUPPORTED","message":"\uC774 \uD50C\uB7AB\uD3FC(\uAC1C\uBC1C\uC6A9 \uD5E4\uB4DC\uB9AC\uC2A4)\uC5D0\uC11C\uB294 \uC9C0\uC6D0\uD558\uC9C0 \uC54A\uC2B5\uB2C8\uB2E4","device":"Interop Tab"}
+EVENT device.disconnected {"deviceId":"2772f74d-26b1-42ef-bdc9-a11e829909fe","name":"Interop Tab"}
+EVENT device.connected {"deviceId":"2772f74d-26b1-42ef-bdc9-a11e829909fe","name":"Interop Tab","address":"127.0.0.1"}
+EVENT profile.ack {"deviceId":"2772f74d-26b1-42ef-bdc9-a11e829909fe","revision":2}
+EVENT device.disconnected {"deviceId":"2772f74d-26b1-42ef-bdc9-a11e829909fe","name":"Interop Tab"}
+interop: ('1', '0', '0', '0')
+4cea36dbb349d72bdf22f0edbb553ff00fa9d7ff075fb681325d14ead3f61859  TRAY_Control_Deck_Setup.exe
+5f57a56e95586d88e0b6cff2d03912ef9c3612fac2f263ddcf54ca1b1809b838  TRAY_Control_Deck.apk

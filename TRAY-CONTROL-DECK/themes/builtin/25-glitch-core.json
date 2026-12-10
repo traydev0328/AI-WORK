@@ -1,0 +1,58 @@
+{
+  "themeId": "glitch-core",
+  "name": "GLITCH CORE",
+  "formatVersion": 2,
+  "author": "TRAY",
+  "description": "깨지는 화면과 노이즈의 사이버펑크.",
+  "tags": [
+    "사이버",
+    "강렬"
+  ],
+  "tokens": {
+    "background": "#07070C",
+    "surface": "#12121C",
+    "surfaceAlt": "#1B1B2A",
+    "text": "#F4F4FF",
+    "textDim": "#9090B0",
+    "accent": "#FF003C",
+    "accent2": "#00FFF0",
+    "accent3": "#F8FF00",
+    "success": "#3CCB7F",
+    "warning": "#F5B23C",
+    "danger": "#F2545B",
+    "radius": 6,
+    "spacing": 10,
+    "shadow": 2,
+    "glow": true,
+    "rgb": false,
+    "outline": false,
+    "fontScale": 1.0,
+    "light": false,
+    "font": "mono",
+    "labelCase": "upper"
+  },
+  "motion": {
+    "pageTransition": "glitch",
+    "durationMs": 200,
+    "pressScale": 0.96,
+    "press": "glitch",
+    "idle": "none",
+    "stagger": true
+  },
+  "fx": {
+    "background": "glitch",
+    "intensity": 0.5,
+    "speed": 1.0,
+    "colors": [],
+    "overlay": "noise",
+    "assetDim": 0.35,
+    "interactive": true
+  },
+  "tile": {
+    "surface": "neon",
+    "shape": "cut",
+    "border": 1.0,
+    "iconStyle": "tint",
+    "blur": 14
+  }
+}

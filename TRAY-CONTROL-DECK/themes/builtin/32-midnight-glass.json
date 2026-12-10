@@ -1,0 +1,58 @@
+{
+  "themeId": "midnight-glass",
+  "name": "MIDNIGHT GLASS",
+  "formatVersion": 2,
+  "author": "TRAY",
+  "description": "은은한 보케 빛 위의 유리 패널.",
+  "tags": [
+    "고급",
+    "다크"
+  ],
+  "tokens": {
+    "background": "#070912",
+    "surface": "#121626",
+    "surfaceAlt": "#1A2035",
+    "text": "#F1F4FF",
+    "textDim": "#9AA3C2",
+    "accent": "#8FA8FF",
+    "accent2": "#E6B8FF",
+    "accent3": "#7FE0FF",
+    "success": "#3CCB7F",
+    "warning": "#F5B23C",
+    "danger": "#F2545B",
+    "radius": 26,
+    "spacing": 10,
+    "shadow": 2,
+    "glow": false,
+    "rgb": false,
+    "outline": false,
+    "fontScale": 1.0,
+    "light": false,
+    "font": "system",
+    "labelCase": "none"
+  },
+  "motion": {
+    "pageTransition": "spring",
+    "durationMs": 320,
+    "pressScale": 0.96,
+    "press": "ripple",
+    "idle": "shimmer",
+    "stagger": true
+  },
+  "fx": {
+    "background": "bokeh",
+    "intensity": 0.6,
+    "speed": 0.5,
+    "colors": [],
+    "overlay": "none",
+    "assetDim": 0.35,
+    "interactive": true
+  },
+  "tile": {
+    "surface": "glass",
+    "shape": "rounded",
+    "border": 1.0,
+    "iconStyle": "tint",
+    "blur": 22
+  }
+}

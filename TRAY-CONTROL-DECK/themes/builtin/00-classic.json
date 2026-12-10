@@ -1,0 +1,58 @@
+{
+  "themeId": "classic",
+  "name": "CLASSIC DARK",
+  "formatVersion": 2,
+  "author": "TRAY",
+  "description": "차분한 기본 다크 테마.",
+  "tags": [
+    "기본",
+    "다크"
+  ],
+  "tokens": {
+    "background": "#11151F",
+    "surface": "#1A2030",
+    "surfaceAlt": "#232B3E",
+    "text": "#F2F5FA",
+    "textDim": "#98A3B8",
+    "accent": "#4F7EFF",
+    "accent2": "#7A5CFF",
+    "accent3": "#3FD6E0",
+    "success": "#3CCB7F",
+    "warning": "#F5B23C",
+    "danger": "#F2545B",
+    "radius": 18,
+    "spacing": 10,
+    "shadow": 2,
+    "glow": false,
+    "rgb": false,
+    "outline": false,
+    "fontScale": 1.0,
+    "light": false,
+    "font": "system",
+    "labelCase": "none"
+  },
+  "motion": {
+    "pageTransition": "slide",
+    "durationMs": 240,
+    "pressScale": 0.96,
+    "press": "ripple",
+    "idle": "none",
+    "stagger": true
+  },
+  "fx": {
+    "background": "none",
+    "intensity": 0.6,
+    "speed": 1.0,
+    "colors": [],
+    "overlay": "none",
+    "assetDim": 0.35,
+    "interactive": true
+  },
+  "tile": {
+    "surface": "solid",
+    "shape": "rounded",
+    "border": 1.0,
+    "iconStyle": "tint",
+    "blur": 14
+  }
+}

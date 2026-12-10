@@ -1,0 +1,59 @@
+{
+  "themeId": "white",
+  "name": "PREMIUM WHITE",
+  "formatVersion": 2,
+  "author": "TRAY",
+  "description": "깨끗한 화이트 미니멀.",
+  "tags": [
+    "기본",
+    "라이트",
+    "미니멀"
+  ],
+  "tokens": {
+    "background": "#F4F6FA",
+    "surface": "#FFFFFF",
+    "surfaceAlt": "#EBEEF5",
+    "text": "#141A26",
+    "textDim": "#5E6A80",
+    "accent": "#4276E5",
+    "accent2": "#8F4CF0",
+    "accent3": "#12A9B8",
+    "success": "#1FA463",
+    "warning": "#D98A00",
+    "danger": "#D93A42",
+    "radius": 22,
+    "spacing": 10,
+    "shadow": 3,
+    "glow": false,
+    "rgb": false,
+    "outline": false,
+    "fontScale": 1.0,
+    "light": true,
+    "font": "system",
+    "labelCase": "none"
+  },
+  "motion": {
+    "pageTransition": "spring",
+    "durationMs": 240,
+    "pressScale": 0.96,
+    "press": "ripple",
+    "idle": "none",
+    "stagger": true
+  },
+  "fx": {
+    "background": "none",
+    "intensity": 0.6,
+    "speed": 1.0,
+    "colors": [],
+    "overlay": "none",
+    "assetDim": 0.35,
+    "interactive": true
+  },
+  "tile": {
+    "surface": "solid",
+    "shape": "rounded",
+    "border": 1.0,
+    "iconStyle": "tint",
+    "blur": 14
+  }
+}
